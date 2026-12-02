@@ -42,6 +42,8 @@ ai-pm-portfolio/
 │   └── README.md                                  # GitHub 個人首頁簡介看板（可直接套用於同名 Profile Repo）
 ├── case-studies/
 │   └── voice-to-form-agent.md                     # 去識別化實戰案例：高合規即時語音轉結構化表單 Agent 系統
+├── enablement/
+│   └── ai-workshop-curriculum.md                  # 企業 AI 教育訓練教材：Gemini/NotebookLM 90 分鐘實戰工作坊與 CREATE Prompt 模板
 ├── enterprise-ai-pm-playbook/                     # 企業級 AI 產品與治理方法論知識庫
 │   ├── README.md                                  # Playbook 總覽與端到端閉環架構
 │   ├── 01-ai-use-case-triage-matrix.md            # 需求評估矩陣：判斷哪些值得做 Agent、哪些先不做
@@ -67,7 +69,12 @@ ai-pm-portfolio/
 - **HITL 與 Eval 標準作業規範**：定義「AI 生成草稿 + 引用來源標註（Citation） + 信心分數 → 專家一鍵確認」的協作介面，並導入 `50 筆核心調優集 + 450 筆盲測驗證集` 的離線驗證機制。
 - **企業 AI 上線治理檢核表**：涵蓋 PII 去識別化、雲地混合部署決策樹、Token 預算控管與誤判責任歸屬。
 
-### 3. [Prompt Version Diff Tracker](./prompt-version-diff-tracker/README.md)（[點此線上互動體驗 ↗](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)）
+### 3. [企業 AI 賦能工作坊教材：Gemini / NotebookLM × CREATE Prompt](./enablement/ai-workshop-curriculum.md)
+將多場內部 AI 教育訓練主持與跨部門推廣經驗抽象化為可複製的企業教材：
+- **90 分鐘實戰課程架構**：60 分鐘三大痛點拆解（防幻覺、指令結構、企業 CIS 合規）＋ 30 分鐘 Hands-on Lab。
+- **通用 CREATE Prompt 模板庫**：涵蓋「高階管理匯報」、「技術與專案覆盤」、「對外業務行銷溝通」三大即用模板，搭配課後採納率追蹤清單。
+
+### 4. [Prompt Version Diff Tracker](./prompt-version-diff-tracker/README.md)（[點此線上互動體驗 ↗](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)）
 為了解決團隊在調校 Prompt 時「改了規則卻不知準確率為何波動」的痛點，親手打造的零依賴單頁式應用程式（HTML / CSS / Vanilla JS）：
 - **左右雙欄視覺化差異比對（Side-by-Side Diff）**：即時標記新增與刪改的指令段落。
 - **量化評估紀錄板**：綁定版本號、修改動機、離線測試集準確率（%）與平均延遲（ms）。
