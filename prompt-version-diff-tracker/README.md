@@ -32,9 +32,12 @@
 ### 本機開啟
 直接雙擊或使用瀏覽器開啟 [`index.html`](./index.html) 即可運作，不需啟動任何伺服器。
 
-### GitHub Pages 線上展示
-將本儲存庫推送至 GitHub 後，前往 **Settings → Pages → Build and deployment**，選擇 `Deploy from a branch`（`main` 分支 `/ (root)`），即可透過以下網址直接互動體驗：
+### 線上示範
+已部署於 GitHub Pages，可直接操作：
 
 ```text
 https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/
 ```
+
+### 資料保存
+所有版本與指標紀錄儲存於瀏覽器 `localStorage`，不會上傳到任何伺服器；換裝置時請用 JSON 匯出／匯入。

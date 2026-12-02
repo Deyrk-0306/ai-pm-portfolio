@@ -8,6 +8,19 @@
 
 ---
 
+## English Summary
+
+AI application planner / technical AI PM based in Taipei, focused on taking LLM features from PoC to production inside high-compliance environments.
+
+- **5+ years of mass-production delivery** at a display ODM: firmware for ASUS / MSI / AOC monitor control units, 3–4 concurrent programs per quarter, customer-facing schedule and spec commitments.
+- **AI planner at a hospital AI centre** (since late 2025): five enterprise GenAI projects from proposal to on-prem production, including a real-time speech-to-structured-form system built in one month and passed security review.
+- **Focus areas**: LLM model selection and offline evaluation (VRAM, latency, accuracy on mixed Mandarin/Taiwanese, hallucination rate), human-in-the-loop design, air-gapped deployment, and AI governance SOPs.
+- **What is in this repo**: a use-case triage matrix, a HITL / eval framework, a pre-launch governance checklist, and a zero-dependency prompt diff tracker (live demo linked above).
+
+All examples are generic and de-identified; no employer-confidential data, internal system details, or personal data are included.
+
+---
+
 ## 端到端 AI 產品落地閉環（End-to-End Delivery Loop）
 
 ```mermaid
