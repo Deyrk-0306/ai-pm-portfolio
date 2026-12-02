@@ -19,7 +19,7 @@
 
 ```mermaid
 flowchart LR
-    A["行動端掃碼收音<br/>(QR Code 即掃即用)"] --> B["即時語音轉錄層<br/>(ASR Engine + 專有名詞校正)"]
+    A["行動端即時收音<br/>(免安裝瀏覽器入口)"] --> B["即時語音轉錄層<br/>(ASR Engine + 專有名詞校正)"]
     B --> C["前置去識別化層<br/>(PII Masking)"]
     C --> D["LLM 資訊萃取與欄位映射<br/>(Structured JSON + Citation + Confidence)"]
     D --> E{"HITL 強制斷點<br/>前端審核介面"}
@@ -32,7 +32,7 @@ flowchart LR
 
 | 決策構面 | 方案比較與最終取捨 | 取捨理由（PM 視角） |
 | :--- | :--- | :--- |
-| **入口體驗設計** | 捨棄需下載安裝的專屬 App，改採 **Web QR Code 即掃即用** | 降低第一線人員導入摩擦與 IT 派發維護成本，開機即用才能拉高留存率 |
+| **入口體驗設計** | 捨棄需下載安裝的專屬 App，改採 **瀏覽器直接開啟（免安裝）**，由院內既有系統單鍵喚起或掃碼即用 | 降低第一線人員導入摩擦與 IT 派發維護成本，開機即用才能拉高留存率 |
 | **人機邊界（HITL）** | AI 僅產生「結構化草稿＋時間戳引用＋信心分數」，**強制由人工確認後才寫入正式 DB** | 在高合規環境中，將風險責任邊界切乾淨；讓專家審核時間遠小於從頭撰寫時間 |
 | **缺漏資訊處理** | 明確禁止模型猜測未提及欄位，強制輸出 `MISSING_NEEDS_CONFIRMATION` 並黃標提示 | 寧可顯式留白提醒補問，也絕不允許「看起來很順但其實是幻覺」的內容混入 |
 | **雲地混合部署** | 敏感語音與 PII 留置地端處理，依場景敏感度動態路由至地端推論或企業零留存端點 | 在資安合規、回應延遲（Latency）與算力成本之間取得最佳平衡 |
@@ -43,8 +43,8 @@ flowchart LR
 
 為了讓領域專家與主管放心上線，專案導入嚴格的離線與線上雙軌驗證機制：
 
-1. **離線黃金測試集（50 / 450 切分法）**
-   - 蒐集並去識別化真實對話案例，切分為 **50 筆核心調優集（Dev Set）** 與 **450 筆盲測邊界案例（Hold-out Eval Set）**。
+1. **離線黃金測試集（1:9 切分法）**
+   - 蒐集並去識別化真實對話案例，依約 **1:9** 切分為**核心調優集（Dev Set）** 與**盲測邊界案例（Hold-out Eval Set）**，盲測集不納入 Prompt 設計參考。
    - 每次調整 Prompt 規則（例如強化時間戳引用、收緊 JSON Schema 約束）皆透過版本比對工具追蹤前後差異與跑分變化，避免過度擬合。
 2. **線上行為監控指標**
    - **草稿採納率（Acceptance Rate）**：衡量生成草稿是否貼合第一線真實紀錄習慣。
@@ -62,5 +62,5 @@ flowchart LR
 
 > **延伸閱讀**：
 > - 本案例所採用的需求篩選框架：[01-ai-use-case-triage-matrix.md](../enterprise-ai-pm-playbook/01-ai-use-case-triage-matrix.md)
-> - 本案例之 HITL 與 50/450 Eval 規範：[02-hitl-and-eval-framework.md](../enterprise-ai-pm-playbook/02-hitl-and-eval-framework.md)
+> - 本案例之 HITL 與 Eval 規範：[02-hitl-and-eval-framework.md](../enterprise-ai-pm-playbook/02-hitl-and-eval-framework.md)
 > - 線上互動 Prompt 版本比對工具：[Prompt Version Diff Tracker](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)

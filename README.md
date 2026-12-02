@@ -60,13 +60,13 @@ ai-pm-portfolio/
 
 ### 1. [實戰案例：高合規即時語音轉結構化表單 Agent 系統](./case-studies/voice-to-form-agent.md)
 完整呈現「從一線痛點到平台化複用」的端到端產品決策：
-- **人機協作與工程取捨**：如何透過 QR Code 即掃即用、強制原文時間戳引用（Citation）與缺漏欄位黃標警示，在對幻覺零容忍的高合規場域成功落地。
+- **人機協作與工程取捨**：如何透過免安裝的瀏覽器入口、強制原文時間戳引用（Citation）與缺漏欄位黃標警示，在對幻覺零容忍的高合規場域成功落地。
 - **平台化複用思維**：將單一場景抽離為「通用底座＋場景 Config」，讓跨部門新需求免重工快速複製。
 
 ### 2. [Enterprise AI PM Playbook](./enterprise-ai-pm-playbook/README.md)
 將高合規場域的 AI 導入經驗沉澱為可複用的企業框架：
 - **需求篩選矩陣（Use-Case Triage）**：區分「適合 AI Agent」、「適合傳統 RPA / 規則引擎」與「現階段不應投入」的場景。
-- **HITL 與 Eval 標準作業規範**：定義「AI 生成草稿 + 引用來源標註（Citation） + 信心分數 → 專家一鍵確認」的協作介面，並導入 `50 筆核心調優集 + 450 筆盲測驗證集` 的離線驗證機制。
+- **HITL 與 Eval 標準作業規範**：定義「AI 生成草稿 + 引用來源標註（Citation） + 信心分數 → 專家一鍵確認」的協作介面，並導入核心調優集／盲測驗證集（約 1:9 切分）的離線驗證機制。
 - **企業 AI 上線治理檢核表**：涵蓋 PII 去識別化、雲地混合部署決策樹、Token 預算控管與誤判責任歸屬。
 
 ### 3. [企業 AI 賦能工作坊教材：Gemini / NotebookLM × CREATE Prompt](./enablement/ai-workshop-curriculum.md)
