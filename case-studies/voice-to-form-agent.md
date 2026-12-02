@@ -43,8 +43,8 @@ flowchart LR
 
 為了讓領域專家與主管放心上線，專案導入嚴格的離線與線上雙軌驗證機制：
 
-1. **離線黃金測試集（1:9 切分法）**
-   - 蒐集並去識別化真實對話案例，依約 **1:9** 切分為**核心調優集（Dev Set）** 與**盲測邊界案例（Hold-out Eval Set）**，盲測集不納入 Prompt 設計參考。
+1. **離線黃金測試集（50 / 450 切分法）**
+   - 自案例庫抽樣並完成去識別化後，切分為 **50 筆核心調優集（Dev Set）** 與 **450 筆盲測邊界案例（Hold-out Eval Set）**；盲測集嚴格鎖定、不納入 Prompt 設計參考，每次改版全量回歸。
    - 每次調整 Prompt 規則（例如強化時間戳引用、收緊 JSON Schema 約束）皆透過版本比對工具追蹤前後差異與跑分變化，避免過度擬合。
 2. **線上行為監控指標**
    - **草稿採納率（Acceptance Rate）**：衡量生成草稿是否貼合第一線真實紀錄習慣。
@@ -62,5 +62,5 @@ flowchart LR
 
 > **延伸閱讀**：
 > - 本案例所採用的需求篩選框架：[01-ai-use-case-triage-matrix.md](../enterprise-ai-pm-playbook/01-ai-use-case-triage-matrix.md)
-> - 本案例之 HITL 與 Eval 規範：[02-hitl-and-eval-framework.md](../enterprise-ai-pm-playbook/02-hitl-and-eval-framework.md)
+> - 本案例之 HITL 與 50/450 Eval 規範：[02-hitl-and-eval-framework.md](../enterprise-ai-pm-playbook/02-hitl-and-eval-framework.md)
 > - 線上互動 Prompt 版本比對工具：[Prompt Version Diff Tracker](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)
