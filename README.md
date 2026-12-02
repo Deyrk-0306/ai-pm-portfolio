@@ -79,7 +79,7 @@ ai-pm-portfolio/
 ### 2. [Enterprise AI PM Playbook](./enterprise-ai-pm-playbook/README.md)
 將高合規場域的 AI 導入經驗沉澱為可複用的企業框架：
 - **需求篩選矩陣（Use-Case Triage）**：區分「適合 AI Agent」、「適合傳統 RPA / 規則引擎」與「現階段不應投入」的場景。
-- **HITL 與 Eval 標準作業規範**：定義「AI 生成草稿 + 引用來源標註（Citation） + 信心分數 → 專家一鍵確認」的協作介面，並導入 `50 筆核心調優集 + 450 筆盲測驗集` 的離線驗證機制。
+- **HITL 與 Eval 標準作業規範**：定義「AI 生成草稿 + 引用來源標註（Citation） + 信心分數 → 專家一鍵確認」的協作介面，並導入 `50 筆核心調優集 + 450 筆盲測集` 的離線驗證機制（醫師雙盲標註、第三方裁決）。
 - **企業 AI 上線治理檢核表**：涵蓋 PII 去識別化、雲地混合部署決策樹、Token 預算控管與誤判責任歸屬。
 
 ### 3. [企業 AI 賦能工作坊教材：Gemini / NotebookLM × CREATE Prompt](./enablement/ai-workshop-curriculum.md)

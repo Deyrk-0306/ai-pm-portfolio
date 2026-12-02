@@ -22,7 +22,7 @@
 | 專案 | 類型 | 核心亮點 |
 | :--- | :--- | :--- |
 | **[`case-studies/voice-to-form-agent`](https://github.com/Deyrk-0306/ai-pm-portfolio/blob/main/case-studies/voice-to-form-agent.md)** | 去敏實戰案例 | 高合規場域即時語音轉結構化表單 Agent：完整拆解 HITL 斷點、雲地架構取捨、50/450 測試集驗證與跨部門模組複用。 |
-| **[`enterprise-ai-pm-playbook`](https://github.com/Deyrk-0306/ai-pm-portfolio/tree/main/enterprise-ai-pm-playbook)** | 方法論與治理知識庫 | 涵蓋 AI 需求篩選矩陣、HITL 人機協作設計、50/450 黃金測試集 Eval 規範，以及企業上線前資安與成本治理檢核表。 |
+| **[`enterprise-ai-pm-playbook`](https://github.com/Deyrk-0306/ai-pm-portfolio/tree/main/enterprise-ai-pm-playbook)** | 方法論與治理知識庫 | 涵蓋 AI 需求篩選矩陣、HITL 人機協作設計、50/450 雙盲標註黃金測試集 Eval 規範，以及企業上線前資安與成本治理檢核表。 |
 | **[`prompt-version-diff-tracker`](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)** | 線上可互動 Web 工具 | 零外部依賴的單頁式 Prompt 版本管理與 Side-by-Side Diff 評估工具，綁定準確率與延遲指標，支援 JSON 匯入匯出。 |
 | **[`ai-pm-portfolio`](https://github.com/Deyrk-0306/ai-pm-portfolio)** | 完整作品集入口 | 端到端 AI 產品落地閉環架構圖與完整案例索引。 |
 
