@@ -40,6 +40,8 @@ ai-pm-portfolio/
 ├── README.md                                      # 作品集總覽與核心方法論架構
 ├── github-profile/
 │   └── README.md                                  # GitHub 個人首頁簡介看板（可直接套用於同名 Profile Repo）
+├── case-studies/
+│   └── voice-to-form-agent.md                     # 去識別化實戰案例：高合規即時語音轉結構化表單 Agent 系統
 ├── enterprise-ai-pm-playbook/                     # 企業級 AI 產品與治理方法論知識庫
 │   ├── README.md                                  # Playbook 總覽與端到端閉環架構
 │   ├── 01-ai-use-case-triage-matrix.md            # 需求評估矩陣：判斷哪些值得做 Agent、哪些先不做
@@ -54,13 +56,18 @@ ai-pm-portfolio/
 
 ## 精選項目亮點
 
-### 1. [Enterprise AI PM Playbook](./enterprise-ai-pm-playbook/README.md)
+### 1. [實戰案例：高合規即時語音轉結構化表單 Agent 系統](./case-studies/voice-to-form-agent.md)
+完整呈現「從一線痛點到平台化複用」的端到端產品決策：
+- **人機協作與工程取捨**：如何透過 QR Code 即掃即用、強制原文時間戳引用（Citation）與缺漏欄位黃標警示，在對幻覺零容忍的高合規場域成功落地。
+- **平台化複用思維**：將單一場景抽離為「通用底座＋場景 Config」，讓跨部門新需求免重工快速複製。
+
+### 2. [Enterprise AI PM Playbook](./enterprise-ai-pm-playbook/README.md)
 將高合規場域的 AI 導入經驗沉澱為可複用的企業框架：
 - **需求篩選矩陣（Use-Case Triage）**：區分「適合 AI Agent」、「適合傳統 RPA / 規則引擎」與「現階段不應投入」的場景。
 - **HITL 與 Eval 標準作業規範**：定義「AI 生成草稿 + 引用來源標註（Citation） + 信心分數 → 專家一鍵確認」的協作介面，並導入 `50 筆核心調優集 + 450 筆盲測驗證集` 的離線驗證機制。
 - **企業 AI 上線治理檢核表**：涵蓋 PII 去識別化、雲地混合部署決策樹、Token 預算控管與誤判責任歸屬。
 
-### 2. [Prompt Version Diff Tracker](./prompt-version-diff-tracker/README.md)（可互動 Web 工具）
+### 3. [Prompt Version Diff Tracker](./prompt-version-diff-tracker/README.md)（[點此線上互動體驗 ↗](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)）
 為了解決團隊在調校 Prompt 時「改了規則卻不知準確率為何波動」的痛點，親手打造的零依賴單頁式應用程式（HTML / CSS / Vanilla JS）：
 - **左右雙欄視覺化差異比對（Side-by-Side Diff）**：即時標記新增與刪改的指令段落。
 - **量化評估紀錄板**：綁定版本號、修改動機、離線測試集準確率（%）與平均延遲（ms）。
