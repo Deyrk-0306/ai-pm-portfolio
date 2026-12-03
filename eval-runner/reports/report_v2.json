@@ -148,7 +148,7 @@
   "inputs": {
     "cases": {
       "path": "eval-runner/data/cases.jsonl",
-      "sha256": "a086e251a212456a8edcbd8b11237013b3b6422aa95dc9b1de66f0bff694affd"
+      "sha256": "07bc7c3233c83968b0ef80cf21b0d603129394464e5b30e782f043a62707784a"
     },
     "predictions": {
       "path": "eval-runner/data/predictions_v2.jsonl",

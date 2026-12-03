@@ -1,0 +1,2 @@
+# Keep evaluation input hashes stable across operating systems.
+*.jsonl text eol=lf
