@@ -1,0 +1,160 @@
+{
+  "format_version": 1,
+  "prompt_version": "fixture-v1",
+  "model": "synthetic-fixture",
+  "checks": {
+    "coverage": false,
+    "latency_coverage": false,
+    "schema_compliance": false,
+    "groundedness": false,
+    "key_info_recall": false,
+    "latency_p95_ms": true
+  },
+  "passed": false,
+  "metrics": {
+    "n_cases": 12,
+    "n_evaluated": 11,
+    "missing_case_ids": [
+      "C12"
+    ],
+    "schema_compliance": 75.0,
+    "n_latencies": 11,
+    "field_fill_rate": 85.71428571428571,
+    "groundedness": 97.61904761904762,
+    "key_info_recall": 80.0,
+    "latency_p50": 1990,
+    "latency_p95": 2680,
+    "per_case": [
+      {
+        "id": "C01",
+        "schema_ok": false,
+        "fields_ok": "5/6",
+        "grounded": "5/5",
+        "recall": "2/3",
+        "ungrounded": [],
+        "missing_mentions": [
+          "月結45天"
+        ],
+        "latency_ms": 1840
+      },
+      {
+        "id": "C02",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 2210
+      },
+      {
+        "id": "C03",
+        "schema_ok": true,
+        "fields_ok": "3/3",
+        "grounded": "3/3",
+        "recall": "2/2",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1520
+      },
+      {
+        "id": "C04",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "3/4",
+        "recall": "2/3",
+        "ungrounded": [
+          "due_date"
+        ],
+        "missing_mentions": [
+          "埋碼"
+        ],
+        "latency_ms": 2680
+      },
+      {
+        "id": "C05",
+        "schema_ok": false,
+        "fields_ok": "3/5",
+        "grounded": "3/3",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1930
+      },
+      {
+        "id": "C06",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "2/3",
+        "ungrounded": [],
+        "missing_mentions": [
+          "B2B"
+        ],
+        "latency_ms": 2075
+      },
+      {
+        "id": "C07",
+        "schema_ok": true,
+        "fields_ok": "3/3",
+        "grounded": "3/3",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1760
+      },
+      {
+        "id": "C08",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "2/3",
+        "ungrounded": [],
+        "missing_mentions": [
+          "系統切換"
+        ],
+        "latency_ms": 1990
+      },
+      {
+        "id": "C09",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 2350
+      },
+      {
+        "id": "C10",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 2130
+      },
+      {
+        "id": "C11",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1890
+      }
+    ]
+  },
+  "inputs": {
+    "cases": {
+      "path": "eval-runner/data/cases.jsonl",
+      "sha256": "a086e251a212456a8edcbd8b11237013b3b6422aa95dc9b1de66f0bff694affd"
+    },
+    "predictions": {
+      "path": "eval-runner/data/predictions.jsonl",
+      "sha256": "fd4bc0f24d8020ec20bed6723d69380008d80397c2f01ada58a3dd3738ec380d"
+    }
+  }
+}

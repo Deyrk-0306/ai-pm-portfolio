@@ -1,0 +1,12 @@
+{"id": "C01", "fields": {"party_a": "宏遠科技股份有限公司", "party_b": "智捷資訊服務有限公司", "effective_date": "2026年3月1日", "termination_notice_days": 30, "penalty_cap": "新台幣200萬元整", "payment_terms": "月結45天"}, "latency_ms": 1840}
+{"id": "C02", "fields": {"department": "業務部", "pain_point": "報價流程需經三層簽核", "frequency": "每週3次", "expected_feature": "導入自動帶入歷史報價"}, "latency_ms": 2210}
+{"id": "C03", "fields": {"order_id": "A20261130", "symptom": "鍵盤有 3 個按鍵無法作動", "customer_request": "要求退款或換貨"}, "latency_ms": 1520}
+{"id": "C04", "fields": {"owner_dept": "行銷部", "due_date": "下週五", "deliverable": "素材定稿、埋碼", "risk": "第三方廣告平台審核延遲"}, "latency_ms": 2680}
+{"id": "C05", "fields": {"item": "交換器 24 埠", "unit_price": "新台幣 8,500 元", "quantity": 12, "warranty_years": 3, "valid_until": "2026年12月31日"}, "latency_ms": 1930}
+{"id": "C06", "fields": {"years_experience": 6, "current_domain": "B2B 系統整合商・製造業", "expected_title": "資深業務經理", "expected_salary": "月薪新台幣 75,000 元"}, "latency_ms": 2075}
+{"id": "C07", "fields": {"repeat_count": 3, "escalation_signal": "提及將向消保官申訴", "compensation_status": "已提供補償方案但客戶未接受"}, "latency_ms": 1760}
+{"id": "C08", "fields": {"risk_event": "資料遷移延後影響系統切換", "impact": "高", "probability": "中", "owner": "資訊部"}, "latency_ms": 1990}
+{"id": "C09", "fields": {"attendees": 28, "satisfaction": "4.3 分", "feedback": "多數學員反映實作時間不足", "suggestion": "延長 Hands-on 段落"}, "latency_ms": 2350}
+{"id": "C10", "fields": {"delivered_modules": 5, "test_cases": "42 項", "pass_status": "全數通過", "open_issues": "2 項列為下次版更處理"}, "latency_ms": 2130}
+{"id": "C11", "fields": {"current_vendor": "競品 A", "annual_fee": "新台幣 36 萬元", "pain_point": "報表匯出速度慢", "next_step": "明年第一季進行概念驗證"}, "latency_ms": 1890}
+{"id": "C12", "fields": {"clause_no": "第 5 條", "vendor_cap": "合約總價之 100%", "our_cap": "50%", "action": "需法務確認"}, "latency_ms": 2040}

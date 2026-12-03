@@ -66,3 +66,7 @@ flowchart LR
 > - 本案例所採用的需求篩選框架：[01-ai-use-case-triage-matrix.md](../enterprise-ai-pm-playbook/01-ai-use-case-triage-matrix.md)
 > - 本案例之 HITL 與 50/450 Eval 規範：[02-hitl-and-eval-framework.md](../enterprise-ai-pm-playbook/02-hitl-and-eval-framework.md)
 > - 線上互動 Prompt 版本比對工具：[Prompt Version Diff Tracker](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)
+
+## 延伸設計與可重現示範
+
+[語音管線設計](../technical-notes/voice-pipeline.md) 補充通用取捨；[Eval Runner](../eval-runner/README.md) 以合成文字案例示範下游欄位評測。兩者不構成本案例的實測數據或部署程式。

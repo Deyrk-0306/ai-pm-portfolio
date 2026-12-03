@@ -1,0 +1,30 @@
+name: Offline evaluation
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  evaluate:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.10', '3.13']
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Verify regression cases and expected CLI failures
+        run: python -m unittest discover -s eval-runner/tests -v
+      - name: Evaluate passing synthetic fixture
+        run: python eval-runner/eval_runner.py --cases eval-runner/data/cases.jsonl --preds eval-runner/data/predictions_v2.jsonl --out eval-runner/reports/ci.md --json-out eval-runner/reports/ci.json --prompt-version fixture-v2 --model synthetic-fixture --fail-under
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-${{ matrix.os }}-${{ matrix.python }}
+          path: |
+            eval-runner/reports/ci.md
+            eval-runner/reports/ci.json

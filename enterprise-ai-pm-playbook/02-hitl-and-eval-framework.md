@@ -81,3 +81,7 @@ sequenceDiagram
 - 明確記錄**版本號（如 `v1.0` → `v1.1`）**與**修改動機（Hypothesis）**。
 - 透過視覺化差異比對工具（如本作品集內的 [`prompt-version-diff-tracker`](../prompt-version-diff-tracker/README.md)）留存前後版本 Diff。
 - 附上離線驗證集跑分對比（準確率變化、延遲變化、Token 消耗變化），確認無明顯回歸（Regression）後方可灰度發布。
+
+## 五、可執行的離線檢查
+
+[Eval Runner](../eval-runner/README.md) 提供四項示範指標與資料完整性檢查，並用退出碼支援 CI。12 筆合成案例用於驗證流程，並非本文件建議的正式盲測集。型別檢查與文字依據啟發式亦不等於完整 Schema 或語意正確性驗證。

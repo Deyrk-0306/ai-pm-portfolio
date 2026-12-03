@@ -1,0 +1,158 @@
+{
+  "format_version": 1,
+  "prompt_version": "fixture-v2",
+  "model": "synthetic-fixture",
+  "checks": {
+    "coverage": true,
+    "latency_coverage": true,
+    "schema_compliance": true,
+    "groundedness": true,
+    "key_info_recall": true,
+    "latency_p95_ms": true
+  },
+  "passed": true,
+  "metrics": {
+    "n_cases": 12,
+    "n_evaluated": 12,
+    "missing_case_ids": [],
+    "schema_compliance": 100.0,
+    "n_latencies": 12,
+    "field_fill_rate": 100.0,
+    "groundedness": 100.0,
+    "key_info_recall": 100.0,
+    "latency_p50": 2015.0,
+    "latency_p95": 2680,
+    "per_case": [
+      {
+        "id": "C01",
+        "schema_ok": true,
+        "fields_ok": "6/6",
+        "grounded": "6/6",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1840
+      },
+      {
+        "id": "C02",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 2210
+      },
+      {
+        "id": "C03",
+        "schema_ok": true,
+        "fields_ok": "3/3",
+        "grounded": "3/3",
+        "recall": "2/2",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1520
+      },
+      {
+        "id": "C04",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 2680
+      },
+      {
+        "id": "C05",
+        "schema_ok": true,
+        "fields_ok": "5/5",
+        "grounded": "5/5",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1930
+      },
+      {
+        "id": "C06",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 2075
+      },
+      {
+        "id": "C07",
+        "schema_ok": true,
+        "fields_ok": "3/3",
+        "grounded": "3/3",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1760
+      },
+      {
+        "id": "C08",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1990
+      },
+      {
+        "id": "C09",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 2350
+      },
+      {
+        "id": "C10",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 2130
+      },
+      {
+        "id": "C11",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 1890
+      },
+      {
+        "id": "C12",
+        "schema_ok": true,
+        "fields_ok": "4/4",
+        "grounded": "4/4",
+        "recall": "3/3",
+        "ungrounded": [],
+        "missing_mentions": [],
+        "latency_ms": 2040
+      }
+    ]
+  },
+  "inputs": {
+    "cases": {
+      "path": "eval-runner/data/cases.jsonl",
+      "sha256": "a086e251a212456a8edcbd8b11237013b3b6422aa95dc9b1de66f0bff694affd"
+    },
+    "predictions": {
+      "path": "eval-runner/data/predictions_v2.jsonl",
+      "sha256": "5f58ac3bcb05fa83d9f89bfddadd1856df4910a16c0cb633d419208d7e00e75a"
+    }
+  }
+}

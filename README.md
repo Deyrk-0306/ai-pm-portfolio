@@ -8,6 +8,26 @@
 
 ---
 
+## 從方法論到可執行證據
+
+| 想看什麼 | 入口 | 能驗證什麼 |
+|---|---|---|
+| 如何判斷 AI 需求值得做 | [需求評估框架](enterprise-ai-pm-playbook/01-ai-use-case-triage-matrix.md) | 優先級與產品取捨 |
+| 如何防止 Prompt 改版造成退步 | [Eval Runner](eval-runner/README.md) | 12 筆合成案例、通過／失敗對照、可執行品質門檻 |
+| 如何追蹤指令修改 | [Prompt Diff Tracker](prompt-version-diff-tracker/README.md) | 版本差異與人工紀錄 |
+| 如何設計語音管線與驗收 | [技術設計筆記](technical-notes/README.md) | 架構取捨、安全驗收與依賴盤點方法 |
+
+快速重現評測（Python 3.10+，無第三方依賴）：
+
+```bash
+python -m unittest discover -s eval-runner/tests -v
+python eval-runner/eval_runner.py --cases eval-runner/data/cases.jsonl --preds eval-runner/data/predictions_v2.jsonl --out eval-runner/reports/report_v2.md --json-out eval-runner/reports/report_v2.json --prompt-version fixture-v2 --model synthetic-fixture --fail-under
+```
+
+[失敗示例](eval-runner/reports/report_v1.md) → [修正示例](eval-runner/reports/report_v2.md)。案例與預測皆為合成資料；測試驗證評分器，不代表真實模型或正式服務已通過上線驗證。
+
+---
+
 ## English Summary
 
 AI application planner / technical AI PM based in Taipei, focused on taking LLM features from PoC to production inside high-compliance environments.
@@ -62,6 +82,9 @@ ai-pm-portfolio/
 │   ├── 01-ai-use-case-triage-matrix.md            # 需求評估矩陣：判斷哪些值得做 Agent、哪些先不做
 │   ├── 02-hitl-and-eval-framework.md              # 人機協作（HITL）斷點設計與黃金測試集（Eval）規範
 │   └── 03-enterprise-ai-governance-checklist.md   # 企業 AI 上線前資安、去識別化、雲地成本與責任邊界檢核表
+├── eval-runner/                                   # 離線評分、回歸測試、Markdown / JSON 報告
+├── technical-notes/                               # 架構、安全與依賴盤點設計
+├── .github/workflows/eval.yml                      # 跨平台自動檢查
 └── prompt-version-diff-tracker/                   # 零外部依賴、可部署至 GitHub Pages 的互動工具
     ├── README.md                                  # 工具設計背景與使用說明
     └── index.html                                 # 單頁式 Prompt 版本對比與 Eval 指標追蹤器
@@ -92,6 +115,14 @@ ai-pm-portfolio/
 - **左右雙欄視覺化差異比對（Side-by-Side Diff）**：即時標記新增與刪改的指令段落。
 - **量化評估紀錄板**：綁定版本號、修改動機、離線測試集準確率（%）與平均延遲（ms）。
 - **開箱即用**：內建高合規文件風險條款萃取的脫敏範例資料，支援一鍵 JSON 匯入與匯出，可直接透過 GitHub Pages 線上展示。
+
+---
+
+## 5. [Eval Runner：將品質門檻做成可執行檢查](eval-runner/README.md)
+
+以零第三方依賴的 Python 評分器補齊離線品質檢查：必填與型別驗證、文字依據啟發式、關鍵資訊召回、P95 與資料完整性。支援品質失敗退出碼、可追溯 JSON 與 CI 報告。詳細限制、輸入格式與重現方式見工具說明。
+
+[技術筆記](technical-notes/README.md) 則補充語音管線、上下文校正、安全驗收及模型與依賴清冊，並與實戰案例分開標示設計建議與已驗證證據。
 
 ---
 

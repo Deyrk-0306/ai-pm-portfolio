@@ -41,3 +41,9 @@ https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/
 
 ### 資料保存
 所有版本與指標紀錄儲存於瀏覽器 `localStorage`，不會上傳到任何伺服器；換裝置時請用 JSON 匯出／匯入。
+
+## 搭配可重現評測
+
+以 [Eval Runner](../eval-runner/README.md) 的 `--prompt-version` 記錄相同版本標籤，將評測 JSON、輸入檔及本工具的版本匯出檔一併保存。評測 JSON 包含輸入 SHA-256，方便追溯。兩種 JSON 格式獨立，目前不能直接互相匯入。
+
+本工具的準確率與平均延遲欄位為人工紀錄；Runner 的 Recall 及 P95 定義不同，請勿直接填入。內建範例數字只作介面示範。

@@ -55,3 +55,9 @@ flowchart TD
 | **每週** | 檢視線上採納率、修改幅度 Top 10 異常案例與 Token 異常消耗 | AI PM / 工程團隊 |
 | **每月** | 將真實誤判案例納入黃金測試集（Golden Dataset），執行離線回歸測試並檢討成本 ROI | AI PM / 業務窗口 |
 | **每季** | 審查權限清單（ACL）、評估新模型性價比替換機會、更新企業內部 AI 使用規範 | AI PM / 資安 / 架構師 |
+
+## 實作與審查範本
+
+- [安全驗收設計](../technical-notes/security-validation.md)：測試輸入、權限與行為邊界。
+- [依賴與模型盤點](../technical-notes/dependency-inventory.md)：保存版本、來源、授權與掃描證據。
+- [Eval Runner](../eval-runner/README.md)：可重現的品質門檻示範；不能替代資安審查。

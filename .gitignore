@@ -18,3 +18,8 @@ desktop.ini
 # Editor directories
 .vscode/
 .idea/
+
+# Python evaluation tools
+__pycache__/
+*.py[cod]
+.venv/
