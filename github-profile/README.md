@@ -1,5 +1,7 @@
 ![Cheng-Hsiang Yu — AI Product & Technical Delivery](https://raw.githubusercontent.com/Deyrk-0306/ai-pm-portfolio/main/assets/portfolio-banner.svg)
 
+<img src="https://raw.githubusercontent.com/Deyrk-0306/ai-pm-portfolio/main/assets/cheng-hsiang-yu.jpg" alt="Cheng-Hsiang Yu" width="96" align="right">
+
 ### Hi, I'm Cheng-Hsiang Yu / 余政襄
 
 **AI Product Manager · Technical PM · CSIE M.S.**
