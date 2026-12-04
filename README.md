@@ -8,6 +8,12 @@
 
 **[個人作品集](https://deyrk-0306.github.io/ai-pm-portfolio/)** · **[互動 Demo](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)** · **[英文履歷](assets/cheng-hsiang-yu-resume-en.pdf)** · **[Email](mailto:a510286@gmail.com)**
 
+## New project: Healthcare AI Governance Hub
+
+[治理工具與專案說明](ai-governance-toolkit/README.md) · [本機／合併部署後入口](ai-governance-toolkit/index.html)
+
+以公開資料獨立設計的 Governance-as-Code 示範：風險規劃、九項透明性準備、治理燈號模擬與檢核表匯出。非任何機構內部政策，也不提供法遵認證。此功能分支尚未合併部署。
+
 ## Selected work
 
 | 作品 | 我的工作與公開內容 |
@@ -42,3 +48,7 @@ python -m http.server 4173 --bind 127.0.0.1
 Open `http://127.0.0.1:4173/`. After editing case-study Markdown files, run `python scripts/build-documents.py` to refresh the document reader bundle.
 
 Public cases are abstracted; interface illustrations use synthetic content. The Prompt Diff Tracker records evaluation metrics and does not execute model evaluation.
+
+## License and reuse boundaries
+
+MIT covers original software and original generic documentation. Personal portraits, resumes, professional records, third-party text and trademarks are not granted for reuse by this license. The governance subproject uses independent descriptions and public reference links; no institutional source attachments or conversation exports are included.
