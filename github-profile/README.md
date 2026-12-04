@@ -19,6 +19,18 @@
 
 #### Toolbox
 
-`Python` · `FastAPI` · `RAG` · `vLLM` · `Ollama` · `Qdrant` · `Docker` · `Linux` · `Git` · `SQL` · `C / C++` · `VBA`
+**AI & applications**
+
+`Python` · `RAG` · `vLLM` · `Ollama` · `Breeze-ASR` · `Qdrant`
+
+**Engineering & delivery**
+
+`FastAPI` · `Docker` · `Linux` · `Git` · `CI/CD (GitLab CI)` · `C / C++`
+
+Self-hosted runner, regression checks, and Dev / UAT / production isolation.
+
+**Product & governance**
+
+`HITL` · `LLM Evaluation` · `AI Governance` · `Requirements & Acceptance` · `Stakeholder Alignment` · `NPI / MP`
 
 Engineering discipline. Product thinking. People in the loop.

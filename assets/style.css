@@ -8,3 +8,5 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 .intro-person{display:flex;align-items:center;gap:15px;margin-top:28px}.intro-person .intro-name{margin-top:0}.portrait{width:68px;height:68px;object-fit:cover;object-position:50% 38%;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line);flex-shrink:0}.intro-role{display:block;font-size:11px;color:var(--accent);margin-top:3px}.hero-copy h1{margin-top:20px}@media(max-width:760px){.intro-person{margin-top:24px;gap:12px}.portrait{width:58px;height:58px}.intro-role{font-size:10px}.intro-person .intro-name{font-size:12px}}
+
+.skill-context{display:block;font-size:12px;color:var(--muted);line-height:1.8;margin-top:10px}
