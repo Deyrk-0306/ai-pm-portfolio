@@ -1,6 +1,8 @@
 # Governance project optimization report
 
-Prepared: 2026-12-04. Branch: `feat/portfolio-optimization`. Base: `ed2a2d6`. Production main is unchanged.
+Audit snapshot prepared: 2026-12-04. Branch: `feat/portfolio-optimization`. Base: `ed2a2d6`. Statements about an unchanged main below describe the pre-release audit snapshot.
+
+Release update: PR #1 was subsequently approved and merged on 2026-12-04. Pages source was changed to GitHub Actions for verified main-only deployment. The audit findings and verification limits remain as recorded.
 
 ## Scope and baseline findings
 

@@ -6,7 +6,7 @@
 ![License](https://img.shields.io/badge/Original_code-MIT-176476)
 ![Governance](https://img.shields.io/badge/Governance-as--Code-173b4c)
 
-[工具入口（此分支本機可用，合併部署後公開）](./index.html) · [預定公開網址](https://deyrk-0306.github.io/ai-pm-portfolio/ai-governance-toolkit/) · [公開依據](docs/regulatory-mapping.md)
+[Live Demo](https://deyrk-0306.github.io/ai-pm-portfolio/ai-governance-toolkit/) · [頁面原始碼](./index.html) · [公開依據](docs/regulatory-mapping.md)
 
 ## Why This Exists
 
@@ -95,4 +95,4 @@ ai-governance-toolkit/
 
 ## Merge and deployment
 
-本次工作僅在 `feat/portfolio-optimization` 分支，沒有合併或發佈到正式網站。先檢視 PR、核對匿名邊界與測試，再決定合併。合併後在 **Settings → Pages → Build and deployment → Source** 選 **GitHub Actions**，由 `deploy.yml` 發佈通過檢查的靜態產物。功能分支與 PR 工作流程只有讀取權限、不部署。
+PR #1 已於 2026-12-04 經確認後合併。正式網站由 GitHub Actions 的 `deploy.yml` 發佈通過驗證的靜態產物；功能分支與 PR 只有讀取權限、不部署。後續更新請先開分支、檢視匿名邊界並通過測試，再經 PR 合併至 main。Pages 的來源設定為 **GitHub Actions**。
