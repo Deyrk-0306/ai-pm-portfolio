@@ -15,7 +15,7 @@ export const RISKS = [
 export const MATRIX = [[0,1,1],[1,1,2],[2,2,3]];
 export function defaults(){return {context:'',autonomy:'',kind:'genai',sensitive:false,external:false,security:false,outsourced:false,transparency:false,light:'yellow',cadence:'unset',checked:[]};}
 export function evaluate(state){
-  if (!(state.context in CONTEXTS) || !(state.autonomy in AUTONOMY)) return null;
+  if (!Object.hasOwn(CONTEXTS,state.context) || !Object.hasOwn(AUTONOMY,state.autonomy)) return null;
   const row=['low','medium','high'].indexOf(state.context),col=['low','medium','high'].indexOf(state.autonomy);
   const base=MATRIX[row][col];
   const escalation=state.security || (state.sensitive && state.external);
