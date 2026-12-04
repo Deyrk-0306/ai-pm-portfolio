@@ -10,9 +10,9 @@
 
 ## New project: Healthcare AI Governance Hub
 
-[治理工具與專案說明](ai-governance-toolkit/README.md) · [本機／合併部署後入口](ai-governance-toolkit/index.html)
+[治理工具與專案說明](ai-governance-toolkit/README.md) · [Live Demo](https://deyrk-0306.github.io/ai-pm-portfolio/ai-governance-toolkit/)
 
-以公開資料獨立設計的 Governance-as-Code 示範：風險規劃、九項透明性準備、治理燈號模擬與檢核表匯出。非任何機構內部政策，也不提供法遵認證。此功能分支尚未合併部署。
+以公開資料獨立設計的 Governance-as-Code 示範：風險規劃、九項透明性準備、治理燈號模擬與檢核表匯出。非任何機構內部政策，也不提供法遵認證。程式與公開來源對照可於子專案說明中檢閱。
 
 ## Selected work
 
