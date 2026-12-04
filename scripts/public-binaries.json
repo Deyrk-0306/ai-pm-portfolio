@@ -1,0 +1,14 @@
+{
+  "assets/cheng-hsiang-yu.jpg": {
+    "sha256": "e8c12a8409c7b83cb28e7c50e27fba37ab33c5b315292642deb7c464253d1d7e",
+    "review": "Existing public portrait; excluded from MIT reuse"
+  },
+  "assets/cheng-hsiang-yu-resume-en.pdf": {
+    "sha256": "36d43362f3efa6497c871efab2d799bd9b110795c25cdb694a8e3a27c3503c7a",
+    "review": "Existing public professional resume; excluded from anonymous project and MIT reuse"
+  },
+  "ai-governance-toolkit/social-card.png": {
+    "sha256": "18f91e54fc8a54a66437c0d5afad0f148aa7620efc367031061da0024d548e74",
+    "review": "Original code-drawn anonymous social card"
+  }
+}

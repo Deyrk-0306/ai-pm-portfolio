@@ -18,3 +18,31 @@ desktop.ini
 # Editor directories
 .vscode/
 .idea/
+
+# Development and QA outputs
+node_modules/
+__pycache__/
+*.py[cod]
+.coverage
+.pytest_cache/
+.tmp/
+tmp/
+artifacts/
+playwright-report/
+test-results/
+*.har
+*.zip
+
+# Do not import institutional originals or conversation exports
+private/
+confidential/
+source-documents/
+conversation-exports/
+*.doc
+*.docx
+*.xlsx
+*.pptx
+*.pfx
+*.p12
+credentials*.json
+service-account*.json
