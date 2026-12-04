@@ -13,7 +13,7 @@ export const RISKS = [
 ];
 // Conservative illustrative mapping; deliberately not an institutional matrix.
 export const MATRIX = [[0,1,1],[1,1,2],[2,2,3]];
-export function defaults(){return {context:'',autonomy:'',kind:'genai',sensitive:false,external:false,security:false,outsourced:false,light:'yellow',cadence:'unset',checked:[]};}
+export function defaults(){return {context:'',autonomy:'',kind:'genai',sensitive:false,external:false,security:false,outsourced:false,transparency:false,light:'yellow',cadence:'unset',checked:[]};}
 export function evaluate(state){
   if (!(state.context in CONTEXTS) || !(state.autonomy in AUTONOMY)) return null;
   const row=['low','medium','high'].indexOf(state.context),col=['low','medium','high'].indexOf(state.autonomy);
@@ -25,6 +25,19 @@ export function evaluate(state){
     cadence:state.light==='red'?'暫停實際作業；由責任單位設定改善與復用審查時點。':state.cadence==='unset'?'尚未指定監測週期；應依用途、驗證結果與適用要求制定。':CADENCES[state.cadence],
     action:state.light==='red'?'暫停與隔離，保留事件紀錄；修復後重新驗證及審查，不能自動復用。':state.light==='yellow'?'限核准的試驗範圍；Shadow Mode 輸出不介入實際決策，並保留比較紀錄。':'此為狀態模擬；須另有有效核准與證據，檢核完成不等於合規。'};
 }
+export const TRANSPARENCY_SOURCE = 'https://aicenter.mohw.gov.tw/AC/cp-7202-82645-208.html';
+// Original paraphrases of public disclosure topics; English labels are working translations.
+export const TRANSPARENCY = [
+ ['t-output','輸出如何解讀','Output interpretation','說明輸出型態、單位與解讀方式，區分模型建議和專業判斷。'],
+ ['t-purpose','預期用途與對象','Intended purpose','交代要解決的問題、使用者及適用情境。'],
+ ['t-limits','不適用情境與警示','Limitations and warnings','列出使用邊界、例外情境與已知限制，讓使用者能辨識不當使用。'],
+ ['t-development','資料與開發概況','Development and inputs','概述開發方式、資料來源範圍、重要輸入及代表性限制，不揭露敏感原始資料。'],
+ ['t-fairness','公平性評估方式','Fairness assessment','解釋如何檢查群組差異，以及已知偏差與改善安排。'],
+ ['t-external','獨立資料驗證','External validation','交代外部驗證的設計、資料分布、適用條件與證據限制。'],
+ ['t-performance','可量測的表現','Quantitative performance','提供與用途相關的指標、測試範圍及不確定性，避免單一分數誤導。'],
+ ['t-maintenance','使用中的維護與監測','Operational maintenance','說明支援責任、異常回應和部署後的效能追蹤方式。'],
+ ['t-updates','更新後持續驗證','Updates and revalidation','規劃版本變更後的重新驗證、公平性追蹤與必要回退。']
+].map(([id,title,en,detail])=>({id,title,en,detail}));
 const BASE=[
  ['purpose','用途與邊界','列明預期用途、使用者、排除用途與可接受失敗情境。'],
  ['owner','責任與審查','指定業務責任人、獨立驗證者及審查角色，保留決議與風險接受紀錄。'],
@@ -48,31 +61,32 @@ export function checklist(state){
   if(state.external)items.push(['transfer','外部傳輸與供應商','盤點傳輸與儲存位置、次處理者、合約限制及刪除／返還安排。']);
   if(state.outsourced)items.push(['vendor','委外責任與退出安排','界定驗收證據、維運責任、變更通知與供應商退出時的移轉方式。']);
   if(evaluate(state).level>=2)items.push(['independent','獨立驗證與加強審查','將開發、驗證與風險接受分工，記錄殘餘風險及適用審查結論。']);
+  if(state.transparency)items.push(...TRANSPARENCY.map(item=>[item.id,`透明性 · ${item.title}`,item.detail]));
   return items.map(([id,title,detail])=>({id,title,detail}));
 }
 export function sanitize(input){
  const state=defaults();
  for(const [key,allowed] of Object.entries({context:CONTEXTS,autonomy:AUTONOMY,kind:KINDS,light:LIGHTS,cadence:CADENCES}))if(typeof input[key]==='string'&&Object.hasOwn(allowed,input[key]))state[key]=input[key];
- for(const key of ['sensitive','external','security','outsourced'])state[key]=input[key]===true;
+ for(const key of ['sensitive','external','security','outsourced','transparency'])state[key]=input[key]===true;
  const ids=new Set(checklist(state).map(item=>item.id));
  state.checked=Array.isArray(input.checked)?[...new Set(input.checked.filter(id=>ids.has(id)))]:[];
  return state;
 }
 export function encodeState(input){
  const s=sanitize(input),p=new URLSearchParams({v:'1',context:s.context,autonomy:s.autonomy,kind:s.kind,light:s.light,cadence:s.cadence});
- for(const key of ['sensitive','external','security','outsourced'])if(s[key])p.set(key,'1');
+ for(const key of ['sensitive','external','security','outsourced','transparency'])if(s[key])p.set(key,'1');
  if(s.checked.length)p.set('checks',[...s.checked].sort().join(','));
  return p.toString();
 }
 export function decodeState(query){
  const p=new URLSearchParams(query);if(p.get('v')!=='1')return defaults();
- const raw=Object.fromEntries(p);for(const key of ['sensitive','external','security','outsourced'])raw[key]=p.get(key)==='1';
+ const raw=Object.fromEntries(p);for(const key of ['sensitive','external','security','outsourced','transparency'])raw[key]=p.get(key)==='1';
  raw.checked=(p.get('checks')||'').split(',');return sanitize(raw);
 }
 export function markdownReport(input){
  const s=sanitize(input),r=evaluate(s);if(!r)return '';
  return ['# AI 治理準備檢核表','',`示範政策版本：${POLICY_VERSION}`,'用途：教育與治理規劃；不是法規分類、核准或合規證明。','',
  `- 情境：${CONTEXTS[s.context]}`,`- 自主程度：${AUTONOMY[s.autonomy]}`,`- 系統類型：${KINDS[s.kind]}`,`- 風險試算：${r.label}`,`- 治理狀態模擬：${LIGHTS[s.light]}`,`- 監測設定：${r.cadence}`,`- 審查建議：${r.review}`,
- `- 敏感資料：${s.sensitive?'是':'否'}`,`- 外部傳輸：${s.external?'是':'否'}`,`- 委外：${s.outsourced?'是':'否'}`,`- 資安疑慮：${s.security?'是':'否'}`,'','## 檢核紀錄','',
- ...checklist(s).map(item=>`- [${s.checked.includes(item.id)?'x':' '}] ${item.title}：${item.detail}`),'','## 判讀限制','','勾選僅記錄自我聲明，並不取代證據、主管機關核准或專業審查。示範風險矩陣不能換算為 IMDRF I–IV 級或醫材許可。監測週期由使用者選定，不代表法定頻率。',''].join('\n');
+ `- 敏感資料：${s.sensitive?'是':'否'}`,`- 外部傳輸：${s.external?'是':'否'}`,`- 委外：${s.outsourced?'是':'否'}`,`- 資安疑慮：${s.security?'是':'否'}`,`- 九項透明性準備：${s.transparency?'納入（需確認適用性）':'未納入'}`,'','## 檢核紀錄','',
+ ...checklist(s).map(item=>`- [${s.checked.includes(item.id)?'x':' '}] ${item.title}：${item.detail}`),'','## 公開透明性來源','',TRANSPARENCY_SOURCE,'九項內容為公開主題的原創摘要，英文為工作譯名；不是核准條文或認證判定。','','## 判讀限制','','勾選僅記錄自我聲明，並不取代證據、主管機關核准或專業審查。示範風險矩陣不能換算為 IMDRF I–IV 級或醫材許可。監測週期由使用者選定，不代表法定頻率。',''].join('\n');
 }

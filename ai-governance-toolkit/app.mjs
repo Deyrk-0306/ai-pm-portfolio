@@ -1,12 +1,12 @@
-import {defaults,sanitize,evaluate,checklist,encodeState,decodeState,markdownReport,LIGHTS} from './model.mjs';
+import {defaults,sanitize,evaluate,checklist,encodeState,decodeState,markdownReport,LIGHTS,TRANSPARENCY} from './model.mjs';
 
 const $=selector=>document.querySelector(selector);
 let state=decodeState(location.search);
 let noticeTimer;
 const examples={
  admin:{context:'low',autonomy:'low',kind:'genai',light:'yellow'},
- education:{context:'medium',autonomy:'medium',kind:'genai',sensitive:true,light:'yellow'},
- imaging:{context:'high',autonomy:'high',kind:'samd',sensitive:true,light:'yellow'}
+ education:{context:'medium',autonomy:'medium',kind:'genai',sensitive:true,transparency:true,light:'yellow'},
+ imaging:{context:'high',autonomy:'high',kind:'samd',sensitive:true,transparency:true,light:'yellow'}
 };
 const descriptions={
  green:'僅模擬已有適用核准及驗收證據的使用階段。綠燈不會取消風險等級或醫材相關要求。',
@@ -16,7 +16,7 @@ const descriptions={
 function notify(message){clearTimeout(noticeTimer);$('#notice').textContent=message;$('#notice').hidden=false;noticeTimer=setTimeout(()=>{$('#notice').hidden=true;},7000);}
 function syncControls(){
  for(const key of ['context','autonomy','kind','cadence'])$('#'+key).value=state[key];
- for(const key of ['sensitive','external','security','outsourced'])$('#'+key).checked=state[key];
+ for(const key of ['sensitive','external','security','outsourced','transparency'])$('#'+key).checked=state[key];
  document.querySelectorAll('[data-light]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.light===state.light)));
  $('#light-title').textContent=LIGHTS[state.light];$('#light-description').textContent=descriptions[state.light];
 }
@@ -44,7 +44,7 @@ function render(updateURL=true){
 }
 $('#risk-form').addEventListener('change',()=>{
  for(const key of ['context','autonomy','kind'])state[key]=$('#'+key).value;
- for(const key of ['sensitive','external','security','outsourced'])state[key]=$('#'+key).checked;
+ for(const key of ['sensitive','external','security','outsourced','transparency'])state[key]=$('#'+key).checked;
  render();
 });
 $('#risk-form').addEventListener('submit',event=>event.preventDefault());
@@ -69,3 +69,11 @@ $('#print').addEventListener('click',()=>window.print());
 window.addEventListener('popstate',()=>{state=decodeState(location.search);render(false);});
 render(false);
 if(location.search&&new URLSearchParams(location.search).get('v')!=='1')notify('分享連結版本無效或不支援，已載入空白評估。');
+
+const transparencyList=$('#transparency-topics');
+for(const item of TRANSPARENCY){
+ const article=document.createElement('article');article.className='transparency-topic';
+ const heading=document.createElement('h3'),english=document.createElement('small'),detail=document.createElement('p');
+ heading.textContent=item.title;english.textContent=item.en;detail.textContent=item.detail;
+ article.append(heading,english,detail);transparencyList.append(article);
+}
