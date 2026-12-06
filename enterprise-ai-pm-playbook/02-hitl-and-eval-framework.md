@@ -81,3 +81,15 @@ sequenceDiagram
 - 明確記錄**版本號（如 `v1.0` → `v1.1`）**與**修改動機（Hypothesis）**。
 - 透過視覺化差異比對工具（如本作品集內的 [`prompt-version-diff-tracker`](../prompt-version-diff-tracker/README.md)）留存前後版本 Diff。
 - 附上離線驗證集跑分對比（準確率變化、延遲變化、Token 消耗變化），確認無明顯回歸（Regression）後方可灰度發布。
+
+## 五、 實戰落地實證與三大避坑洞見
+
+[高合規多表病歷 LLM 稽核：50／450 評測與需求變更](../case-studies/high-compliance-audit-agent.md) 將方法落到兩層開發集與獨立盲測。該案例的 Dev-50 進一步拆為 Dev_Train 35 筆與隔離 Dev_Val 15 筆；只有前者可供錯誤分析。Blind-450 在 V5 雜湊凍結後單次執行，最終覆核尚未完成，與上文一般回歸測試範本須分開解讀。
+
+1. **小樣本天花板**：15 筆 Dev_Val 五代分類 Accuracy 都是 100%，但下游空值率由 66.7% 降到 0%，溯源率由 0% 升到 93.3%（14/15）。格式與證據指標不可省略。
+2. **一致性不是正確性**：盲測重複病患 15/15 一致，只證明可重複；必須與金標準對照雙軌進行，防止「穩定地錯」。Dev-50 的 100% 不可當作 Blind-450 準確率。
+3. **凍結版本與分層覆核**：SHA-256 固定本輪提示詞，4 筆 Uncertain 與 71 筆陽性共 75 筆優先覆核，相較 450 筆，優先隊列筆數減少約 83%。這是估算工作量，不是實測省時；仍需計入陰性抽核與實際覆核耗時。
+
+### English Summary
+
+The clinical audit case separates 35 tuning records, 15 unseen development records and one frozen 450-record blind run. Report accuracy against gold labels separately from completion and repeat consistency. The approximately 83% reduction describes the initial priority queue, not measured review-time savings.

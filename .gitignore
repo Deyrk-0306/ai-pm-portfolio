@@ -46,3 +46,20 @@ conversation-exports/
 *.p12
 credentials*.json
 service-account*.json
+
+# Clinical source data, local settings and transient exports
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+*.pdf
+!assets/cheng-hsiang-yu-resume-en.pdf
+private-settings*.json
+*.private.json
+config.local.*
+*.local.yaml
+*.local.yml
+private-lexicon*.json
+clinical-data/

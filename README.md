@@ -18,7 +18,8 @@
 
 | 作品 | 我的工作與公開內容 |
 | --- | --- |
-| [Voice-to-Form](case-studies/voice-to-form-agent.md) | 地端語音表單工作站：產品規劃、架構取捨、人機協作與跨部門交付 |
+| [Voice-to-Form](case-studies/voice-to-form-agent.md) | SDM 語音工作站：RTF 0.064、19 欄位、四層容錯；[互動路由](sdm-system/)／[完整架構](docs/ARCHITECTURE_AND_CASE_STUDY.md) |
+| [高合規多表病歷 LLM 稽核](case-studies/high-compliance-audit-agent.md) | Dev-50 50/50（κ=1.000）；Blind-450 完跑 100%、最終覆核進行中，不報盲測準確率 |
 | [Clinical Coding RAG](case-studies/clinical-coding-rag.md) | 臨床編碼輔助：專業知識檢索、提示詞迭代與評估邊界 |
 | [Prompt Diff Tracker](prompt-version-diff-tracker/) | 瀏覽器雙欄比對、評估指標紀錄與 JSON 匯入匯出 |
 | [Enterprise AI PM Playbook](enterprise-ai-pm-playbook/README.md) | 需求篩選、HITL、品質評估與上線治理框架 |
@@ -52,3 +53,42 @@ Public cases are abstracted; interface illustrations use synthetic content. The 
 ## License and reuse boundaries
 
 MIT covers original software and original generic documentation. Personal portraits, resumes, professional records, third-party text and trademarks are not granted for reuse by this license. The governance subproject uses independent descriptions and public reference links; no institutional source attachments or conversation exports are included.
+
+## 精選項目亮點
+
+### 實戰案例 1：地端 SDM 語音與表單系統
+
+[架構與需求變更](docs/ARCHITECTURE_AND_CASE_STUDY.md) · [互動路由展示](sdm-system/)
+
+自行完成需求、架構、軟體開發、模型評估與建置。一個月完成院內建置；串流 RTF 0.064、文字預覽 ≤ 2 秒、19 欄位輸出，包含長文及四層降級驗證。公開展示為純前端模擬，不接收真實音訊或執行醫療推論。
+
+### 實戰案例 2：高合規多表病歷 LLM 稽核
+
+[一頁評測與需求變更](case-studies/high-compliance-audit-agent.md)
+
+Dev_Train 35 筆、隔離 Dev_Val 15 筆，V5 合計 50/50（100%，κ=1.000）。另對 450 筆執行凍結版盲測：完跑 450/450、重複病患一致性 15/15、Uncertain 4/450（0.9%）。**最終覆核進行中，不能視為盲測準確率。** 優先覆核 75 筆，第一輪隊列筆數估計減少約 83%，不是實測省時。
+
+## Repository Structure
+
+```text
+case-studies/
+  voice-to-form-agent.md
+  high-compliance-audit-agent.md
+  clinical-coding-rag.md
+docs/
+  ARCHITECTURE_AND_CASE_STUDY.md
+sdm-system/
+  index.html
+  app.js
+  style.css
+enterprise-ai-pm-playbook/
+  02-hitl-and-eval-framework.md
+```
+
+## English Summary
+
+The SDM case documents a locally deployed speech-to-form system and includes an interactive failover simulation. A separate clinical audit case reports Dev-50 gold-standard agreement (50/50, κ=1.000) and a frozen 450-record blind run with 100% completion; final expert review is pending and blind accuracy is not reported. An approximately 83% reduction refers to initial priority-queue volume, not measured time savings.
+
+## Public-data boundary
+
+Zero-PHI applies to the public examples and technical notes: no clinical source records, institutional identifiers, private dictionaries or credentials are included. The named portfolio owner, portrait, contact details and personal resume are intentional public professional information. Existing Git history is not rewritten; sanitizing current files does not remove prior public versions.

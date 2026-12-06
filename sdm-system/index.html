@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="SDM 地端語音系統：查看資料流、模擬四層模型降級，閱讀實測指標與需求變更。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>SDM System Lab｜Cheng-Hsiang Yu</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到主要內容</a>
+  <header class="lab-header"><a href="../">← 回到作品集</a><span>SDM · SYSTEM LAB</span><button id="lab-theme" type="button" aria-pressed="false">深色模式</button></header>
+  <main id="main" class="lab-wrap">
+    <section class="lab-hero">
+      <p class="eyebrow">ON-PREMISES · SPEECH TO STRUCTURED FORM</p>
+      <h1>從對話到表單，<br>也考慮模型失效的時候。</h1>
+      <p>一個月完成地端建置的 SDM 語音工作站。這裡展示資料流、推論取捨與降級設計；點選故障情境，看看系統如何繼續交付表單。</p>
+      <div class="lab-metrics"><div><strong>0.064</strong><span>串流 RTF · 驗收門檻 &lt; 0.15</span></div><div><strong>≤ 2 秒</strong><span>滾動文字預覽延遲</span></div><div><strong>19 欄位</strong><span>結構化表單與最終共識</span></div></div>
+      <p class="lab-note">以上為作者提供的專案實測。下方為純前端設計模擬，不執行模型、收音、上傳或醫療判斷；不包含真實個案資料。</p>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="flow-heading">
+      <p class="eyebrow">01 · DATA FLOW</p><h2 id="flow-heading">資料如何通過系統</h2>
+      <ol class="lab-flow"><li><b>01</b><strong>記憶體串流</strong><p>Web Audio API → WSS<br>換診／斷線清理音訊</p></li><li><b>02</b><strong>語音與校正</strong><p>VAD → ASR 熱切換<br>OpenCC／術語正規化</p></li><li><b>03</b><strong>結構化推論</strong><p>19 欄位抽取<br>五類事實校正／聚焦補齊</p></li><li><b>04</b><strong>人工確認</strong><p>可編輯表單<br>列印／Word／PDF</p></li></ol>
+      <p class="lab-note">一次性 HIS 權杖不在 URL 攜帶個案資料；回寫正式系統為二期介面預留。PDF 轉檔暫存與音訊不落盤分開管理。</p>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="router-heading">
+      <div class="lab-section-heading"><div><p class="eyebrow">02 · FAILOVER EXPLORER</p><h2 id="router-heading">切換一個故障情境</h2></div><span class="lab-tag">設計模擬</span></div>
+      <div class="scenario-controls" role="group" aria-label="模型故障情境">
+        <button type="button" data-scenario="0" aria-pressed="true">正常運作</button>
+        <button type="button" data-scenario="1" aria-pressed="false">主模型失效</button>
+        <button type="button" data-scenario="2" aria-pressed="false">兩層模型失效</button>
+        <button type="button" data-scenario="3" aria-pressed="false">全模型不可用</button>
+      </div>
+      <ol id="router-path" class="router-path"><li data-tier="0" class="active"><span>PRIMARY</span><strong>Gemma 4 26B</strong><small>Structured Outputs</small><b>使用中</b></li><li data-tier="1"><span>BACKUP 01</span><strong>Nemotron 30B</strong><small>NVFP4 · vLLM</small><b>待命</b></li><li data-tier="2"><span>BACKUP 02</span><strong>Breeze 2 8B</strong><small>Ollama</small><b>待命</b></li><li data-tier="3"><span>FALLBACK</span><strong>規則式保底</strong><small>deterministic_fallback</small><b>待命</b></li></ol>
+      <div class="router-result" role="status" aria-live="polite" aria-atomic="true"><span id="route-number">ROUTE 01 / 04</span><h3 id="route-title">主模型產出結構化草稿</h3><p id="route-detail">以 Structured Outputs 抽取骨架，接續五類事實校正及第二輪補齊，最後交由人工確認。</p></div>
+      <p class="lab-note">降級維持表單工作流程，不表示備援與保底具有相同的內容完整度、正確性或延遲。保底表單保留待人工確認資訊。</p>
+    </section>
+
+    <section class="lab-panel" aria-labelledby="change-heading">
+      <p class="eyebrow">03 · PRODUCT DECISION</p><h2 id="change-heading">為什麼重構摘要管線？</h2>
+      <div class="decision-grid"><div><span>原需求</span><p>長對話自動整理成可編輯的結構化評估表。</p></div><div><span>遇到限制</span><p>JSON 結構不穩、關鍵事實漏填、多人立場錯置，且必須全離線。</p></div><div><span>做的取捨</span><p>分成結構抽取、規則取證與聚焦補齊，保留四層降級。</p></div><div><span>如何驗收</span><p>多人對談與 45 分鐘長文，檢查 19 欄位、共識與故障時的表單產出。</p></div></div>
+    </section>
+    <section class="lab-reading"><h2>再看深一點</h2><a href="../?document=docs%2FARCHITECTURE_AND_CASE_STUDY.md">完整架構、資料邊界與九項驗收 →</a><a href="../?document=case-studies%2Fhigh-compliance-audit-agent.md">另一個專案：50／450 多表病歷稽核 →</a></section>
+  </main>
+  <footer class="lab-wrap lab-footer">Zero-PHI 公開展示 · 合成情境 · 無個案資料或外部推論連線</footer>
+</body>
+</html>

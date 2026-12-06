@@ -13,12 +13,12 @@ output.mkdir(parents=True)
 
 files = [root / name for name in ['index.html', 'README.md', 'LICENSE']]
 public_dirs = ['assets', 'ai-governance-toolkit', 'case-studies', 'enablement',
-               'enterprise-ai-pm-playbook', 'prompt-version-diff-tracker', 'github-profile']
+               'enterprise-ai-pm-playbook', 'prompt-version-diff-tracker', 'github-profile', 'sdm-system']
 extensions = {'.html', '.css', '.js', '.mjs', '.json', '.svg', '.png', '.jpg', '.pdf', '.md'}
 for directory in public_dirs:
     files.extend(path for path in (root / directory).rglob('*')
                  if path.is_file() and path.suffix in extensions and not path.is_symlink())
-files.append(root / 'docs' / 'portfolio-guide.md')
+files.extend([root / 'docs' / 'portfolio-guide.md', root / 'docs' / 'ARCHITECTURE_AND_CASE_STUDY.md'])
 for path in files:
     if path.is_symlink():
         raise SystemExit('Symlinks cannot be staged')
