@@ -4,26 +4,57 @@
 
 **AI Product Manager · Technical PM · 6–7 年工程與專案交付經驗**
 
-將複雜的醫療與企業流程，轉化為可落地的 AI 產品。結合韌體工程、跨部門交付與 AI 上線治理，從需求釐清走到實際使用。
+從韌體交付到醫療 AI，把模糊需求轉成規格、模型決策與可用產品。主導開發與驗證，也把使用者回饋帶回每一次改版。
 
-**[個人作品集](https://deyrk-0306.github.io/ai-pm-portfolio/)** · **[互動 Demo](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)** · **[英文履歷](assets/cheng-hsiang-yu-resume-en.pdf)** · **[Email](mailto:a510286@gmail.com)**
+**[作品集首頁](https://deyrk-0306.github.io/ai-pm-portfolio/)** · **[英文履歷](assets/cheng-hsiang-yu-resume-en.pdf)** · **[Email](mailto:a510286@gmail.com)**
 
-## New project: Healthcare AI Governance Hub
+## 精選交付：結果、決策與驗證
 
-[治理工具與專案說明](ai-governance-toolkit/README.md) · [Live Demo](https://deyrk-0306.github.io/ai-pm-portfolio/ai-governance-toolkit/)
+以下數據來自作者提供的專案彙總或使用者回饋；公開 repo 不包含原始病歷、音訊或院內跑測環境，不能在此重跑正式實驗。各項結果的資料範圍與限制附在同一列。
 
-以公開資料獨立設計的 Governance-as-Code 示範：風險規劃、九項透明性準備、治理燈號模擬與檢核表匯出。非任何機構內部政策，也不提供法遵認證。程式與公開來源對照可於子專案說明中檢閱。
+### 01｜SDM Voice-to-Form：讓個管師從手動整理，轉為確認 AI 草稿
 
-## Selected work
+**我的角色**：主導需求、規格、時程、架構、軟體開發、模型評估與地端建置；使用端提供素材並驗收內容與操作體驗。
 
-| 作品 | 我的工作與公開內容 |
+| 改善面向 | 結果 | 來源與範圍 |
+| --- | --- | --- |
+| 欄位錯置 | **10 次 → 0 次** | **專案測試彙總**：同批 10 科室調校範例，模型與管線共同調整；不是未見資料準確率 |
+| 整體整理省時 | **每案估計 40–60 分鐘** | **使用者估計**：個管師回饋，依個案長度而異；非計時實測，尚未提供樣本數與前後計時分布 |
+| 串流處理效能 | **RTF 0.064** | **專案測試彙總**：RTF 不是生成延遲，也不是端到端省時；量測細節見案例 |
+| 工作流交付 | **病人歸檔條碼已完成** | **進度回報**：HIS API 串接待聯測，不列為已交付成果 |
+
+**關鍵決策**：單輪生成無法穩定放對欄位，因此比較模型並改為結構化抽取、原文取證校正與第二輪缺漏檢查。個管師反映文字編輯與列印預覽分離，促成可直接編輯並同步匯出的表單流程。
+
+**測試方法**：10 個重點科室範例；各比較條件預熱 1 次、正式 3 次，效能以中位數彙整。欄位錯置的 10 次與 0 次是既有彙總，不自行擴寫成 30 次或 300 次測試，也不把模型與管線共同改善歸因於單一模型。
+
+[成果、測試條件與取捨](case-studies/voice-to-form-agent.md) · [完整技術架構](docs/ARCHITECTURE_AND_CASE_STUDY.md) · [互動路由模擬](https://deyrk-0306.github.io/ai-pm-portfolio/sdm-system/)
+
+### 02｜高合規多表病歷 LLM 稽核：答案對，還要能交付
+
+**產品重點**：將專家判讀邏輯轉成提示詞與分流規則，追蹤分類結果以外的欄位可解析性、證據溯源及缺資料處理。
+
+| 改善面向 | 結果 | 來源與範圍 |
+| --- | --- | --- |
+| 下游欄位空值 | **10/15 → 0/15** | **專案測試彙總**：同一 Dev_Val，V1 → V2；從下游交付問題反推格式規則 |
+| 病理單號溯源 | **0/15 → 14/15（93.3%）** | **專案測試彙總**：Dev_Val，V1 → V5；不是 Blind-450 的溯源成績 |
+| 凍結版盲測執行 | **450/450 完跑** | **專案執行彙總**：執行完成率，不是判讀準確率 |
+| 最終盲測品質 | **專家覆核進行中** | **待驗證**：尚不提供 Blind-450 的 Accuracy、F1、Precision、Recall 或 κ |
+
+**關鍵決策**：不以單一 Accuracy 當作交付標準；加入證據欄位與陽性／陰性／Uncertain 分流，讓專家優先覆核高風險紀錄。
+
+**開發集組成**：35 筆調校＋15 筆驗證。V5 在 Dev-50 合計 50/50（κ=1.000），包含參與調校的資料；小樣本與版本回測限制詳列於案例。優先隊列 75/450、減少約 83.3% 指的是第一輪隊列筆數估算，不是實測工時節省。
+
+[五代版本比較、失敗案例與評測邊界](case-studies/high-compliance-audit-agent.md)
+
+## 支撐交付的工具與方法
+
+| 作品 | 用途與入口 |
 | --- | --- |
-| [Voice-to-Form](case-studies/voice-to-form-agent.md) | SDM 語音工作站：RTF 0.064、19 欄位、四層容錯；[互動路由](sdm-system/)／[完整架構](docs/ARCHITECTURE_AND_CASE_STUDY.md) |
-| [高合規多表病歷 LLM 稽核](case-studies/high-compliance-audit-agent.md) | Dev-50 50/50（κ=1.000）；Blind-450 完跑 100%、最終覆核進行中，不報盲測準確率 |
-| [Clinical Coding RAG](case-studies/clinical-coding-rag.md) | 臨床編碼輔助：專業知識檢索、提示詞迭代與評估邊界 |
-| [Prompt Diff Tracker](prompt-version-diff-tracker/) | 瀏覽器雙欄比對、評估指標紀錄與 JSON 匯入匯出 |
+| [Prompt Diff Tracker](prompt-version-diff-tracker/) | 雙欄 Prompt 比對、指標紀錄與 JSON 匯入匯出；[互動工具](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)不執行模型評測 |
+| [Healthcare AI Governance Hub](ai-governance-toolkit/README.md) | 以公開資料獨立設計的治理準備工具；[Live Demo](https://deyrk-0306.github.io/ai-pm-portfolio/ai-governance-toolkit/)，非機構政策或合規認證 |
+| [Clinical Coding RAG](case-studies/clinical-coding-rag.md) | 專業知識檢索、提示詞迭代與人工確認流程 |
 | [Enterprise AI PM Playbook](enterprise-ai-pm-playbook/README.md) | 需求篩選、HITL、品質評估與上線治理框架 |
-| [AI Enablement Workshop](enablement/ai-workshop-curriculum.md) | 企業 AI 教育訓練課程與可複用 Prompt 模板 |
+| [AI Enablement Workshop](enablement/ai-workshop-curriculum.md) | 教育訓練課程與可複用 Prompt 模板 |
 
 ## Background
 
@@ -38,57 +69,22 @@ Understand the workflow. Make trade-offs explicit. Keep people in the loop. Eval
 
 [完整方法論與能力矩陣](docs/portfolio-guide.md) · [GitHub Profile 素材](github-profile/README.md)
 
+## English Summary
+
+I turn ambiguous workflow needs into specifications, model decisions and working AI products. In the SDM project, field-placement errors fell from 10 to 0 on the same 10 departmental tuning examples after model and pipeline changes. A case manager estimated 40–60 minutes saved per case; this is user feedback, not stopwatch-measured time savings. HIS integration remains pending joint testing.
+
+A separate clinical audit case improved downstream null fields from 10/15 to 0/15 and pathology-ID traceability from 0/15 to 14/15 on Dev_Val. The frozen 450-record blind run completed, but final expert review is still pending; blind classification accuracy is not reported. All figures are owner-reported aggregates, not results reproduced by this public repository.
+
 ## Local preview
 
-This portfolio is a buildless static site compatible with GitHub Pages. No API keys or package installation are required.
+This is a buildless static site. No API keys or package installation are required.
 
 ```sh
 python -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open `http://127.0.0.1:4173/`. After editing case-study Markdown files, run `python scripts/build-documents.py` to refresh the document reader bundle.
+Open `http://127.0.0.1:4173/`. After editing Markdown, run `python scripts/build-documents.py` to refresh the document viewer. Interactive illustrations use synthetic content and do not execute clinical inference.
 
-Public cases are abstracted; interface illustrations use synthetic content. The Prompt Diff Tracker records evaluation metrics and does not execute model evaluation.
+## License and public-data boundary
 
-## License and reuse boundaries
-
-MIT covers original software and original generic documentation. Personal portraits, resumes, professional records, third-party text and trademarks are not granted for reuse by this license. The governance subproject uses independent descriptions and public reference links; no institutional source attachments or conversation exports are included.
-
-## 精選項目亮點
-
-### 實戰案例 1：地端 SDM 語音與表單系統
-
-[架構與需求變更](docs/ARCHITECTURE_AND_CASE_STUDY.md) · [互動路由展示](sdm-system/)
-
-自行完成需求、架構、軟體開發、模型評估與建置。一個月完成院內建置；串流 RTF 0.064、文字預覽 ≤ 2 秒、19 欄位輸出，包含長文及四層降級驗證。公開展示為純前端模擬，不接收真實音訊或執行醫療推論。
-
-### 實戰案例 2：高合規多表病歷 LLM 稽核
-
-[一頁評測與需求變更](case-studies/high-compliance-audit-agent.md)
-
-Dev_Train 35 筆、隔離 Dev_Val 15 筆，V5 合計 50/50（100%，κ=1.000）。另對 450 筆執行凍結版盲測：完跑 450/450、重複病患一致性 15/15、Uncertain 4/450（0.9%）。**最終覆核進行中，不能視為盲測準確率。** 優先覆核 75 筆，第一輪隊列筆數估計減少約 83%，不是實測省時。
-
-## Repository Structure
-
-```text
-case-studies/
-  voice-to-form-agent.md
-  high-compliance-audit-agent.md
-  clinical-coding-rag.md
-docs/
-  ARCHITECTURE_AND_CASE_STUDY.md
-sdm-system/
-  index.html
-  app.js
-  style.css
-enterprise-ai-pm-playbook/
-  02-hitl-and-eval-framework.md
-```
-
-## English Summary
-
-The SDM case documents a locally deployed speech-to-form system and includes an interactive failover simulation. A separate clinical audit case reports Dev-50 gold-standard agreement (50/50, κ=1.000) and a frozen 450-record blind run with 100% completion; final expert review is pending and blind accuracy is not reported. An approximately 83% reduction refers to initial priority-queue volume, not measured time savings.
-
-## Public-data boundary
-
-Zero-PHI applies to the public examples and technical notes: no clinical source records, institutional identifiers, private dictionaries or credentials are included. The named portfolio owner, portrait, contact details and personal resume are intentional public professional information. Existing Git history is not rewritten; sanitizing current files does not remove prior public versions.
+MIT covers original software and original generic documentation. Personal portraits, resumes, professional records, third-party text and trademarks are not granted for reuse by this license. No clinical source records, institutional identifiers, private dictionaries or credentials are included. The named portfolio owner, portrait, contact details and personal resume are intentional public professional information. Existing Git history is not rewritten; sanitizing current files does not remove prior public versions.
