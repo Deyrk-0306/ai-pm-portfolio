@@ -1,4 +1,4 @@
-# AI 護理交班｜協助護理部設計有文獻依據的驗證方法
+# AI 護理交班｜協助護理部規劃 AI 治理與驗證方法
 
 > **專案階段：方案設計與跨單位對齊，評閱與成效尚待執行。** 本頁呈現作者的規劃與設計工作，不把樣本規模、過關條件或預期效益當成已達成結果。公開內容經抽象化，不含病歷、內部簡報、機構名稱、同仁資訊或院內專用表單；不作為臨床操作或法遵認證依據。
 
@@ -6,7 +6,7 @@
 
 ## 問題與我的責任
 
-既有 AI 護理交班系統已在使用。我的任務是協助護理部思考如何驗證內容品質與實務可用性，並查找、整理相關論文，讓評閱方法與指標選擇有依據。本案沒有介入修改原系統、調整生成模型或開發功能，驗證方案也不等於已完成實驗。
+既有 AI 護理交班系統已在使用。我的任務是協助護理部規劃符合 AI 治理規範方向的驗證與監測方法，將透明性、品質評估、人工覆核及持續管理要求轉成方案；同時查找、整理相關論文，讓評閱方法與指標選擇有依據。本案沒有介入修改原系統、調整生成模型或開發功能。規劃以符合治理要求為目標，不代表已完成符合性確認或驗證實驗。
 
 我的工作聚焦驗證方法與文獻整理：協助規劃樣本與評閱分工、整理評分尺規與問題分類、比較 AI 輔助稽核及後續監測方向，並將方法整理成主管詳細版與護理長圖解版材料。臨床專家負責確認專業判讀與安全條件；方案核定、實際執行與最終驗收由相關單位依權責決定。
 
@@ -92,4 +92,4 @@
 
 ## English Summary
 
-I support the nursing department in designing literature-informed validation methods for an existing AI handoff system. My work covers research review, evaluation-protocol planning, rubric organization and communication materials; it does not include modifying the system, tuning its generation model or developing features. The proposal considers ten warm-up records and 100 formal reviews, three dimensions scored from 1 to 3, expert review and potential shadow-mode AI auditing. Another 20–30 synthetic stress cases are proposed. These are planning quantities, not completed experiments. The two-reviewer assignment reduces initial assignments from 300 to 200 in the design, not measured working time. Local evaluation results and the applicability of individual literature references remain to be established.
+I support the nursing department in planning literature-informed validation and monitoring toward AI governance requirements for an existing handoff system. Governance conformance remains subject to review by the responsible units. My work covers research review, evaluation-protocol planning, rubric organization and communication materials; it does not include modifying the system, tuning its generation model or developing features. The proposal considers ten warm-up records and 100 formal reviews, three dimensions scored from 1 to 3, expert review and potential shadow-mode AI auditing. Another 20–30 synthetic stress cases are proposed. These are planning quantities, not completed experiments. The two-reviewer assignment reduces initial assignments from 300 to 200 in the design, not measured working time. Local evaluation results and the applicability of individual literature references remain to be established.

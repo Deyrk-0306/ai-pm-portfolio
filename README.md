@@ -46,9 +46,9 @@
 
 [五代版本比較、失敗案例與評測邊界](case-studies/high-compliance-audit-agent.md)
 
-### 03｜AI 護理交班：協助護理部設計有文獻依據的驗證方法
+### 03｜AI 護理交班：協助護理部規劃 AI 治理與驗證方法
 
-**我的角色**：協助護理部規劃既有 AI 系統的驗證方法，查找及整理論文依據、評分尺規與評閱流程，製作主管／護理端兩種溝通版本；不涉及原系統修改、模型調整或功能開發。
+**我的角色**：協助護理部規劃符合 AI 治理規範方向的驗證與監測方案，整理透明性、人工覆核、持續管理及論文依據，並轉成評分尺規、評閱流程與主管／護理端溝通材料；不涉及原系統修改、模型調整或功能開發。治理符合性仍待相關單位確認。
 
 **透明性對齊**：參照衛福部公開的九大 AI 透明性資訊，整理方法、文獻與待補證據的對照；呈現規劃工作，不宣稱九項均已驗證或取得認證。[官方公開資料](https://www.mohw.gov.tw/dl-95685-93088d94-4aa3-48f4-9dce-00ea2f2efaed.html#page=18)
 
@@ -88,7 +88,7 @@ Understand the workflow. Make trade-offs explicit. Keep people in the loop. Eval
 
 ## English Summary
 
-A third case covers support for the nursing department in designing literature-informed validation methods for an existing AI handoff system. I help organize research evidence, evaluation protocols, a shared rubric and communication materials. This work does not include system changes or feature development. Proposed sample sizes and review-assignment reduction are planning quantities, not completed validation or measured savings.
+A third case covers support for the nursing department in planning AI governance, literature-informed validation and monitoring for an existing handoff system; governance conformance remains subject to responsible-unit review. I help organize research evidence, evaluation protocols, a shared rubric and communication materials. This work does not include system changes or feature development. Proposed sample sizes and review-assignment reduction are planning quantities, not completed validation or measured savings.
 
 I turn ambiguous workflow needs into specifications, model decisions and working AI products. In the SDM project, field-placement errors fell from 10 to 0 on the same 10 departmental tuning examples after model and pipeline changes. A case manager estimated 40–60 minutes saved per case; this is user feedback, not stopwatch-measured time savings. HIS integration remains pending joint testing.
 
