@@ -16,6 +16,7 @@
 .audit-cover{background:#e7ede7;color:#244b3c;padding:35px;display:flex;flex-direction:column;justify-content:center;min-height:280px}.audit-cover>span{font-size:12px;letter-spacing:.1em}.audit-cover strong{font:64px/1.2 var(--display);font-variant-numeric:tabular-nums;letter-spacing:-.06em;margin:20px 0 8px}.audit-cover p{font-size:12px;letter-spacing:.05em}.audit-cover small{font-size:12px;line-height:1.8;margin-top:22px}.project-content .project-link+.project-link{margin-left:18px}html[data-theme=dark] .audit-cover{background:#20372d;color:#dbe7de}@media(max-width:760px){.audit-cover{min-height:240px;padding:28px}.project-content .project-link+.project-link{margin-left:0;display:block;width:max-content}}
 
 /* Evidence-led portfolio: figures stay next to their scope and source. */
+.nursing-cover{background:var(--tint);color:var(--ink)}.nursing-cover h3{font-size:28px;line-height:1.5;margin:24px 0}.nursing-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;margin-top:15px}.nursing-flow b{font-weight:400;color:var(--muted)}.nursing-cover>small{color:var(--muted)}html[data-theme=dark] .nursing-cover{background:var(--tint);color:var(--ink)}
 .hero{padding-top:58px;padding-bottom:58px;gap:44px;min-height:620px;grid-template-columns:1fr 1fr}
 .evidence-board{min-width:0;display:grid;gap:14px}
 .evidence-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}

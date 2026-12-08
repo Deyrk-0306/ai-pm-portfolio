@@ -46,6 +46,23 @@
 
 [五代版本比較、失敗案例與評測邊界](case-studies/high-compliance-audit-agent.md)
 
+### 03｜AI 護理交班：協助護理部設計有文獻依據的驗證方法
+
+**我的角色**：協助護理部規劃既有 AI 系統的驗證方法，查找及整理論文依據、評分尺規與評閱流程，製作主管／護理端兩種溝通版本；不涉及原系統修改、模型調整或功能開發。
+
+**透明性對齊**：參照衛福部公開的九大 AI 透明性資訊，整理方法、文獻與待補證據的對照；呈現規劃工作，不宣稱九項均已驗證或取得認證。[官方公開資料](https://www.mohw.gov.tw/dl-95685-93088d94-4aa3-48f4-9dce-00ea2f2efaed.html#page=18)
+
+| 設計面向 | 規劃內容 | 目前狀態 |
+| --- | --- | --- |
+| 專家評閱 | 10 份暖身＋100 份正式評閱，3 位護理長分工、每份由 2 人獨立評閱 | **方案設計**，不是完成評閱的結果 |
+| 一致的評分語言 | 完整性／正確性／精簡度，三維度 1–3 分 | **尺規與回饋規劃**，評分結果待取得 |
+| AI 輔助稽核 | 規則＋異質模型影子評估，另規劃 20–30 份合成壓力案例 | **待執行驗證**，尚不報攔截率或準確率 |
+| 持續品質管理 | 回溯品質驗證 → 成效評估 → 常態監測 | **規劃與對齊中**，不宣稱已達成省時或完成部署 |
+
+**關鍵取捨**：AI 稽核先與護理長獨立評閱對照，不直接替生成 AI 背書；將原始資料不足與 AI 錯誤分開追蹤。每份由 2 人而非 3 人評閱，初始評閱指派數可由 300 次降至 200 次（設計推算）；這不是實測省下 1/3 工時，分歧裁決與暖身仍需另計。
+
+[驗證設計、責任範圍與下一步](case-studies/nursing-handoff-evaluation.md)
+
 ## 支撐交付的工具與方法
 
 | 作品 | 用途與入口 |
@@ -70,6 +87,8 @@ Understand the workflow. Make trade-offs explicit. Keep people in the loop. Eval
 [完整方法論與能力矩陣](docs/portfolio-guide.md) · [GitHub Profile 素材](github-profile/README.md)
 
 ## English Summary
+
+A third case covers support for the nursing department in designing literature-informed validation methods for an existing AI handoff system. I help organize research evidence, evaluation protocols, a shared rubric and communication materials. This work does not include system changes or feature development. Proposed sample sizes and review-assignment reduction are planning quantities, not completed validation or measured savings.
 
 I turn ambiguous workflow needs into specifications, model decisions and working AI products. In the SDM project, field-placement errors fell from 10 to 0 on the same 10 departmental tuning examples after model and pipeline changes. A case manager estimated 40–60 minutes saved per case; this is user feedback, not stopwatch-measured time savings. HIS integration remains pending joint testing.
 
