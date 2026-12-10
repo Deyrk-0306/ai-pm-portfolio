@@ -33,6 +33,7 @@ flowchart TD
 | [01-ai-use-case-triage-matrix.md](./01-ai-use-case-triage-matrix.md) | **需求評估與優先級排序框架** | 跨部門盤點痛點、決定「哪些值得做 Agent、哪些用傳統自動化、哪些先不做」 |
 | [02-hitl-and-eval-framework.md](./02-hitl-and-eval-framework.md) | **人機協作（HITL）與品質評估（Eval）規範** | 設計 AI 與人類分工斷點、建立 50/450 黃金測試集、定義線上成效指標 |
 | [03-enterprise-ai-governance-checklist.md](./03-enterprise-ai-governance-checklist.md) | **企業 AI 上線前資安與治理檢核表** | 評估 PII 去識別化、雲端 vs. 地端算力選型、Token 預算控管與誤判責任歸屬 |
+| [04-the-algorithm-five-steps.md](./04-the-algorithm-five-steps.md) | **減法優先的自動化順序（質疑 → 刪除 → 簡化 → 加速 → 自動化）** | 業務單位直接要求「全自動 AI」、或團隊想跳過需求盤點直接開發時 |
 
 ---
 
