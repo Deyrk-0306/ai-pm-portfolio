@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Algorithm — AI 產品與流程極簡化決策工具</title>
+  <meta name="description" content="把 The Algorithm 的五步驟工程決策順序，變成 AI 產品經理的互動決策畫布：先質疑需求、刪除冗餘、簡化架構、加速評測，最後才談自動化。" />
+  <meta name="author" content="余政襄 Cheng-Hsiang Yu" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="The Algorithm — AI 產品與流程極簡化決策工具" />
+  <meta property="og:description" content="五步驟順序鎖定的互動工具：前四步減法與驗證沒做完，第 5 步自動化不會解鎖。可匯出 Markdown 決策報告。" />
+  <meta property="og:image" content="https://repository-images.githubusercontent.com/1480098278/8ba54194-d2f6-4739-9c5a-593485418c7c" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 自定義捲軸與微動畫 */
+    body {
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    }
+    .step-transition {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    input[type="range"] {
+      accent-color: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 flex items-center justify-center font-bold text-lg shadow-sm shrink-0">
+          ∑
+        </div>
+        <div class="truncate">
+          <h1 class="text-base sm:text-lg font-bold tracking-tight truncate">
+            The Algorithm <span class="text-slate-400 font-normal mx-1">|</span> AI 產品與流程極簡化決策工具
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">
+            先質疑、再刪除、簡化並加速，最後一步才導入 AI 自動化（First Principles PM Workbench）
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- 深淺色模式切換 -->
+        <button id="themeToggleBtn" type="button" aria-label="切換深淺色主題"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition">
+          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path>
+          </svg>
+          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- 重置按鈕 -->
+        <button id="resetBtn" type="button"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+          清空重置
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast 訊息提示框 (取代 alert) -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 主內容區 -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- 專案基本設定與預設範例列 -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 mb-1.5">
+            PROJECT CONTEXT · 專案基本盤點
+          </span>
+          <h2 class="text-lg font-bold">定義要重塑的產品或營運流程</h2>
+        </div>
+
+        <!-- 一鍵載入面試/實戰範例 -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-500 dark:text-slate-400 mr-1">快速載入實戰範例：</span>
+          <button type="button" onclick="loadPreset('audit')"
+            class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 hover:opacity-90 transition shadow-sm">
+            範例一：高合規文件稽核 RAG
+          </button>
+          <button type="button" onclick="loadPreset('support')"
+            class="px-3 py-2 rounded-xl text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+            範例二：企業客服工單智慧分流
+          </button>
+        </div>
+      </div>
+
+      <!-- 專案輸入表單 -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+        <div>
+          <label for="projectName" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
+            專案 / 產品名稱
+          </label>
+          <input id="projectName" type="text" placeholder="例如：多源非結構化文件自動稽核系統"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label for="targetUser" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
+            核心使用角色 / 業務單位
+          </label>
+          <input id="targetUser" type="text" placeholder="例如：法遵稽核專員、第一線審核人員"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label for="corePainPoint" class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1.5">
+            原始痛點與耗時現況
+          </label>
+          <input id="corePainPoint" type="text" placeholder="例如：人工跨表比對每案耗時 45 分鐘且易漏看"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+      </div>
+    </section>
+
+    <!-- 雙欄主工作區：左側五步驟精靈 (7/12) + 右側即時決策報告 (5/12) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- 左側：五步驟順序鎖定精靈 -->
+      <div class="lg:col-span-7 space-y-5">
+
+        <!-- 步驟進度導覽條 -->
+        <nav aria-label="五步驟進度" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-3 sm:p-4 shadow-sm">
+          <div class="grid grid-cols-5 gap-1.5 sm:gap-2" id="stepTabs">
+            <!-- 由 JS 動態渲染狀態 -->
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+            <span id="gatekeeperHint">嚴格順序規則：必須先完成前 4 步減法與優化，才能解鎖第 5 步「AI 自動化」。</span>
+            <span id="progressText" class="font-semibold text-emerald-600 dark:text-emerald-400">0 / 5 完成</span>
+          </div>
+        </nav>
+
+        <!-- STEP 1: 質疑每一項需求 -->
+        <section id="panel-1" class="step-panel bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">STEP 1</span>
+                <span class="text-xs font-medium text-slate-400">Make Requirements Less Dumb</span>
+              </div>
+              <h3 class="text-xl font-bold mt-1">質疑每一項需求</h3>
+            </div>
+            <span id="badge-step1" class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+              待檢核
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+            每一項需求都必須有<strong>具體負責人（人名，而非籠統的部門）</strong>背書。預設所有需求（即使來自高層）都可能包含過度設計或過時假設，先釐清「為什麼做」而非「怎麼用 AI 做」。
+          </p>
+
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="reqOwner" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  需求具體負責人（請填人名＋職稱，勿只寫部門） <span class="text-rose-500">*</span>
+                </label>
+                <input id="reqOwner" type="text" placeholder="例如：王大明（品保稽核組長）"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+              <div>
+                <label for="successMetric" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                  最終量化業務指標（North Star Metric） <span class="text-rose-500">*</span>
+                </label>
+                <input id="successMetric" type="text" placeholder="例如：單件審核工時從 45 分鐘降至 5 分鐘內"
+                  class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              </div>
+            </div>
+
+            <div>
+              <label for="challengedAssumption" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                被你推翻或修正的「不合理原始需求」是什麼？
+              </label>
+              <textarea id="challengedAssumption" rows="2" placeholder="例如：業務單位原本要求「100% 全自動無人審核直接放行」，經釐清法規紅線後，修正為「AI 輔助預審＋高風險件保留人工複核」。"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+            </div>
+
+            <!-- 合理性雙重檢核開關 -->
+            <div class="bg-slate-50 dark:bg-slate-800/60 rounded-xl p-4 space-y-3 border border-slate-200/70 dark:border-slate-700/70">
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input id="chkNamedOwner" type="checkbox" class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-sm text-slate-700 dark:text-slate-200">
+                  <strong>已鎖定具體人名負責人</strong>：若流程出錯或指標未達標，有明確的單一窗口負責拍板。
+                </span>
+              </label>
+              <label class="flex items-start gap-3 cursor-pointer">
+                <input id="chkNotAiForAi" type="checkbox" class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500" />
+                <span class="text-sm text-slate-700 dark:text-slate-200">
+                  <strong>非「為了用 AI 而用 AI」</strong>：已確認此問題無法靠單純修補舊表單或資料庫查詢解決。
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mt-6 flex justify-end">
+            <button type="button" onclick="completeStep1()"
+              class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-sm font-semibold hover:opacity-90 transition shadow-sm">
+              確認需求合理，進入第 2 步：刪除冗餘 →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 2: 刪除不必要流程 -->
+        <section id="panel-2" class="step-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">STEP 2</span>
+                <span class="text-xs font-medium text-slate-400">Delete the Part or Process</span>
+              </div>
+              <h3 class="text-xl font-bold mt-1">刪除不必要的步驟與欄位</h3>
+            </div>
+            <span id="deletionRatioBadge" class="px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              精簡率：0%
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+            點擊下方現有流程步驟即可將其<strong>「砍除（Delete）」</strong>。演算法鐵律：<strong>如果你最後沒有被迫加回至少 10% 的步驟，代表你刪得還不夠徹底！</strong>
+          </p>
+
+          <!-- 新增自訂流程步驟 -->
+          <div class="flex gap-2 mb-4">
+            <input id="newStepInput" type="text" placeholder="新增現有作業步驟或表單欄位（按 Enter 加入）..."
+              onkeydown="if(event.key==='Enter'){event.preventDefault(); addWorkflowStep();}"
+              class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button type="button" onclick="addWorkflowStep()"
+              class="px-4 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-sm font-medium transition shrink-0">
+              + 新增步驟
+            </button>
+          </div>
+
+          <!-- 互動式步驟列表 -->
+          <div id="workflowStepsList" class="space-y-2 mb-4">
+            <!-- JS 動態渲染 -->
+          </div>
+
+          <!-- 精簡率警告/鼓勵橫幅 -->
+          <div id="deletionFeedbackBox" class="rounded-xl p-3.5 text-xs sm:text-sm border mb-5 transition-all">
+            <!-- JS 動態更新 -->
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="goToStep(1)"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+              ← 上一步
+            </button>
+            <button type="button" onclick="completeStep2()"
+              class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-sm font-semibold hover:opacity-90 transition shadow-sm">
+              完成流程瘦身，進入第 3 步：簡化與優化 →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 3: 簡化與優化 -->
+        <section id="panel-3" class="step-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">STEP 3</span>
+                <span class="text-xs font-medium text-slate-400">Simplify and Optimize</span>
+              </div>
+              <h3 class="text-xl font-bold mt-1">簡化架構與算力延遲優化</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+              防過度工程化
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+            只有在完成前兩步之後才能優化。優先選擇<strong>最簡單、低延遲、可解釋性最高</strong>的技術組合，避免一開始就盲目微調（Fine-tuning）或堆疊複雜 Multi-Agent。
+          </p>
+
+          <!-- 架構選型卡片 -->
+          <div class="mb-5">
+            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">
+              選擇核心技術架構（依複雜度由低至高排列）
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="archOptionsGrid">
+              <!-- JS 動態渲染架構選項 -->
+            </div>
+          </div>
+
+          <!-- 延遲與隱私邊界控制 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+            <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+              <div class="flex justify-between items-center mb-1.5">
+                <label for="latencySlider" class="text-xs font-semibold text-slate-700 dark:text-slate-300">目標端到端延遲上限</label>
+                <span id="latencyValueLabel" class="text-sm font-bold text-emerald-600 dark:text-emerald-400">&lt; 2.0 秒</span>
+              </div>
+              <input id="latencySlider" type="range" min="0.5" max="10" step="0.5" value="2"
+                oninput="updateLatencyLabel(this.value)" class="w-full cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1">
+                <span>0.5s (即時互動)</span>
+                <span>5s (一般查詢)</span>
+                <span>10s (背景批次)</span>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
+              <label for="privacyMode" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                資安與資料留存護欄（Guardrails）
+              </label>
+              <select id="privacyMode" onchange="updateReport()"
+                class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                <option value="地端私有化部署＋純記憶體運算零硬碟留存">地端私有化部署＋純記憶體運算零硬碟留存</option>
+                <option value="企業 VPC 專線＋敏感個資自動遮罩（PII Masking）">企業 VPC 專線＋敏感個資自動遮罩（PII Masking）</option>
+                <option value="商業雲端 API＋零資料訓練協議（Zero Data Retention）">商業雲端 API＋零資料訓練協議（Zero Data Retention）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="goToStep(2)"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+              ← 上一步
+            </button>
+            <button type="button" onclick="completeStep3()"
+              class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-sm font-semibold hover:opacity-90 transition shadow-sm">
+              鎖定極簡架構，進入第 4 步：加快週期 →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 4: 加快週期時間 -->
+        <section id="panel-4" class="step-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900">STEP 4</span>
+                <span class="text-xs font-medium text-slate-400">Accelerate Cycle Time</span>
+              </div>
+              <h3 class="text-xl font-bold mt-1">加快迭代與自動化評測（Evals）週期</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl text-xs font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+              量化良率驗證
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+            方向正確且架構極簡後，建立<strong>自動化回歸測試與盲測基準集（Golden Dataset）</strong>，讓每次 Prompt 或規則調整都能在幾分鐘內驗證良率，而不是靠人工逐筆肉眼抽查。
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+            <div>
+              <label for="evalDatasetSize" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                盲測黃金資料集規模（Golden Dataset）
+              </label>
+              <input id="evalDatasetSize" type="text" placeholder="例如：450 份歷史真實案例盲測集"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+            <div>
+              <label for="cycleReduction" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+                驗證與測試週期縮短成效
+              </label>
+              <input id="cycleReduction" type="text" placeholder="例如：自動化腳本取代人工比對，減少 80% 測試工時"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            </div>
+          </div>
+
+          <div class="mb-5">
+            <label for="groundingMechanism" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
+              可解釋性與防幻覺驗證機制（Source Grounding）
+            </label>
+            <input id="groundingMechanism" type="text" placeholder="例如：強制輸出原文段落溯源（Citation）＋ 88 條確定性規則雙重交叉核對"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="goToStep(3)"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+              ← 上一步
+            </button>
+            <button type="button" onclick="completeStep4()"
+              class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-500 transition shadow-sm">
+              驗證通過！解鎖第 5 步：AI 自動化 →
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 5: 自動化 (解鎖後可用) -->
+        <section id="panel-5" class="step-panel hidden bg-white dark:bg-slate-900 rounded-2xl border border-emerald-200 dark:border-emerald-800/80 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-start justify-between gap-3 mb-4">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-emerald-600 text-white">STEP 5 · UNLOCKED</span>
+                <span class="text-xs font-medium text-emerald-600 dark:text-emerald-400">Automate with Human-in-the-Loop</span>
+              </div>
+              <h3 class="text-xl font-bold mt-1">導入 AI 自動化與三態分流邊界</h3>
+            </div>
+            <span id="autoRateBadge" class="px-3 py-1 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+              自動處理率：99.1%
+            </span>
+          </div>
+
+          <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5">
+            恭喜完成前四步減法與驗證！現在可以安全地導入自動化。設定系統的<strong>三態輸出分流比例</strong>，將高信心案例交給 AI 自動結案，僅把邊界模糊的極少數案件交由專家覆核。
+          </p>
+
+          <!-- 三態分流滑桿控制 -->
+          <div class="bg-slate-50 dark:bg-slate-800/60 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-700/80 space-y-4 mb-5">
+            <!-- 視覺化比例條 -->
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-2">
+                <span class="text-emerald-600 dark:text-emerald-400">確定通過 (<span id="lblPass">72.0</span>%)</span>
+                <span class="text-rose-600 dark:text-rose-400">確定不通過 (<span id="lblReject">27.1</span>%)</span>
+                <span class="text-amber-600 dark:text-amber-400">人工覆核 (<span id="lblHuman">0.9</span>%)</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-700">
+                <div id="barPass" class="bg-emerald-500 transition-all duration-200" style="width: 72%"></div>
+                <div id="barReject" class="bg-rose-500 transition-all duration-200" style="width: 27.1%"></div>
+                <div id="barHuman" class="bg-amber-400 transition-all duration-200" style="width: 0.9%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <label for="humanReviewSlider">人工覆核保留比例（不確定案例）</label>
+                  <span class="font-bold text-amber-600 dark:text-amber-400" id="humanSliderVal">0.9%</span>
+                </div>
+                <input id="humanReviewSlider" type="range" min="0" max="30" step="0.1" value="0.9"
+                  oninput="recalcRouting()" class="w-full cursor-pointer" />
+                <p class="text-[11px] text-slate-400 mt-1">建議保留 0.5%～5% 作為高風險案件安全閥</p>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-medium mb-1">
+                  <label for="passShareSlider">自動結案中「確定通過」佔比</label>
+                  <span class="font-bold text-emerald-600 dark:text-emerald-400" id="passShareVal">73%</span>
+                </div>
+                <input id="passShareSlider" type="range" min="10" max="95" step="1" value="73"
+                  oninput="recalcRouting()" class="w-full cursor-pointer" />
+                <p class="text-[11px] text-slate-400 mt-1">其餘自動判定為明確不符合規則（確定不通過）</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button type="button" onclick="goToStep(4)"
+              class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+              ← 上一步
+            </button>
+            <button type="button" onclick="copyMarkdownReport()"
+              class="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950 text-sm font-semibold hover:opacity-90 transition shadow-sm">
+              完成規劃並複製 Markdown 報告
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- 右側：即時 PRD / 決策摘要報告面板 (5/12) -->
+      <aside class="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 p-5 sm:p-6 shadow-sm">
+          <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div>
+              <span class="text-[11px] font-bold tracking-wider uppercase text-emerald-600 dark:text-emerald-400">
+                LIVE EXECUTIVE SUMMARY
+              </span>
+              <h3 class="text-base font-bold">AI 產品極簡化決策摘要</h3>
+            </div>
+            <button type="button" onclick="copyMarkdownReport()"
+              class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition shadow-sm">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              複製 Markdown
+            </button>
+          </div>
+
+          <!-- 視覺化摘要卡片 -->
+          <div class="mt-4 space-y-3.5 text-sm" id="liveSummaryVisual">
+            <!-- JS 動態更新 -->
+          </div>
+
+          <!-- 原始 Markdown 預覽折疊區 -->
+          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Markdown 原始碼預覽（可直接貼入 GitHub / Notion）</span>
+            </div>
+            <pre id="markdownPreview"
+              class="p-3.5 rounded-xl bg-slate-950 text-slate-200 text-xs leading-relaxed overflow-x-auto max-h-60 font-mono whitespace-pre-wrap"></pre>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- 頁尾：方法論來源、資料邊界與作者 -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+    <div class="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 text-xs text-slate-500 dark:text-slate-400 space-y-2.5 leading-relaxed">
+      <p class="text-sm font-semibold text-slate-700 dark:text-slate-200">方法論來源與使用邊界</p>
+      <p><strong class="text-slate-700 dark:text-slate-300">The Algorithm</strong> 是 Tesla／SpaceX 內部流傳的工程決策順序，公開內容多來自 Jon McNeill 的訪談與文章轉述，並非官方出版物。本頁是把「決策順序」轉化成 AI 導入與防過度自動化的操作畫布，屬個人方法論整理，不代表任何組織的標準、法規或合規意見。</p>
+      <p>內建範例為通用化改寫，不含真實機構、病歷、客戶或可識別個人資料；人物職稱、規則條數與規模數字僅為示範值，不是實測結果。</p>
+      <p>所有輸入與計算都在瀏覽器本機完成，沒有後端、不上傳也不儲存；樣式與字型來自公開 CDN，離線時僅版面退回瀏覽器預設樣式，功能不受影響。</p>
+      <p class="pt-2.5 border-t border-slate-100 dark:border-slate-800">
+        <span class="font-medium text-slate-700 dark:text-slate-300">余政襄 Cheng-Hsiang Yu</span> ｜ AI Product Manager · Technical PM ｜ 更新於 2026-12
+        <br />
+        <a class="text-emerald-600 dark:text-emerald-400 underline underline-offset-2" href="https://deyrk-0306.github.io/ai-pm-portfolio/">作品集首頁</a>
+        ·
+        <a class="text-emerald-600 dark:text-emerald-400 underline underline-offset-2" href="https://github.com/Deyrk-0306/ai-pm-portfolio/blob/main/enterprise-ai-pm-playbook/04-the-algorithm-five-steps.md">對應方法論文件（04）</a>
+        ·
+        <a class="text-emerald-600 dark:text-emerald-400 underline underline-offset-2" href="https://github.com/Deyrk-0306/ai-pm-portfolio">GitHub Repo</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. 狀態管理 (Application State)
+    // ==========================================
+    const ARCH_OPTIONS = [
+      {
+        id: 'rules_only',
+        title: '純確定性規則引擎 / SQL 查詢',
+        tag: '零幻覺 · 極低成本',
+        desc: '邏輯完全明確時，根本不需要大型語言模型。'
+      },
+      {
+        id: 'rag_rules',
+        title: 'RAG 向量檢索 ＋ 確定性規則引擎',
+        tag: '高合規首選 · 可溯源',
+        desc: '結合規則護欄與原文溯源（Citation），徹底壓制幻覺。'
+      },
+      {
+        id: 'local_slm',
+        title: '地端輕量化模型（8B~26B）＋ 專用模型',
+        tag: '低延遲 · 資料不出內網',
+        desc: '兼顧本地算力上限與推論速度（< 2 秒），零外部 API 外洩風險。'
+      },
+      {
+        id: 'agent_workflow',
+        title: '多步驟 Agentic Workflow（已簡化節點）',
+        tag: '跨系統串接',
+        desc: '僅在單一提示詞無法解決、且前序冗餘已刪除時採用。'
+      }
+    ];
+
+    let state = {
+      currentStep: 1,
+      completedSteps: [false, false, false, false, false],
+      workflowSteps: [
+        { id: 1, text: '人工下載多份 PDF 與紙本掃描表單', deleted: false },
+        { id: 2, text: '人工逐欄謄寫至 Excel 總表（重複建檔）', deleted: true },
+        { id: 3, text: '主管針對非關鍵欄位進行二次紙本蓋章確認', deleted: true },
+        { id: 4, text: '依據法規條文比對核心欄位是否符合規範', deleted: false },
+        { id: 5, text: '每週五手動統計異常件數並寄送週報', deleted: true },
+        { id: 6, text: '產出附帶原文出處的稽核結論與異常清單', deleted: false }
+      ],
+      selectedArch: 'rag_rules',
+      latencyLimit: 2.0,
+      humanReviewPct: 0.9,
+      passSharePct: 73
+    };
+
+    // ==========================================
+    // 2. 預設實戰範例 (Presets)
+    // ==========================================
+    const PRESETS = {
+      audit: {
+        projectName: '多源非結構化文件自動稽核系統',
+        targetUser: '高合規場域稽核專員與品質管理團隊',
+        corePainPoint: '人工跨表比對每案耗時 40～60 分鐘，且規則繁雜易漏看',
+        reqOwner: '林組長（品質管理與法遵稽核負責人）',
+        successMetric: '單件稽核時間從 45 分鐘壓縮至 2 分鐘內，人工覆核率 < 1%',
+        challengedAssumption: '業務單位原要求「100% 全自動無人覆核直接結案」，經釐清合規紅線後，修正為「規則引擎＋原文溯源三態分流，保留高風險人工安全閥」。',
+        workflowSteps: [
+          { id: 1, text: '擷取多源結構化與非結構化文件內容', deleted: false },
+          { id: 2, text: '人工逐字複製貼上至中介檢核表（重複作業）', deleted: true },
+          { id: 3, text: '針對無影響的格式排版差異進行人工退件', deleted: true },
+          { id: 4, text: '執行 88 條確定性業務規則與語意條件比對', deleted: false },
+          { id: 5, text: '人工跨系統手動查詢歷史紀錄核對', deleted: true },
+          { id: 6, text: '輸出「確定過／確定不過／不確定」並附原文溯源', deleted: false }
+        ],
+        selectedArch: 'rag_rules',
+        latencyLimit: 2.0,
+        privacyMode: '地端私有化部署＋純記憶體運算零硬碟留存',
+        evalDatasetSize: '450 份歷史真實案例盲測集（V5 凍結提示詞）',
+        cycleReduction: 'Python 自動化回歸驗證腳本，減少 80% 人工測試工時',
+        groundingMechanism: '強制輸出原文段落溯源（Source Grounding）＋ 88 條規則交叉驗證',
+        humanReviewPct: 0.9,
+        passSharePct: 73
+      },
+      support: {
+        projectName: '企業客服工單智慧分類與草擬回覆系統',
+        targetUser: '企業 SaaS 技術支援工程師與客服專員',
+        corePainPoint: '每日湧入上千封跨語系工單，人工判讀與查知識庫耗時長',
+        reqOwner: '陳經理（客戶成功與技術支援部主管）',
+        successMetric: '工單首次回應時間（FRT）縮短 65%，草稿採納率達 85% 以上',
+        challengedAssumption: '原提案欲讓 LLM 直接自動寄信回覆所有客戶；經盤點發現帳務與資安帳號類工單錯誤代價極高，改為「自動分類＋高信心草稿預填，敏感類強制轉人工」。',
+        workflowSteps: [
+          { id: 1, text: '接收客戶進線工單與系統環境 Log 摘要', deleted: false },
+          { id: 2, text: '一線客服人工閱讀並手動貼上 12 個分類標籤', deleted: true },
+          { id: 3, text: '跨 3 個不同 Wiki 系統人工搜尋相似歷史案例', deleted: true },
+          { id: 4, text: '基於產品手冊知識庫檢索對應排解步驟', deleted: false },
+          { id: 5, text: '重複撰寫制式開場白與結尾問候語', deleted: true },
+          { id: 6, text: '生成附帶知識庫連結的回覆草稿供專員一鍵發送', deleted: false }
+        ],
+        selectedArch: 'local_slm',
+        latencyLimit: 1.5,
+        privacyMode: '企業 VPC 專線＋敏感個資自動遮罩（PII Masking）',
+        evalDatasetSize: '600 筆歷史結案工單與標準解答基準集',
+        cycleReduction: '自動化語意相似度與引用準確率評測，迭代週期從 2 週縮至 1 天',
+        groundingMechanism: '僅允許引用官方版本知識庫段落，無匹配文件時自動標記轉接二線',
+        humanReviewPct: 4.5,
+        passSharePct: 80
+      }
+    };
+
+    // ==========================================
+    // 3. 初始化與事件綁定
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      renderArchOptions();
+      renderStepTabs();
+      renderWorkflowSteps();
+      recalcRouting(false);
+      updateReport();
+
+      // 綁定輸入框即時同步報告
+      const syncIds = [
+        'projectName', 'targetUser', 'corePainPoint',
+        'reqOwner', 'successMetric', 'challengedAssumption',
+        'evalDatasetSize', 'cycleReduction', 'groundingMechanism'
+      ];
+      syncIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('input', updateReport);
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', resetAll);
+    });
+
+    function initTheme() {
+      const btn = document.getElementById('themeToggleBtn');
+      btn.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+      });
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'warning'
+        ? 'bg-amber-600 text-white'
+        : 'bg-slate-900 dark:bg-emerald-500 text-white dark:text-slate-950';
+      toast.className = `${bgClass} px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 translate-y-2 opacity-0`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    // ==========================================
+    // 4. 導覽列與順序鎖定邏輯 (Gatekeeper)
+    // ==========================================
+    const STEP_META = [
+      { num: 1, short: '質疑需求' },
+      { num: 2, short: '刪除冗餘' },
+      { num: 3, short: '簡化優化' },
+      { num: 4, short: '加快週期' },
+      { num: 5, short: '自動化' }
+    ];
+
+    function isStepUnlocked(stepNum) {
+      if (stepNum === 1) return true;
+      // 必須前面所有步驟都完成才解鎖
+      for (let i = 0; i < stepNum - 1; i++) {
+        if (!state.completedSteps[i]) return false;
+      }
+      return true;
+    }
+
+    function renderStepTabs() {
+      const container = document.getElementById('stepTabs');
+      container.innerHTML = '';
+
+      STEP_META.forEach(meta => {
+        const unlocked = isStepUnlocked(meta.num);
+        const completed = state.completedSteps[meta.num - 1];
+        const active = state.currentStep === meta.num;
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => goToStep(meta.num);
+
+        let styleClass = '';
+        if (active) {
+          styleClass = 'bg-slate-900 text-white dark:bg-emerald-500 dark:text-slate-950 shadow-sm ring-2 ring-slate-900/20 dark:ring-emerald-400/30';
+        } else if (completed) {
+          styleClass = 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800';
+        } else if (unlocked) {
+          styleClass = 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-700';
+        } else {
+          styleClass = 'bg-slate-50 text-slate-400 dark:bg-slate-900/60 dark:text-slate-600 border border-dashed border-slate-200 dark:border-slate-800 cursor-not-allowed';
+        }
+
+        btn.className = `py-2 px-1.5 sm:px-2.5 rounded-xl text-center transition flex flex-col items-center justify-center gap-0.5 ${styleClass}`;
+        btn.innerHTML = `
+          <span class="text-[11px] font-bold flex items-center gap-1">
+            ${!unlocked ? '🔒' : (completed ? '✓' : '')} Step ${meta.num}
+          </span>
+          <span class="text-xs font-semibold truncate max-w-full">${meta.short}</span>
+        `;
+        container.appendChild(btn);
+      });
+
+      const doneCount = state.completedSteps.filter(Boolean).length;
+      document.getElementById('progressText').textContent = `${doneCount} / 5 完成`;
+
+      const hintEl = document.getElementById('gatekeeperHint');
+      if (isStepUnlocked(5)) {
+        hintEl.textContent = '前 4 步減法與驗證已完成，第 5 步「AI 自動化」已正式解鎖！';
+        hintEl.className = 'text-emerald-600 dark:text-emerald-400 font-medium';
+      } else {
+        hintEl.textContent = '嚴格順序規則：必須先完成前 4 步減法與優化，才能解鎖第 5 步「AI 自動化」。';
+        hintEl.className = 'text-slate-500 dark:text-slate-400';
+      }
+    }
+
+    function goToStep(stepNum) {
+      if (!isStepUnlocked(stepNum)) {
+        showToast(`請先完成前面的步驟，才能解鎖第 ${stepNum} 步（避免過早自動化混亂流程）`, 'warning');
+        return;
+      }
+      state.currentStep = stepNum;
+      document.querySelectorAll('.step-panel').forEach(panel => panel.classList.add('hidden'));
+      document.getElementById(`panel-${stepNum}`).classList.remove('hidden');
+      renderStepTabs();
+    }
+
+    // ==========================================
+    // 5. 各步驟互動邏輯
+    // ==========================================
+    function completeStep1() {
+      const owner = document.getElementById('reqOwner').value.trim();
+      const metric = document.getElementById('successMetric').value.trim();
+      const chk1 = document.getElementById('chkNamedOwner').checked;
+      const chk2 = document.getElementById('chkNotAiForAi').checked;
+
+      if (!owner || !metric) {
+        showToast('請填寫「需求具體負責人（人名）」與「最終量化業務指標」', 'warning');
+        return;
+      }
+      if (!chk1 || !chk2) {
+        showToast('請勾選完成兩項需求合理性檢核確認', 'warning');
+        return;
+      }
+
+      state.completedSteps[0] = true;
+      const badge = document.getElementById('badge-step1');
+      badge.textContent = '已通過檢核';
+      badge.className = 'px-2.5 py-1 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+      updateReport();
+      goToStep(2);
+      showToast('Step 1 完成！已確認需求合理性與單一負責人');
+    }
+
+    function renderWorkflowSteps() {
+      const list = document.getElementById('workflowStepsList');
+      list.innerHTML = '';
+
+      state.workflowSteps.forEach(item => {
+        const row = document.createElement('div');
+        row.onclick = () => toggleWorkflowStep(item.id);
+        row.className = item.deleted
+          ? 'flex items-center justify-between gap-3 p-3 rounded-xl border border-rose-200/80 dark:border-rose-900/60 bg-rose-50/50 dark:bg-rose-950/20 cursor-pointer transition group'
+          : 'flex items-center justify-between gap-3 p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/80 hover:border-emerald-400 cursor-pointer transition group';
+
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-6 h-6 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+              item.deleted
+                ? 'bg-rose-100 text-rose-600 dark:bg-rose-900/60 dark:text-rose-300'
+                : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300'
+            }">
+              ${item.deleted ? '✕' : '✓'}
+            </span>
+            <span class="text-sm truncate ${item.deleted ? 'line-through text-slate-400 dark:text-slate-500' : 'font-medium text-slate-800 dark:text-slate-100'}">
+              ${escapeHtml(item.text)}
+            </span>
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-lg shrink-0 ${
+            item.deleted
+              ? 'bg-rose-100 text-rose-700 dark:bg-rose-900/50 dark:text-rose-300'
+              : 'bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300 group-hover:bg-rose-100 group-hover:text-rose-700'
+          }">
+            ${item.deleted ? '已砍除 (點擊復原)' : '點擊刪除'}
+          </span>
+        `;
+        list.appendChild(row);
+      });
+
+      updateDeletionStats();
+    }
+
+    function toggleWorkflowStep(id) {
+      const target = state.workflowSteps.find(s => s.id === id);
+      if (target) {
+        target.deleted = !target.deleted;
+        renderWorkflowSteps();
+        updateReport();
+      }
+    }
+
+    function addWorkflowStep() {
+      const input = document.getElementById('newStepInput');
+      const val = input.value.trim();
+      if (!val) return;
+      const nextId = state.workflowSteps.length ? Math.max(...state.workflowSteps.map(s => s.id)) + 1 : 1;
+      state.workflowSteps.push({ id: nextId, text: val, deleted: false });
+      input.value = '';
+      renderWorkflowSteps();
+      updateReport();
+    }
+
+    function getDeletionStats() {
+      const total = state.workflowSteps.length;
+      const deletedCount = state.workflowSteps.filter(s => s.deleted).length;
+      const keptCount = total - deletedCount;
+      const ratio = total > 0 ? Math.round((deletedCount / total) * 100) : 0;
+      return { total, deletedCount, keptCount, ratio };
+    }
+
+    function updateDeletionStats() {
+      const { total, deletedCount, ratio } = getDeletionStats();
+      const badge = document.getElementById('deletionRatioBadge');
+      const box = document.getElementById('deletionFeedbackBox');
+
+      badge.textContent = `精簡率：${ratio}% (${deletedCount}/${total})`;
+
+      if (ratio < 20) {
+        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+        box.className = 'rounded-xl p-3.5 text-xs sm:text-sm border mb-5 bg-amber-50/80 border-amber-200 text-amber-800 dark:bg-amber-950/40 dark:border-amber-800 dark:text-amber-200';
+        box.innerHTML = `<strong>⚠️ 刪除比例偏低（目前 ${ratio}%）：</strong>你可能還沒砍夠徹底！試著檢視是否還有「重複建檔、多餘簽核、非必要欄位」可以直接拿掉。`;
+      } else {
+        badge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+        box.className = 'rounded-xl p-3.5 text-xs sm:text-sm border mb-5 bg-emerald-50/80 border-emerald-200 text-emerald-800 dark:bg-emerald-950/40 dark:border-emerald-800 dark:text-emerald-200';
+        box.innerHTML = `<strong>✓ 精簡達標（已砍除 ${ratio}% 冗餘步驟）：</strong>成功為流程瘦身！只針對保留下來的核心步驟進行下一步架構優化。`;
+      }
+    }
+
+    function completeStep2() {
+      const { keptCount } = getDeletionStats();
+      if (keptCount === 0) {
+        showToast('請至少保留 1 個核心必要步驟', 'warning');
+        return;
+      }
+      state.completedSteps[1] = true;
+      updateReport();
+      goToStep(3);
+      showToast('Step 2 完成！已完成流程瘦身');
+    }
+
+    function renderArchOptions() {
+      const grid = document.getElementById('archOptionsGrid');
+      grid.innerHTML = '';
+
+      ARCH_OPTIONS.forEach(opt => {
+        const selected = state.selectedArch === opt.id;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => {
+          state.selectedArch = opt.id;
+          renderArchOptions();
+          updateReport();
+        };
+
+        card.className = selected
+          ? 'text-left p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50/50 dark:bg-emerald-950/30 transition'
+          : 'text-left p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800/60 hover:border-slate-300 dark:hover:border-slate-600 transition';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-xs font-bold px-2 py-0.5 rounded-md ${
+              selected ? 'bg-emerald-600 text-white' : 'bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300'
+            }">${opt.tag}</span>
+            <span class="text-xs font-bold text-emerald-600 dark:text-emerald-400">${selected ? '● 已選用' : ''}</span>
+          </div>
+          <div class="text-sm font-bold text-slate-900 dark:text-slate-100 mt-1">${opt.title}</div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">${opt.desc}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateLatencyLabel(val) {
+      state.latencyLimit = parseFloat(val);
+      document.getElementById('latencyValueLabel').textContent = `< ${state.latencyLimit.toFixed(1)} 秒`;
+      updateReport();
+    }
+
+    function completeStep3() {
+      state.completedSteps[2] = true;
+      updateReport();
+      goToStep(4);
+      showToast('Step 3 完成！已鎖定極簡架構與延遲標準');
+    }
+
+    function completeStep4() {
+      const evalSize = document.getElementById('evalDatasetSize').value.trim();
+      const grounding = document.getElementById('groundingMechanism').value.trim();
+      if (!evalSize || !grounding) {
+        showToast('請填寫「盲測黃金資料集規模」與「防幻覺驗證機制」以確保品質', 'warning');
+        return;
+      }
+      state.completedSteps[3] = true;
+      state.completedSteps[4] = true;
+      updateReport();
+      goToStep(5);
+      showToast('🎉 前 4 步驗證通過！第 5 步「AI 自動化」已正式解鎖');
+    }
+
+    function recalcRouting(triggerReport = true) {
+      const humanPct = parseFloat(document.getElementById('humanReviewSlider').value);
+      const passShare = parseInt(document.getElementById('passShareSlider').value, 10);
+
+      state.humanReviewPct = humanPct;
+      state.passSharePct = passShare;
+
+      const autoTotal = +(100 - humanPct).toFixed(1);
+      const passPct = +((autoTotal * passShare) / 100).toFixed(1);
+      const rejectPct = +(autoTotal - passPct).toFixed(1);
+
+      document.getElementById('humanSliderVal').textContent = `${humanPct.toFixed(1)}%`;
+      document.getElementById('passShareVal').textContent = `${passShare}%`;
+      document.getElementById('autoRateBadge').textContent = `自動處理率：${autoTotal.toFixed(1)}%`;
+
+      document.getElementById('lblPass').textContent = passPct.toFixed(1);
+      document.getElementById('lblReject').textContent = rejectPct.toFixed(1);
+      document.getElementById('lblHuman').textContent = humanPct.toFixed(1);
+
+      document.getElementById('barPass').style.width = `${passPct}%`;
+      document.getElementById('barReject').style.width = `${rejectPct}%`;
+      document.getElementById('barHuman').style.width = `${humanPct}%`;
+
+      if (triggerReport) updateReport();
+    }
+
+    // ==========================================
+    // 6. 載入範例與重置
+    // ==========================================
+    function loadPreset(key) {
+      const p = PRESETS[key];
+      if (!p) return;
+
+      document.getElementById('projectName').value = p.projectName;
+      document.getElementById('targetUser').value = p.targetUser;
+      document.getElementById('corePainPoint').value = p.corePainPoint;
+      document.getElementById('reqOwner').value = p.reqOwner;
+      document.getElementById('successMetric').value = p.successMetric;
+      document.getElementById('challengedAssumption').value = p.challengedAssumption;
+      document.getElementById('chkNamedOwner').checked = true;
+      document.getElementById('chkNotAiForAi').checked = true;
+
+      state.workflowSteps = JSON.parse(JSON.stringify(p.workflowSteps));
+      state.selectedArch = p.selectedArch;
+      state.latencyLimit = p.latencyLimit;
+
+      document.getElementById('latencySlider').value = p.latencyLimit;
+      document.getElementById('latencyValueLabel').textContent = `< ${p.latencyLimit.toFixed(1)} 秒`;
+      document.getElementById('privacyMode').value = p.privacyMode;
+      document.getElementById('evalDatasetSize').value = p.evalDatasetSize;
+      document.getElementById('cycleReduction').value = p.cycleReduction;
+      document.getElementById('groundingMechanism').value = p.groundingMechanism;
+
+      document.getElementById('humanReviewSlider').value = p.humanReviewPct;
+      document.getElementById('passShareSlider').value = p.passSharePct;
+
+      const badge = document.getElementById('badge-step1');
+      badge.textContent = '已通過檢核';
+      badge.className = 'px-2.5 py-1 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+
+      state.completedSteps = [true, true, true, true, true];
+      renderArchOptions();
+      renderWorkflowSteps();
+      recalcRouting(false);
+      updateReport();
+      goToStep(5);
+      showToast(`已載入「${p.projectName}」完整決策模型`);
+    }
+
+    function resetAll() {
+      ['projectName', 'targetUser', 'corePainPoint', 'reqOwner', 'successMetric', 'challengedAssumption', 'evalDatasetSize', 'cycleReduction', 'groundingMechanism']
+        .forEach(id => { document.getElementById(id).value = ''; });
+      document.getElementById('chkNamedOwner').checked = false;
+      document.getElementById('chkNotAiForAi').checked = false;
+
+      state.completedSteps = [false, false, false, false, false];
+      const badge = document.getElementById('badge-step1');
+      badge.textContent = '待檢核';
+      badge.className = 'px-2.5 py-1 rounded-xl text-xs font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300';
+
+      goToStep(1);
+      updateReport();
+      showToast('已清空所有欄位，可重新開始盤點');
+    }
+
+    // ==========================================
+    // 7. 即時視覺化摘要與 Markdown 匯出
+    // ==========================================
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function updateReport() {
+      const projectName = document.getElementById('projectName').value.trim() || '未命名 AI 產品專案';
+      const targetUser = document.getElementById('targetUser').value.trim() || '待定義使用角色';
+      const corePainPoint = document.getElementById('corePainPoint').value.trim() || '待定義營運痛點';
+      const reqOwner = document.getElementById('reqOwner').value.trim() || '尚未指定具體人名';
+      const successMetric = document.getElementById('successMetric').value.trim() || '尚未設定量化指標';
+      const challenged = document.getElementById('challengedAssumption').value.trim() || '無';
+
+      const { total, deletedCount, keptCount, ratio } = getDeletionStats();
+      const keptList = state.workflowSteps.filter(s => !s.deleted).map(s => s.text);
+      const deletedList = state.workflowSteps.filter(s => s.deleted).map(s => s.text);
+
+      const archObj = ARCH_OPTIONS.find(a => a.id === state.selectedArch) || ARCH_OPTIONS[1];
+      const privacyMode = document.getElementById('privacyMode').value;
+      const evalSize = document.getElementById('evalDatasetSize').value.trim() || '待建立盲測集';
+      const cycleReduction = document.getElementById('cycleReduction').value.trim() || '待量化';
+      const grounding = document.getElementById('groundingMechanism').value.trim() || '待定義溯源機制';
+
+      const humanPct = state.humanReviewPct;
+      const autoTotal = +(100 - humanPct).toFixed(1);
+      const passPct = +((autoTotal * state.passSharePct) / 100).toFixed(1);
+      const rejectPct = +(autoTotal - passPct).toFixed(1);
+
+      // 更新右側視覺化卡片
+      const visualEl = document.getElementById('liveSummaryVisual');
+      visualEl.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70">
+          <div class="text-xs text-slate-400">專案名稱與負責窗口</div>
+          <div class="font-bold text-slate-900 dark:text-white mt-0.5">${escapeHtml(projectName)}</div>
+          <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">負責人：<strong>${escapeHtml(reqOwner)}</strong> · 對象：${escapeHtml(targetUser)}</div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200/70 dark:border-rose-900/60">
+            <div class="text-[11px] font-semibold text-rose-600 dark:text-rose-400">STEP 2 流程瘦身率</div>
+            <div class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">${ratio}% <span class="text-xs font-normal text-slate-500">(${deletedCount}/${total} 步砍除)</span></div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50/60 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/60">
+            <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">STEP 5 自動化覆蓋</div>
+            <div class="text-lg font-bold text-slate-900 dark:text-white mt-0.5">${isStepUnlocked(5) ? autoTotal.toFixed(1) + '%' : '🔒 鎖定中'}</div>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 space-y-1.5 text-xs">
+          <div><span class="text-slate-400">核心架構：</span><strong class="text-slate-800 dark:text-slate-100">${escapeHtml(archObj.title)}</strong></div>
+          <div><span class="text-slate-400">延遲上限：</span><strong class="text-emerald-600 dark:text-emerald-400">&lt; ${state.latencyLimit.toFixed(1)} 秒</strong></div>
+          <div><span class="text-slate-400">資安護欄：</span><span class="text-slate-700 dark:text-slate-200">${escapeHtml(privacyMode)}</span></div>
+          <div><span class="text-slate-400">防幻覺驗證：</span><span class="text-slate-700 dark:text-slate-200">${escapeHtml(grounding)}</span></div>
+        </div>
+      `;
+
+      // 生成標準 Markdown 報告
+      const md = `### AI 產品與流程極簡化決策報告：${projectName}
+> 採用 **The Algorithm 五步驟工程演算法**（先質疑、再刪除、簡化優化、加快週期，最後才導入 AI 自動化）
+
+- **使用對象**：${targetUser}
+- **原始痛點**：${corePainPoint}
+- **需求具體負責人**：${reqOwner}
+- **核心業務指標**：${successMetric}
+
+#### 1. 質疑需求（Make Requirements Less Dumb）
+- **修正之過度設計假設**：${challenged}
+
+#### 2. 刪除冗餘流程（Delete the Part or Process）— 精簡率 ${ratio}%
+- **已砍除無效步驟（${deletedCount} 項）**：${deletedList.length ? deletedList.join('、') : '無'}
+- **保留核心步驟（${keptCount} 項）**：${keptList.length ? keptList.join(' → ') : '無'}
+
+#### 3. 簡化與架構優化（Simplify & Optimize）
+- **選定技術架構**：${archObj.title}
+- **端到端延遲上限**：\`< ${state.latencyLimit.toFixed(1)} 秒\`
+- **資安與隱私護欄**：${privacyMode}
+
+#### 4. 加快迭代與評測週期（Accelerate Cycle Time）
+- **盲測基準集**：${evalSize}
+- **驗證週期成效**：${cycleReduction}
+- **防幻覺可解釋機制**：${grounding}
+
+#### 5. AI 自動化與三態分流邊界（Automate & Guardrails）
+- **系統自動處理率**：\`${autoTotal.toFixed(1)}%\`（確定通過 \`${passPct.toFixed(1)}%\` / 確定不通過 \`${rejectPct.toFixed(1)}%\`）
+- **人工安全閥覆核（Human-in-the-loop）**：\`${humanPct.toFixed(1)}%\`（僅針對邊界模糊案件）`;
+
+      document.getElementById('markdownPreview').textContent = md;
+    }
+
+    function copyMarkdownReport() {
+      const mdText = document.getElementById('markdownPreview').textContent;
+      const textarea = document.createElement('textarea');
+      textarea.value = mdText;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('✓ 已複製 Markdown 決策報告！可直接貼入 GitHub 或 Notion');
+      } catch (err) {
+        showToast('複製失敗，請手動選取右側預覽框複製', 'warning');
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
+</body>
+</html>
