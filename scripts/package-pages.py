@@ -13,7 +13,7 @@ output.mkdir(parents=True)
 
 files = [root / name for name in ['index.html', 'README.md', 'LICENSE']]
 public_dirs = ['assets', 'ai-governance-toolkit', 'case-studies', 'enablement',
-               'enterprise-ai-pm-playbook', 'prompt-version-diff-tracker', 'sdm-system']
+               'enterprise-ai-pm-playbook', 'prompt-version-diff-tracker', 'sdm-system', 'tools']
 extensions = {'.html', '.css', '.js', '.mjs', '.json', '.svg', '.png', '.jpg', '.pdf', '.md'}
 for directory in public_dirs:
     files.extend(path for path in (root / directory).rglob('*')

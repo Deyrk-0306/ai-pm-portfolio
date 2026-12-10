@@ -75,6 +75,7 @@
 
 | 作品 | 用途與入口 |
 | --- | --- |
+| [Algorithm Decision Canvas](tools/algorithm-decision-canvas/index.html) | 把「先質疑、再刪除、簡化、加速、最後自動化」做成順序鎖定的互動畫布：前四步沒完成，第 5 步不會解鎖，可匯出 Markdown 決策報告；[Live Demo](https://deyrk-0306.github.io/ai-pm-portfolio/tools/algorithm-decision-canvas/)，內建範例為通用化改寫 |
 | [Prompt Diff Tracker](prompt-version-diff-tracker/) | 雙欄 Prompt 比對、指標紀錄與 JSON 匯入匯出；[互動工具](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)不執行模型評測 |
 | [Healthcare AI Governance Hub](ai-governance-toolkit/README.md) | 以公開資料獨立設計的治理準備工具；[Live Demo](https://deyrk-0306.github.io/ai-pm-portfolio/ai-governance-toolkit/)，非機構政策或合規認證 |
 | [Clinical Coding RAG](case-studies/clinical-coding-rag.md) | 專業知識檢索、提示詞迭代與人工確認流程 |
