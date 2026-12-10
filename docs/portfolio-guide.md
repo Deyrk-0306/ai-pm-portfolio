@@ -51,8 +51,6 @@ flowchart LR
 ```text
 ai-pm-portfolio/
 ├── README.md                                      # 作品集總覽與核心方法論架構
-├── github-profile/
-│   └── README.md                                  # GitHub 個人首頁簡介看板（可直接套用於同名 Profile Repo）
 ├── case-studies/
 │   └── voice-to-form-agent.md                     # 去識別化實戰案例：高合規即時語音轉結構化表單 Agent 系統
 ├── enablement/
