@@ -92,6 +92,8 @@
 
 Understand the workflow. Make trade-offs explicit. Keep people in the loop. Evaluate before release.
 
+順序上，我習慣先質疑需求、刪除冗餘流程，最後才談自動化：[減法優先的自動化順序](./enterprise-ai-pm-playbook/04-the-algorithm-five-steps.md)
+
 [完整方法論與能力矩陣](docs/portfolio-guide.md) · [GitHub Profile 素材](github-profile/README.md)
 
 ## English Summary
