@@ -8,6 +8,14 @@
 
 **[作品集首頁](https://deyrk-0306.github.io/ai-pm-portfolio/)** · **[英文履歷](assets/cheng-hsiang-yu-resume-en.pdf)** · **[Email](mailto:a510286@gmail.com)**
 
+> 最近更新：2026-12 ｜ 可到職：2027-01（現職約聘至 2026-12 底）
+
+**What I do** — Turn ambiguous clinical and enterprise workflows into shipped AI products: requirements → specs → model trade-offs → on-prem deployment → governance. I can build the prototype myself; the value I add is deciding what *not* to build, and in which order.
+
+**Proof** — 1-month on-prem SDM voice workstation (RTF 0.064, 19 structured fields, field-placement errors 10 → 0 on the same tuning set); a SHA-256 frozen 450-record blind run with triage queues instead of full automation; an AI governance SOP written for 10+ hospital departments. Figures are owner-reported, with per-case limits listed below.
+
+**Looking for** — AI Product Manager / Technical PM roles. Chinese detail below; [English résumé](assets/cheng-hsiang-yu-resume-en.pdf).
+
 ## 精選交付：結果、決策與驗證
 
 以下數據來自作者提供的專案彙總或使用者回饋；公開 repo 不包含原始病歷、音訊或院內跑測環境，不能在此重跑正式實驗。各項結果的資料範圍與限制附在同一列。
