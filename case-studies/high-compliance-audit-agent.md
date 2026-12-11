@@ -4,6 +4,8 @@
 
 [返回作品集](../README.md) · [HITL／Eval 方法](../enterprise-ai-pm-playbook/02-hitl-and-eval-framework.md) · [不同專案：SDM](voice-to-form-agent.md)
 
+**團隊分工**：我擔任技術負責人，與品管同事搭檔；品管安排人員、會議並對接臨床端，覆核與需求會議由我們共同執行。以下結果為團隊成果，我負責評測設計、提示詞版本、規則與分流機制。
+
 ## English Summary
 
 A five-version clinical record-audit workflow was evaluated using 35 tuning cases, 15 held-out development cases and a frozen 450-record blind run. V5 matched the Dev-50 gold standard in 50/50 cases (κ=1.000). The blind run completed 450/450 records, with 15/15 repeated-patient consistency checks and four Uncertain referrals; final expert review is still in progress, so blind-test accuracy is not reported. Prioritizing 75 records reduces the initial review queue by approximately 83%, an estimate of case volume rather than measured time savings.
