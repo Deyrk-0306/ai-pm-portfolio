@@ -75,33 +75,41 @@
           <h3>Voice-to-Form</h3>
           <p class="project-subtitle" data-en="From manual notes to reviewing an AI draft.">讓個管師從手動整理，轉為確認 AI 草稿。</p>
           <p data-en="I owned requirements, specifications, scheduling, development, model evaluation and on-premises setup. Case managers review accuracy and usability; their feedback shaped an editable print-preview workflow.">主導需求、規格、時程、開發、模型評估與地端建置。個管師確認內容與操作體驗，回饋促成可直接編輯的列印預覽流程。</p>
+          <details class="case-more"><summary data-en="Results, test method and limits">看數據、測試方式與限制</summary>
           <div class="case-results">
             <div><span class="evidence-badge" data-en="Project test summary">專案測試彙總</span><strong>10 → 0</strong><p data-en="Field-placement errors · same 10 departmental tuning examples">欄位錯置次數 · 同批 10 科室調校範例</p></div>
             <div><span class="evidence-badge estimate" data-en="User estimate">使用者估計</span><strong data-en="40–60 min / case">40–60 分鐘／案</strong><p data-en="Estimated documentation time saved; varies by case, not stopwatch-measured">估計整理省時；依個案而異，非計時實測</p></div>
           </div>
           <p class="case-method" data-en="Protocol: one warm-up + three measured runs per condition, median reported. Source: owner-reported aggregates; no source clinical records in this repository.">測試方式：各條件預熱 1 次、正式 3 次取中位數。數據為作者彙總，公開庫不含原始病歷。</p>
           <div class="case-capabilities"><span>RTF 0.064</span><span data-en="19-field output">19 欄位輸出</span><span data-en="Barcode complete">歸檔條碼已完成</span><span data-en="HIS integration pending">HIS 串接待測</span></div>
+          </details>
           <a class="project-link" href="case-studies/voice-to-form-agent.md" data-document="case-studies/voice-to-form-agent.md" data-en="Read results and decisions">閱讀成果與決策</a> <a class="project-link" href="sdm-system/" data-en="Explore failover simulation">體驗路由模擬</a>
         </div>
       </article>
-      <article class="playbook project audit-project">
+      <article class="featured project audit-project">
         <div class="pm-frame"><div class="pm-frame-head"><span class="eyebrow">PM DECISION</span><span>WHY → TRADE-OFF → IMPACT</span></div><div class="pm-grid"><div class="pm-cell"><span class="pm-label">WHY</span><p data-en="Manual audit across multiple clinical tables: slow, and easy to miss across records.">人工翻多張病歷表稽核，慢、跨表容易漏。</p></div><div class="pm-cell"><span class="pm-label">TRADE-OFF</span><p data-en="Refused a 100% automated verdict: three-way routing plus risk-tiered human review; frozen prompts, 88 rules, source traceability.">不做 100% 全自動，改三態分流＋風險分層覆核；凍結提示詞、88 條規則、原文溯源。</p></div><div class="pm-cell"><span class="pm-label">IMPACT</span><p data-en="450/450 blind runs completed, 0.9% Uncertain; first-pass review queue est. 83% smaller (record count, not measured hours).">450/450 完跑、Uncertain 0.9%；第一輪優先覆核筆數預估減少 83%（筆數估算，非實測工時）。</p></div></div></div>
-        <a class="audit-cover audit-evidence-cover" href="case-studies/high-compliance-audit-agent.md" data-document="case-studies/high-compliance-audit-agent.md" aria-label="Read clinical audit evaluation">
-          <span>CLINICAL RECORD AUDIT</span>
-          <h3 data-en="Accuracy is only the start.">答案對，還要能交付。</h3>
-          <div class="audit-change"><span data-en="Downstream null fields">下游欄位空值</span><strong>10/15 → 0/15</strong></div>
-          <div class="audit-change"><span data-en="Pathology-ID traceability">病理單號溯源</span><strong>0/15 → 14/15</strong></div>
-          <small data-en="Dev_Val · n = 15 · owner-reported project results">Dev_Val · n = 15 · 作者提供的專案結果</small>
+        <a class="project-visual audit-visual" href="https://github.com/Deyrk-0306/ai-pm-portfolio/blob/main/case-studies/high-compliance-audit-agent.md" data-document="case-studies/high-compliance-audit-agent.md" aria-label="Clinical record audit case study">
+          <div class="visual-topline"><span>CLINICAL RECORD AUDIT</span><span>EVALUATION CASE STUDY</span></div>
+          <div class="audit-composition">
+            <div class="sheet-stack"><span class="mini-label">9 RECORD TABLES</span><div class="sheet"><b></b><i></i><i></i><i class="short"></i></div><div class="sheet"><b></b><i></i><i></i><i class="short"></i></div><div class="sheet"><b></b><i></i><i></i><i class="short"></i></div></div>
+            <div class="route-line" aria-hidden="true"></div>
+            <div class="triage"><span class="mini-label">THREE-WAY ROUTING</span><div class="lane"><span>POSITIVE</span><em>+ source</em></div><div class="lane"><span>NEGATIVE</span><em>+ source</em></div><div class="lane uncertain"><span>UNCERTAIN</span><em>→ expert</em></div><div class="paper-confirm">✓ &nbsp; HUMAN REVIEW</div></div>
+          </div>
+          <span class="visual-disclaimer" data-en="Original workflow illustration · synthetic content">原創流程示意 · 合成內容</span>
         </a>
         <div class="project-content"><div class="project-meta"><span data-en="EVALUATION · PRODUCT TRADE-OFFS">評測實證 · 產品取捨</span></div>
           <h3 data-en="High-compliance record audit">高合規多表病歷稽核</h3>
           <p class="project-subtitle" data-en="From a yes/no answer to traceable human review.">從二元答案，走向有依據的人工覆核。</p>
           <p data-en="Classification scores alone hid delivery problems. I tracked parseable fields, source traceability and missing-data routing across five prompt versions, prioritizing an evidence-backed review workflow.">分類分數無法揭露全部交付問題。我把欄位可解析性、證據溯源與缺資料分流納入五代提示詞評估，讓專家能帶著依據覆核。</p>
+          <details class="case-more"><summary data-en="Results, test method and limits">看數據、測試方式與限制</summary>
           <div class="case-results audit-results">
+            <div><span class="evidence-badge" data-en="Dev_Val · n = 15">Dev_Val · n = 15</span><strong>10/15 → 0/15</strong><p data-en="Downstream null fields, V1 → V2">下游欄位空值，V1 → V2</p></div>
+            <div><span class="evidence-badge" data-en="Dev_Val · n = 15">Dev_Val · n = 15</span><strong>0/15 → 14/15</strong><p data-en="Pathology-ID traceability, V1 → V5">病理單號溯源，V1 → V5</p></div>
             <div><span class="evidence-badge" data-en="Project run summary">專案執行彙總</span><strong>450/450</strong><p data-en="Frozen blind-run completion; not classification accuracy">凍結版盲測完跑筆數，不是判讀準確率</p></div>
             <div><span class="evidence-badge pending" data-en="Pending validation">待驗證</span><strong data-en="Expert review">最終專家覆核</strong><p data-en="In progress; blind Accuracy, F1 and κ are not reported">進行中，尚不報盲測 Accuracy、F1 或 κ</p></div>
           </div>
           <p class="case-method" data-en="Development data: 35 tuning + 15 validation cases. Full version comparisons, split boundaries and failure cases are in the evaluation notes.">開發資料：35 筆調校＋15 筆驗證。完整版本比較、切分條件與失敗案例見評測文件。</p>
+          </details>
           <a class="project-link" href="case-studies/high-compliance-audit-agent.md" data-document="case-studies/high-compliance-audit-agent.md" data-en="Read evaluation evidence">閱讀評測證據與取捨</a>
         </div>
       </article>
@@ -137,14 +145,7 @@
 
       <article class="playbook project governance-project"><a class="governance-cover" href="ai-governance-toolkit/" aria-label="Open Healthcare AI Governance Hub"><span>GOVERNANCE-AS-CODE</span><strong>From principles.<br>To practice.</strong><div><i></i><i></i><i></i></div><small>RISK · OVERSIGHT · READINESS</small></a><div class="project-content"><div class="project-meta"><span data-en="ORIGINAL DEMO · RESPONSIBLE AI">原創示範工具 · 負責任 AI</span></div><h3>Healthcare AI Governance Hub</h3><p data-en="An independently authored planning tool: explore illustrative risk rules, simulate governance states, and export a shareable readiness checklist. Built from public references; not an institutional policy or compliance certification.">以公開資料獨立設計的治理規劃工具：試算示範風險、模擬治理狀態，並分享或匯出準備檢核表。非任何機構內部政策，也不提供合規認證。</p><div class="tags"><span>Governance-as-Code</span><span>Risk-Based Approach</span><span>HITL</span></div><a class="project-link" href="ai-governance-toolkit/" data-en="Explore the governance tool">體驗治理規劃工具</a></div></article>
       <article class="playbook project"><div class="book-visual" aria-hidden="true"><div class="book"><span>FIELD NOTES</span><b>AI,<br>from pilot<br>to practice.</b><i>CHENG-HSIANG YU</i></div></div><div class="project-content"><div class="project-meta"><span data-en="PLAYBOOK · GOVERNANCE & ENABLEMENT">實戰手冊 · 治理與推廣</span></div><h3>Enterprise AI PM Playbook</h3><p data-en="The work around the model matters. Reusable frameworks for prioritizing use cases, designing human review, planning evaluations, and checking readiness before launch.">讓 AI 上線，需要模型之外的功夫。將需求篩選、人機協作、品質評估與上線治理，整理為能重複使用的框架與檢核表。</p><div class="tags"><span>AI Governance</span><span>HITL / Eval</span><span>Product Strategy</span></div><a class="project-link" href="https://github.com/Deyrk-0306/ai-pm-portfolio/blob/main/enterprise-ai-pm-playbook/README.md" data-document="enterprise-ai-pm-playbook/README.md" data-en="Open the playbook">閱讀實戰手冊</a></div></article>
-      <div class="algorithm-tool-callout">
-        <div>
-          <p class="eyebrow">INTERACTIVE PM TOOL</p>
-          <h3 data-en="The Algorithm Decision Canvas">The Algorithm｜AI 產品決策畫布</h3>
-          <p data-en="A five-step interactive canvas: challenge requirements, remove waste, simplify, accelerate evaluation, then automate. Export a decision summary as Markdown.">把五步驟決策順序做成互動畫布：前四步完成前，自動化不會解鎖；可匯出 Markdown 決策摘要。</p>
-        </div>
-        <a class="project-link" href="https://deyrk-0306.github.io/ai-pm-portfolio/tools/algorithm-decision-canvas/" data-en="Open the live decision canvas">開啟 Live Demo</a>
-      </div>
+      <article class="playbook project"><a class="algorithm-cover" href="https://deyrk-0306.github.io/ai-pm-portfolio/tools/algorithm-decision-canvas/" aria-label="Open The Algorithm Decision Canvas"><span>DECISION CANVAS</span><ol><li><b>01</b>Question</li><li><b>02</b>Delete</li><li><b>03</b>Simplify</li><li><b>04</b>Accelerate</li><li class="locked"><b>05</b>Automate<em>🔒</em></li></ol><small>STEP 5 UNLOCKS LAST</small></a><div class="project-content"><div class="project-meta"><span data-en="INTERACTIVE PM TOOL · LIVE DEMO">互動 PM 工具 · 可互動 DEMO</span></div><h3 data-en="The Algorithm Decision Canvas">The Algorithm｜AI 產品決策畫布</h3><p data-en="A five-step interactive canvas: challenge requirements, remove waste, simplify, accelerate evaluation, then automate. Export a decision summary as Markdown.">把五步驟決策順序做成互動畫布：前四步完成前，自動化不會解鎖；可匯出 Markdown 決策摘要。</p><div class="tags"><span>Product Decision</span><span>JavaScript</span><span>Markdown Export</span></div><a class="project-link" href="https://deyrk-0306.github.io/ai-pm-portfolio/tools/algorithm-decision-canvas/" data-en="Open the live decision canvas">開啟 Live Demo</a></div></article>
         <div class="ainative-section" id="ai-native">
       <div class="section-heading"><div><p class="eyebrow">AI-NATIVE / HOW I WORK</p><h2 data-en="Build something that runs, then write the spec.">先做一個能動的，再談規格。</h2></div><p data-en="Automation, agents and fast prototypes — with my own review on every output.">自動化、agent 與快速原型；每一個產出都由我驗收。</p></div>
       <div class="ainative-grid">
