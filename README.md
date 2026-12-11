@@ -27,7 +27,7 @@
 | 改善面向 | 結果 | 來源與範圍 |
 | --- | --- | --- |
 | 欄位錯置 | **10 次 → 0 次** | **專案測試彙總**：同批 10 科室調校範例，模型與管線共同調整；不是未見資料準確率 |
-| 整體整理省時 | **每案估計 40–60 分鐘** | **使用者估計**：個管師回饋，依個案長度而異；非計時實測，尚未提供樣本數與前後計時分布 |
+| 每案整理時間 | **40–60 分鐘 → 5 分鐘內** | **使用者回饋**：訪談 10 位個管師，依個案長度而異；非前後配對計時 |
 | 串流處理效能 | **RTF 0.064** | **專案測試彙總**：RTF 不是生成延遲，也不是端到端省時；量測細節見案例 |
 | 工作流交付 | **病人歸檔條碼已完成** | **進度回報**：HIS API 串接待聯測，不列為已交付成果 |
 
@@ -101,7 +101,7 @@ Understand the workflow. Make trade-offs explicit. Keep people in the loop. Eval
 
 A third case covers support for the nursing department in planning AI governance, literature-informed validation and monitoring for an existing handoff system; governance conformance remains subject to responsible-unit review. I help organize research evidence, evaluation protocols, a shared rubric and communication materials. This work does not include system changes or feature development. Proposed sample sizes and review-assignment reduction are planning quantities, not completed validation or measured savings.
 
-I turn ambiguous workflow needs into specifications, model decisions and working AI products. In the SDM project, field-placement errors fell from 10 to 0 on the same 10 departmental tuning examples after model and pipeline changes. A case manager estimated 40–60 minutes saved per case; this is user feedback, not stopwatch-measured time savings. HIS integration remains pending joint testing.
+I turn ambiguous workflow needs into specifications, model decisions and working AI products. In the SDM project, field-placement errors fell from 10 to 0 on the same 10 departmental tuning examples after model and pipeline changes. Interviews with 10 case managers put the old workflow at 40–60 minutes per case; their feedback after rollout puts it under 5 minutes. These are user reports, not paired stopwatch timings. HIS integration remains pending joint testing.
 
 A separate clinical audit case improved downstream null fields from 10/15 to 0/15 and pathology-ID traceability from 0/15 to 14/15 on Dev_Val. The frozen 450-record blind run completed, but final expert review is still pending; blind classification accuracy is not reported. All figures are owner-reported aggregates, not results reproduced by this public repository.
 

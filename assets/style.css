@@ -116,3 +116,6 @@ html[data-theme=dark] .audit-visual{background:#1f3128;color:#d6e5da}
 .algorithm-cover li.locked{opacity:.55;border-style:dashed}.algorithm-cover li em{margin-left:auto;font-style:normal;font-size:11px}
 @media(max-width:760px){.audit-visual{min-height:320px}.audit-composition{height:235px;max-width:480px;margin:auto}.sheet-stack{width:140px}.triage{width:170px;padding:12px}.lane{font-size:8px;padding:6px 8px}.route-line{width:20px}.algorithm-cover{min-height:240px}}
 @media(max-width:380px){.sheet-stack{width:118px}.triage{width:150px}}
+.case-decisions{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px}
+.case-decisions li{border-left:2px solid var(--accent);padding-left:12px;font-size:14px;line-height:1.75;color:var(--muted)}
+.case-decisions b{display:block;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
