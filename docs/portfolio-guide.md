@@ -13,7 +13,7 @@
 AI application planner / technical AI PM based in Taipei, focused on taking LLM features from PoC to production inside high-compliance environments.
 
 - **6–7 years of engineering and project delivery**, including display ODM experience: firmware for ASUS / MSI / AOC monitor control units, 3–4 concurrent programs per quarter, customer-facing schedule and spec commitments.
-- **AI planner at a hospital AI centre** (since late 2025): five enterprise GenAI projects from proposal to on-prem production, including a real-time speech-to-structured-form system built in one month and passed security review.
+- **AI planner at a hospital AI centre** (since late 2025): built two GenAI systems as technical lead (paired with a quality-management colleague) and governs three existing ones; the real-time speech-to-structured-form system was built in one month, passed technical security review and is now in approval for formal use.
 - **Focus areas**: LLM model selection and offline evaluation (VRAM, latency, accuracy on mixed Mandarin/Taiwanese, hallucination rate), human-in-the-loop design, air-gapped deployment, and AI governance SOPs.
 - **What is in this repo**: a use-case triage matrix, a HITL / eval framework, a pre-launch governance checklist, and a zero-dependency prompt diff tracker (live demo linked above).
 
