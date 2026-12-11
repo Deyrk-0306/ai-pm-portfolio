@@ -8,7 +8,7 @@
 
 **整合狀態（2026-12-08）**：病人歸檔條碼已完成；HIS API 尚待聯測。下圖的安全喚起及回寫介面描述設計與預留邊界，不表示已在正式 HIS 完成端到端整合。[最新成果與測試條件](../case-studies/voice-to-form-agent.md)
 
-本人負責需求、架構、軟體從零開發、模型評估及地端建置，一個月內完成建置並通過部署機構的資安審查。本系統與 [50／450 多表病歷稽核](../case-studies/high-compliance-audit-agent.md) 為不同專案，評測結果不混用。
+我擔任技術負責人，與品管同事搭檔：我負責需求訪談、架構、軟體開發、模型評估及地端建置；品管同事安排人員、會議並對接臨床端。團隊一個月內完成建置並通過部署機構的技術資安審查。本系統與 [50／450 多表病歷稽核](../case-studies/high-compliance-audit-agent.md) 為不同專案，評測結果不混用。
 
 ```mermaid
 flowchart TD
@@ -122,4 +122,4 @@ Ollama 通用服務埠 `11434`、vLLM 容器內部服務埠 `8001` 僅描述元�
 
 ## English Summary
 
-An independently developed, on-premises SDM workstation combines streaming ASR, 19-field structured extraction, evidence correction, targeted completion and a four-tier fallback path. Reported RTF is 0.064 with transcript previews within two seconds. The case documents routing trade-offs, long-conversation and failover validation, security boundaries and handover requirements. The public demonstration is a simulation; the separate 50/450 record-audit evaluation is not SDM accuracy evidence.
+A team-built, on-premises SDM workstation (I was the technical lead, paired with a quality-management colleague) combines streaming ASR, 19-field structured extraction, evidence correction, targeted completion and a four-tier fallback path. Reported RTF is 0.064 with transcript previews within two seconds. The case documents routing trade-offs, long-conversation and failover validation, security boundaries and handover requirements. The public demonstration is a simulation; the separate 50/450 record-audit evaluation is not SDM accuracy evidence.
