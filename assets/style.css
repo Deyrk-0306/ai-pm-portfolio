@@ -145,3 +145,4 @@ html[data-theme=dark] .impact-card{background:#1c4a3d}
 @media(min-width:761px){.hero-copy h1{font-size:min(68px,calc((100vw - 140px) / 2 / 9.6))}}
 @media(max-width:760px){.hero-copy h1{font-size:min(48px,calc((100vw - 44px) / 9.6))}}
 html[lang=en] .hero-copy h1>span{white-space:normal}
+.impact-mini-link{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:2px}
