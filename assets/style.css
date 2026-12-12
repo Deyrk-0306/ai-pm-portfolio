@@ -146,3 +146,10 @@ html[data-theme=dark] .impact-card{background:#1c4a3d}
 @media(max-width:760px){.hero-copy h1{font-size:min(48px,calc((100vw - 44px) / 9.6))}}
 html[lang=en] .hero-copy h1>span{white-space:normal}
 .impact-mini-link{display:inline-block;margin-top:12px;font-size:13px;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:2px}
+/* mini card mirrors the main card's rhythm */
+.impact-mini{padding:26px 30px;border-radius:16px}
+.impact-mini-kicker{font-size:13px}
+.impact-mini strong{font-size:clamp(24px,2.6vw,30px);margin-top:12px}
+.impact-mini-text{font-size:13px;margin-top:10px}
+.impact-mini-link{display:inline-block;margin-top:16px;font-size:14px;font-weight:400;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:2px;line-height:1.4}
+@media(max-width:760px){.impact-mini{padding:22px}}
