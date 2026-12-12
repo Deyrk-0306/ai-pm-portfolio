@@ -120,3 +120,14 @@ html[data-theme=dark] .audit-visual{background:#1f3128;color:#d6e5da}
 .case-decisions li{border-left:2px solid var(--accent);padding-left:12px;font-size:14px;line-height:1.75;color:var(--muted)}
 .case-decisions b{display:block;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
 .case-role{font-size:13px;line-height:1.7;color:var(--muted);background:color-mix(in srgb,var(--accent) 7%,transparent);border-radius:6px;padding:8px 12px;margin:10px 0 4px}
+/* hero headline result (single card) */
+.hero-availability{margin-top:14px;font-size:13px;font-weight:600;color:var(--accent)}
+.impact-card{align-self:center;background:#123f33;color:#e6f2ec;border-radius:16px;padding:32px 30px}
+.impact-kicker{font-size:13px;font-weight:600;color:#cfe3d8}
+.impact-value{font:600 clamp(28px,3.4vw,38px)/1.2 var(--display);letter-spacing:-.03em;color:#bff0cf;margin-top:14px;font-variant-numeric:tabular-nums}
+.impact-text{font-size:15px;line-height:1.7;margin-top:14px}
+.impact-note{font-size:12.5px;line-height:1.75;color:#bcd4c7;margin-top:12px}
+.impact-link{display:inline-block;margin-top:18px;font-size:14px;color:#e6f2ec;border-bottom:1px solid #9fc7b2;padding-bottom:2px}
+.impact-link:focus-visible{outline:3px solid #bff0cf;outline-offset:4px}
+html[data-theme=dark] .impact-card{background:#1c4a3d}
+@media(max-width:760px){.impact-card{padding:24px 22px;border-radius:14px}.hero-note,.hero-footnote{display:none}.hero{gap:28px;padding-bottom:32px}}
