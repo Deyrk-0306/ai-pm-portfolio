@@ -140,3 +140,8 @@ html[data-theme=dark] .impact-card{background:#1c4a3d}
 .impact-mini strong{display:block;font:600 24px/1.3 var(--display);letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
 .impact-mini-text{display:block;font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:4px}
 @media(max-width:760px){.impact-mini{padding:16px 18px}.impact-mini strong{font-size:21px}}
+/* keep each headline phrase on one line and scale it to the column */
+.hero-copy h1>span{white-space:nowrap}
+@media(min-width:761px){.hero-copy h1{font-size:min(68px,calc((100vw - 140px) / 2 / 9.6))}}
+@media(max-width:760px){.hero-copy h1{font-size:min(48px,calc((100vw - 44px) / 9.6))}}
+html[lang=en] .hero-copy h1>span{white-space:normal}
