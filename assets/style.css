@@ -131,3 +131,12 @@ html[data-theme=dark] .audit-visual{background:#1f3128;color:#d6e5da}
 .impact-link:focus-visible{outline:3px solid #bff0cf;outline-offset:4px}
 html[data-theme=dark] .impact-card{background:#1c4a3d}
 @media(max-width:760px){.impact-card{padding:24px 22px;border-radius:14px}.hero-note,.hero-footnote{display:none}.hero{gap:28px;padding-bottom:32px}}
+.impact-stack{align-self:center;display:grid;gap:14px}
+.impact-stack .impact-card{align-self:auto}
+.impact-mini{display:block;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:18px 22px;color:var(--ink);transition:border-color .2s}
+.impact-mini:hover{border-color:var(--accent)}
+.impact-mini:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.impact-mini-kicker{display:block;font-size:12px;font-weight:600;color:var(--accent)}
+.impact-mini strong{display:block;font:600 24px/1.3 var(--display);letter-spacing:-.02em;margin-top:6px;font-variant-numeric:tabular-nums}
+.impact-mini-text{display:block;font-size:12.5px;line-height:1.7;color:var(--muted);margin-top:4px}
+@media(max-width:760px){.impact-mini{padding:16px 18px}.impact-mini strong{font-size:21px}}
