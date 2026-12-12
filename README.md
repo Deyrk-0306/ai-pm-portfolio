@@ -2,7 +2,7 @@
 
 # 余政襄 Cheng-Hsiang Yu
 
-**Technical PM · AI Solution Architect · 工程交付 5 年 8 個月＋醫療 AI 1 年**
+**Technical PM · AI Solution Architect · 韌體與專案管理 5 年 8 個月＋醫療 AI 1 年**
 
 從韌體交付到醫療 AI，把模糊需求轉成規格、模型決策與可用產品。主導開發與驗證，也把使用者回饋帶回每一次改版。
 
