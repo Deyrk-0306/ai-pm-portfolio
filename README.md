@@ -12,7 +12,7 @@
 
 **What I do** — Turn ambiguous clinical and enterprise workflows into shipped AI products: requirements → specs → model trade-offs → on-prem deployment → governance. I can build the prototype myself; the value I add is deciding what *not* to build, and in which order.
 
-**Proof** — 1-month on-prem SDM voice workstation (RTF 0.064, 19 structured fields, field-placement errors 10 → 0 on the same tuning set); a SHA-256 frozen 450-record blind run with triage queues instead of full automation; an AI governance SOP written for 10+ hospital departments. Figures are owner-reported, with per-case limits listed below.
+**Proof** — 1-month on-prem SDM voice workstation (RTF 0.064, 19 structured fields, field-placement errors 10 → 0 on the same tuning set); a SHA-256 frozen 450-record blind run with triage queues instead of full automation; contributed to the AI Center's SOP and spec-review process. Figures are owner-reported, with per-case limits listed below.
 
 **Looking for** — Technical PM / AI Solution Architect / AI Product Manager roles. Chinese detail below; [English résumé](assets/cheng-hsiang-yu-resume-en.pdf).
 
@@ -84,7 +84,7 @@
 
 ## Background
 
-- **6–7 年工程與專案交付經驗**：從顯示器韌體、NPI 與量產交付，延伸至醫療 AI 應用規劃。
+- **韌體與專案管理 5 年 8 個月＋醫療 AI 1 年**：從顯示器韌體、NPI 與量產交付，延伸至醫療 AI 應用規劃。
 - **院內 GenAI：自建 2 套（技術負責人，與品管同事搭檔）、治理既有 3 套**：需求釐清、架構與模型評估、跨部門協調及治理。
 - **Python / VBA 測試自動化**：在韌體驗證場景，減少約 80% 人工測試工作量。
 - **M.S., Computer Science & Information Engineering**：國立嘉義大學。
