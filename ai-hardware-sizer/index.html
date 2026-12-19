@@ -140,7 +140,7 @@ nums:(a,b,c)=>'Estimated need '+a+': AI model '+b+', conversation memory '+c+'.'
 const LV={s:{b:8,kv:.125},m:{b:14,kv:.1875},l:{b:32,kv:.25},xl:{b:70,kv:.3125}};
 const TASK={chat:{p:'4',c:'8'},docs:{p:'4',c:'32'},exact:{p:'8',c:'8'}};
 const PREC=[['4','4-bit',.56],['8','8-bit',1],['16','FP16',2]],CTX=[['4','4K',4096],['8','8K',8192],['32','32K',32768],['128','128K',131072]];
-const HW=[['RTX 5060 Ti 16G',16,448,'gpu'],['RTX 5070 Ti 16G',16,896,'gpu'],['RTX 5080 16G',16,960,'gpu'],['RTX 5090 32G',32,1792,'gpu'],['GB10 64GB (e.g. EdgeXpert 64GB)',64,273,'edge'],['GB10 128GB (e.g. EdgeXpert)',128,273,'edge'],['8× RTX PRO 6000 (e.g. MGX 4U)',768,14336,'server']].map(([n,m,bw,k])=>({n,mem:m,bw,k,use:k==='gpu'?m-.5:k==='edge'?Math.round(m*.85):m-8}));
+const HW=[['RTX 5060 Ti 16G',16,448,'gpu'],['RTX 5070 Ti 16G',16,896,'gpu'],['RTX 5080 16G',16,960,'gpu'],['RTX 5090 32G',32,1792,'gpu'],['GB10 64GB (e.g. EdgeXpert 64GB)',64,273,'edge'],['GB10 128GB (e.g. EdgeXpert)',128,273,'edge'],['4× RTX PRO 4500 (e.g. MGX 2U)',128,3584,'server'],['8× RTX PRO 6000 (e.g. MGX 4U)',768,14336,'server']].map(([n,m,bw,k])=>({n,mem:m,bw,k,use:k==='gpu'?m-.5:k==='edge'?Math.round(m*.85):m-8}));
 let st={lang:'zh',task:'chat',level:'m',users:'1',prio:'speed',adv:null};
 try{const s=JSON.parse(localStorage.getItem('aisizer')||'null');if(s)st=Object.assign(st,s)}catch(e){}
 const $=id=>document.getElementById(id);
