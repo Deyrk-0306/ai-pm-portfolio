@@ -32,7 +32,7 @@ h1{font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:4px 
 .opts button{display:flex;flex-direction:column;align-items:flex-start;text-align:start;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--rule);background:transparent;cursor:pointer}
 .opts button span{font-size:13px;color:var(--muted)}
 .opts button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.opts button[aria-pressed=true] span{color:#e6f6f7}
-.row4{grid-template-columns:repeat(4,minmax(0,1fr))}.row4 button{align-items:center;font-weight:600}
+.row4{grid-template-columns:repeat(3,minmax(0,1fr))}.row4 button{align-items:center;font-weight:600}
 details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
 .adv{display:grid;gap:12px;margin-top:10px}.adv label{display:grid;gap:4px;font-size:14px}
 .adv input{min-height:44px;font-size:16px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:transparent}
@@ -117,9 +117,9 @@ foot:'估算方式：模型大小 = 參數量 × 每參數位元組（4-bit 約 
 tasks:[['chat','聊天、問答、寫信','日常助理'],['docs','讀長文件、整理資料','合約、報告、會議紀錄'],['exact','填表單、寫程式、算數字','要求格式和答案精確']],
 levels:[['s','夠用就好','類似 8B 模型，簡單問答'],['m','好用','類似 14B，企業內部助理'],['l','很聰明','類似 32B，較強的推理和程式'],['xl','接近雲端 AI','類似 70B，最接近雲端大模型']],
 prios:[['speed','回得快','即時對話、展示給人看'],['cap','跑得動大模型','能力比速度重要'],['edge','放在現場','辦公室、工廠、門市，安靜省電']],
-people:n=>n+' 人',ok:'放得下',no:'放不下',short:d=>'還差 '+d,tps:t=>'約 '+t+' 字/秒',multi:'多卡',
+people:n=>n+' 人',many:n=>'速度是一個人用時的上限；'+n+' 人同時用時，每個人會變慢。'+(n>=20?'20 人以上建議用伺服器，才撐得住同時的請求。':''),ok:'放得下',no:'放不下',short:d=>'還差 '+d,tps:t=>'約 '+t+' 字/秒',multi:'多卡',
 none:['單台放不下','需要大約 X，超過這裡所有配置。可以改用比較不聰明的 AI、縮短對話，或找伺服器方案。'],
-why:{gpu:t=>'放得下，而且回得快，一個人用大約每秒 '+t+' 個字。適合即時對話和展示。',edge:(t,g)=>(g?'顯卡也放得下，但這類主機記憶體大、體積小、安靜省電，適合放在辦公室或現場。':'顯卡放不下這麼大的 AI，這類主機記憶體夠大。')+'代價是回得比較慢，一個人用大約每秒 '+t+' 個字。',server:()=>'需要伺服器等級的多卡配置，適合很多人同時用，建議找伺服器業務評估。'},
+why:{gpu:t=>'放得下，而且回得快，一個人用大約每秒 '+t+' 個字。適合即時對話和展示。',edge:(t,g)=>(g?'顯卡也放得下，但這類主機記憶體大、體積小、安靜省電，適合放在辦公室或現場。':'顯卡放不下這麼大的 AI，這類主機記憶體夠大。')+'代價是回得比較慢，一個人用大約每秒 '+t+' 個字。',server:()=>'人數多或模型大，需要伺服器等級的多卡配置，才撐得住很多人同時用。建議找伺服器業務評估。'},
 say:{gpu:(n,lv)=>'您要的「'+lv+'」AI，用 '+n+' 就跑得動，而且回應很快。',edge:(n,lv)=>'您要的「'+lv+'」AI，放在 '+n+' 這類桌上型 AI 主機最合適，資料不用上雲。',server:()=>'這個規模需要伺服器，我幫您轉給伺服器團隊評估。',none:()=>'這個規模單台放不下，我們一起看看能不能先從小一點的 AI 開始。'},
 nums:(a,b,c)=>'估計需要 '+a+'：AI 模型 '+b+'，對話記憶 '+c+'。',kind:{gpu:'消費級顯卡',edge:'桌上型 AI 主機',server:'GPU 伺服器'},lang:'English',title:'Local AI 硬體選型小幫手'},
 en:{h1:'Want to run AI on your own machine? Which hardware fits?',lede:'Answer four questions to see how much memory you need, which graphics cards or AI desktops can hold it, and which one fits best. No jargon required.',tag:'Personal demo project, not an official tool of any brand. Estimates only; check each vendor\'s official specs.',
@@ -132,9 +132,9 @@ foot:'Method: model size = parameters × bytes per parameter (4-bit ≈ 0.56, 8-
 tasks:[['chat','Chat, Q&A, emails','Everyday assistant'],['docs','Read long documents','Contracts, reports, minutes'],['exact','Forms, code, numbers','Format and answers must be exact']],
 levels:[['s','Good enough','Like an 8B model, simple Q&A'],['m','Capable','Like 14B, internal assistant'],['l','Smart','Like 32B, stronger reasoning and code'],['xl','Near cloud AI','Like 70B, closest to large cloud models']],
 prios:[['speed','Fast answers','Live chat, demos'],['cap','Run bigger models','Capability over speed'],['edge','On site','Office, factory, store: quiet, low power']],
-people:n=>n===1?'1 person':n+' people',ok:'Fits',no:'Too big',short:d=>d+' short',tps:t=>'~'+t+' tokens/s',multi:'Multi-GPU',
+people:n=>n===1?'1 person':n+' people',many:n=>'Speeds are single-user ceilings; with '+n+' people at once, each person gets slower.'+(n>=20?' From 20 users up, a server is recommended to handle concurrent requests.':''),ok:'Fits',no:'Too big',short:d=>d+' short',tps:t=>'~'+t+' tokens/s',multi:'Multi-GPU',
 none:['Too big for one machine','Needs about X, more than any option here. Try a less capable AI, shorter conversations, or a server.'],
-why:{gpu:t=>'It fits and answers fast: about '+t+' tokens per second for one user. Good for live chat and demos.',edge:(t,g)=>(g?'A graphics card also fits, but this kind of desktop has more memory and is small, quiet and low-power, so it suits offices and sites.':'No graphics card here can hold an AI this size; this desktop has enough memory.')+' The trade-off is slower answers: about '+t+' tokens per second for one user.',server:()=>'This needs a multi-GPU server, suited to many users at once. Hand it to the server team.'},
+why:{gpu:t=>'It fits and answers fast: about '+t+' tokens per second for one user. Good for live chat and demos.',edge:(t,g)=>(g?'A graphics card also fits, but this kind of desktop has more memory and is small, quiet and low-power, so it suits offices and sites.':'No graphics card here can hold an AI this size; this desktop has enough memory.')+' The trade-off is slower answers: about '+t+' tokens per second for one user.',server:()=>'With this many users or this large a model, you need a multi-GPU server to handle requests at once. Hand it to the server team.'},
 say:{gpu:(n,lv)=>'The "'+lv+'" AI you want runs on '+n+', and it answers fast.',edge:(n,lv)=>'For a "'+lv+'" AI, a desktop AI system like '+n+' fits best, and your data stays on site.',server:()=>'At this scale you need a server; I\'ll bring in our server team.',none:()=>'This is too big for one machine; let\'s see if a smaller AI can get you started.'},
 nums:(a,b,c)=>'Estimated need '+a+': AI model '+b+', conversation memory '+c+'.',kind:{gpu:'Consumer graphics card',edge:'Desktop AI system',server:'GPU server'},lang:'中文',title:'Local AI Hardware Sizing Helper'}};
 const LV={s:{b:8,kv:.125},m:{b:14,kv:.1875},l:{b:32,kv:.25},xl:{b:70,kv:.3125}};
@@ -155,7 +155,7 @@ $('lang').addEventListener('click',()=>{st.lang=st.lang==='zh'?'en':'zh';draw()}
 function draw(keep){
  const L=T[st.lang];document.documentElement.lang=st.lang==='zh'?'zh-Hant':'en';document.title=L.title;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);$('lang').textContent=L.lang;
- opts('task',L.tasks,st.task,1);opts('level',L.levels,st.level,1);opts('users',[1,2,4,8].map(n=>[String(n),L.people(n)]),st.users,0);opts('prio',L.prios,st.prio,1);
+ opts('task',L.tasks,st.task,1);opts('level',L.levels,st.level,1);opts('users',[1,5,10,20,50,100].map(n=>[String(n),L.people(n)]),st.users,0);opts('prio',L.prios,st.prio,1);
  const a=st.adv||base();
  if(!keep)$('aB').value=a.b;
  opts('aPrec',PREC,a.p,0);opts('aCtx',CTX,a.c,0);
@@ -164,7 +164,7 @@ function draw(keep){
  const W=a.b*by,K=kvMB*ctx*n/1024,O=W*.08+1,TT=W+K+O;
  const fits=HW.map(h=>({...h,ok:TT<=h.use,t:h.k==='server'?null:Math.max(1,Math.round(h.bw/W))}));
  const f=fits.filter(h=>h.ok),gpuFit=f.some(h=>h.k==='gpu');
- const best=st.prio==='edge'?(f.find(h=>h.k==='edge')||f.find(h=>h.k==='server')):st.prio==='cap'?(f.find(h=>h.k==='edge')||f[0]):(f.find(h=>h.k==='gpu'&&h.bw>=800)||f.find(h=>h.k==='gpu')||f[0]);
+ const best=n>=20?(f.find(h=>h.k==='server')||f[f.length-1]):st.prio==='edge'?(f.find(h=>h.k==='edge')||f.find(h=>h.k==='server')):st.prio==='cap'?(f.find(h=>h.k==='edge')||f[0]):(f.find(h=>h.k==='gpu'&&h.bw>=800)||f.find(h=>h.k==='gpu')||f[0]);
  const lvName=st.adv?a.b+'B':L.levels.find(x=>x[0]===st.level)[1];
  if(!best){$('vH').textContent=L.none[0];$('vP').textContent=L.none[1].replace('X',gb(TT));$('say').textContent=L.say.none()}
  else{$('vH').textContent=best.n;$('vP').textContent=L.why[best.k](best.t,gpuFit);$('say').textContent=L.say[best.k](best.n,lvName)}
@@ -172,7 +172,7 @@ function draw(keep){
   return '<div class="hw'+(best&&best.n===h.n?' best':'')+'"><div class="nm"><b>'+esc(h.n)+'</b><span>'+esc(L.kind[h.k])+' · '+h.mem+' GB'+(h.k==='server'?'':' · '+h.bw+' GB/s')+'</span></div>'+
   '<div class="track" role="img" aria-label="'+esc(gb(TT)+' / '+gb(h.use))+'"><div class="fill" style="width:'+pct(TT)+'%"><i style="flex:'+W+';background:var(--teal)"></i><i style="flex:'+K+';background:var(--claret)"></i><i style="flex:'+O+';background:var(--gold)"></i></div><span class="cap" style="left:calc('+pct(h.use)+'% - 1px)"></span></div>'+
   '<div class="st '+(h.ok?'ok':'no')+'">'+(h.ok?L.ok:L.no)+'<small>'+(h.ok?(h.t?L.tps(h.t):L.multi):L.short(gb(TT-h.use)))+'</small></div></div>'}).join('');
- $('nums').textContent=L.nums(gb(TT),gb(W),gb(K));
+ $('nums').textContent=L.nums(gb(TT),gb(W),gb(K))+(n>1?' '+L.many(n):'');
  if(st.adv)$('advBox').open=true;
  try{localStorage.setItem('aisizer',JSON.stringify(st))}catch(e){}
 }
