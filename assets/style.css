@@ -153,3 +153,96 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
 .impact-mini-text{font-size:13px;margin-top:10px}
 .impact-mini-link{display:inline-block;margin-top:16px;font-size:14px;font-weight:400;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:2px;line-height:1.4}
 @media(max-width:760px){.impact-mini{padding:22px}}
+
+/* Give the hardware comparison its own visual language beside the code diff. */
+.sizer-visual {
+  display: grid;
+  place-items: center;
+  padding: 20px clamp(16px, 4vw, 48px);
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.sizer-preview {
+  width: 100%;
+  max-width: 430px;
+  padding: clamp(15px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 16px 30px #173b2417;
+}
+
+.sizer-summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+  line-height: 1.2;
+}
+
+.sizer-summary span,
+.sizer-caption {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sizer-summary strong {
+  display: block;
+  font-size: clamp(37px, 5vw, 54px);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.05em;
+  line-height: 1.1;
+}
+
+.sizer-summary small {
+  font-size: .42em;
+  letter-spacing: 0;
+}
+
+.sizer-scenario { text-align: right; }
+
+.sizer-row {
+  display: grid;
+  grid-template-columns: 45px minmax(0, 1fr) 65px;
+  align-items: center;
+  gap: 8px;
+  margin: 9px 0;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sizer-track {
+  position: relative;
+  height: 9px;
+  border-radius: 99px;
+  background: var(--tint);
+}
+
+.sizer-track::before {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+  content: "";
+}
+
+.sizer-track-short::before { width: 50%; background: #b48755; }
+
+.sizer-track::after {
+  position: absolute;
+  inset: -3px auto -3px 75%;
+  border-left: 2px solid var(--ink);
+  content: "";
+}
+
+.sizer-status { color: var(--muted); }
+.sizer-fit { color: var(--accent); }
+.sizer-caption { display: block; margin-top: 13px; }
+
+.compact .diff-window { margin-top: 0; }
+.compact .diff-code { font-size: 10px; line-height: 1.5; padding-block: 5px; }
+.compact .diff-code > span { padding-inline: 12px; }
