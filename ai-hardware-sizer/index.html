@@ -32,7 +32,9 @@ h1{font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:4px 
 .opts button{display:flex;flex-direction:column;align-items:flex-start;text-align:start;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--rule);background:transparent;cursor:pointer}
 .opts button span{font-size:13px;color:var(--muted)}
 .opts button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.opts button[aria-pressed=true] span{color:#e6f6f7}
-.row4{grid-template-columns:repeat(3,minmax(0,1fr))}.row4 button{align-items:center;font-weight:600}
+.ppl{display:flex;align-items:center;gap:8px;margin-bottom:4px}.ppl input{width:104px;min-height:44px;font-size:20px;font-weight:600;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:transparent}
+#uR{display:block;width:100%;height:44px;margin:0;accent-color:var(--teal);cursor:pointer}
+.ticks{position:relative;height:18px;margin:0 8px;font-size:12px;color:var(--muted)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none;margin-left:-8px}.ticks span:last-child{transform:translateX(-100%);margin-left:8px}
 #level{grid-template-columns:repeat(2,minmax(0,1fr))}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.presets b{width:100%;font-size:13px;color:var(--muted)}.presets button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--claret);background:transparent;color:var(--claret);font-weight:600;cursor:pointer;font-size:14px}.presets button:hover{background:var(--claret);color:#fff}
 .warn{display:none;background:light-dark(#fff1c9,#3d3313);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:15px}.warn.on{display:block}
@@ -51,7 +53,7 @@ details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer
   <div class="presets" id="presets"><b data-i="pre"></b></div>
   <div class="q"><b data-i="q1"></b><div class="opts" id="task"></div></div>
   <div class="q"><b data-i="q2"></b><div class="opts" id="level"></div></div>
-  <div class="q"><b data-i="q3"></b><div class="opts row4" id="users"></div></div>
+  <div class="q"><b data-i="q3" id="q3L"></b><div class="ppl"><input id="uN" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-labelledby="q3L"><span data-i="uUnit"></span></div><input id="uR" type="range" min="0" step="1" aria-labelledby="q3L"><div class="ticks" id="uT" aria-hidden="true"></div></div>
   <div class="q"><b data-i="q4"></b><div class="opts" id="prio"></div></div>
   <details id="advBox"><summary data-i="adv"></summary>
     <div class="adv">
@@ -122,6 +124,11 @@ details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer
 
 <script>
 {
+// Slider stops: fine steps for small teams, coarser above. UMAX+1 means "1000+", which is never sized.
+const UMAX=1000,US=[1,2,3,4,5,6,7,8,9,10,12,15,20,25,30,35,40,45,50,60,70,80,90,100,120,150,200,250,300,400,500,600,700,800,900,UMAX,UMAX+1];
+const uName=n=>n>UMAX?UMAX+'+':String(n);
+const uParse=v=>{const m=/^\s*(\d+)\s*(\+?)\s*$/.exec(v);if(!m||+m[1]<1)return null;return +m[1]>UMAX||(m[2]&&+m[1]===UMAX)?UMAX+1:+m[1]};
+const uPos=n=>US.reduce((b,x,i)=>Math.abs(x-n)<Math.abs(US[b]-n)?i:b,0);
 const T={
 zh:{h1:'想在自己的電腦跑 AI，要買哪種硬體？',lede:'回答四個問題，就能看到需要多少記憶體、哪些顯卡或 AI 主機放得下，以及推薦哪一台。不用懂技術名詞。',tag:'個人示範作品，與微星科技無關，也不是任何品牌的官方工具。產品名稱屬各品牌所有；估算僅供參考，規格與相容性以官方公布為準。',
 q1:'1. 你想讓 AI 做什麼？',q2:'2. AI 要多聰明？',q3:'3. 幾個人會同時用？',q4:'4. 你最在意什麼？',adv:'進階設定（給技術人員）',aB:'模型參數量（B）',aP:'精度',aC:'每人上下文長度',aNote:'改了進階設定，就會以這裡為準；重新點選上面第 1、2 題即可還原。',
@@ -134,7 +141,7 @@ foot:'估算方式：模型大小 = 參數量 × 每參數位元組（4-bit 約 
 tasks:[['chat','聊天、問答、寫信','日常助理'],['docs','讀長文件、整理資料','合約、報告、會議紀錄'],['exact','填表單、寫程式、算數字','要求格式和答案精確']],
 levels:[['s','夠用就好','類似 8B 模型，簡單問答'],['m','好用','類似 14B，企業內部助理'],['l','很聰明','類似 32B，較強的推理和程式'],['xl','接近雲端 AI','類似 70B，最接近雲端大模型']],
 prios:[['speed','回得快','即時對話、展示給人看'],['cap','跑得動大模型','能力比速度重要'],['edge','放在現場','辦公室、工廠、門市，安靜省電']],
-people:n=>n+' 人',many:n=>'速度是一個人用時的上限；'+n+' 人同時用時，每個人會變慢。'+(n>=20?'20 人以上建議用伺服器，才撐得住同時的請求。':''),ok:'放得下',no:'放不下',short:d=>'還差 '+d,tps:t=>'約 '+t+' 字/秒',multi:'多卡',
+uUnit:'人（可拉動，也可直接輸入）',many:n=>'速度是一個人用時的上限；'+uName(n)+' 人同時用時，每個人會變慢。'+(n>=20?'20 人以上建議用伺服器，才撐得住同時的請求。':''),ok:'放得下',no:'放不下',short:d=>'還差 '+d,tps:t=>'約 '+t+' 字/秒',multi:'多卡',
 none:['超出可估範圍，建議洽詢伺服器團隊','需要大約 X，超過這裡能估算的所有配置。再往上的機種列在下方，要看同時使用量、回應時間要求、電力和散熱，不能只算記憶體。也可以先改用小一點的 AI 或縮短對話。'],
 hiH:'再往上的機種（不估算，建議洽詢伺服器團隊）',hiP:'這一級不能只看記憶體夠不夠，還要確認同時使用量、回應時間要求、電力和散熱，所以只列官方規格，不判斷放不放得下。',hiS:'需和伺服器團隊確認',fMaxAsk:'同時使用人數',
 warnTop:'記憶體估算放得下，但 8 卡伺服器能撐多少人同時用，還要看回應時間要求、電力和散熱，建議洽詢伺服器團隊。',
@@ -153,7 +160,7 @@ foot:'Method: model size = parameters × bytes per parameter (4-bit ≈ 0.56, 8-
 tasks:[['chat','Chat, Q&A, emails','Everyday assistant'],['docs','Read long documents','Contracts, reports, minutes'],['exact','Forms, code, numbers','Format and answers must be exact']],
 levels:[['s','Good enough','Like an 8B model, simple Q&A'],['m','Capable','Like 14B, internal assistant'],['l','Smart','Like 32B, stronger reasoning and code'],['xl','Near cloud AI','Like 70B, closest to large cloud models']],
 prios:[['speed','Fast answers','Live chat, demos'],['cap','Run bigger models','Capability over speed'],['edge','On site','Office, factory, store: quiet, low power']],
-people:n=>n===1?'1 person':n+' people',many:n=>'Speeds are single-user ceilings; with '+n+' people at once, each person gets slower.'+(n>=20?' From 20 users up, a server is recommended to handle concurrent requests.':''),ok:'Fits',no:'Too big',short:d=>d+' short',tps:t=>'~'+t+' tokens/s',multi:'Multi-GPU',
+uUnit:'people (drag, or type a number)',many:n=>'Speeds are single-user ceilings; with '+uName(n)+' people at once, each person gets slower.'+(n>=20?' From 20 users up, a server is recommended to handle concurrent requests.':''),ok:'Fits',no:'Too big',short:d=>d+' short',tps:t=>'~'+t+' tokens/s',multi:'Multi-GPU',
 none:['Beyond what this tool can estimate: talk to the server team','Needs about X, more than any configuration estimated here. Larger systems are listed below; choosing one depends on concurrency, response-time targets, power and cooling, not memory alone. You can also start with a smaller AI or shorter conversations.'],
 hiH:'Larger systems (not estimated; talk to the server team)',hiP:'At this level, memory is not enough to decide. Concurrency, response-time targets, power and cooling must be confirmed, so only official specs are listed, with no fit verdict.',hiS:'Confirm with server team',fMaxAsk:'Concurrent users',
 warnTop:'By memory it fits, but how many people an 8-GPU server can handle also depends on response-time targets, power and cooling. Talk to the server team.',
@@ -174,8 +181,13 @@ const gb=x=>(x>=100?Math.round(x):x>=10?x.toFixed(0):x.toFixed(1))+' GB';
 const base=()=>({b:LV[st.level].b,p:TASK[st.task].p,c:TASK[st.task].c});
 function opts(id,list,val,sub){$(id).innerHTML=list.map(o=>'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(String(val)===o[0])+'">'+esc(o[1])+(sub&&o[2]?'<span>'+esc(o[2])+'</span>':'')+'</button>').join('')}
 function bind(id,key,adv){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(adv){st.adv=st.adv||base();st.adv[key]=b.dataset.v}else{st[key]=b.dataset.v;if(key==='task'||key==='level')st.adv=null}draw()})}
-['task','level','users','prio'].forEach(k=>bind(k,k));bind('aPrec','p',1);bind('aCtx','c',1);
+['task','level','prio'].forEach(k=>bind(k,k));bind('aPrec','p',1);bind('aCtx','c',1);
 $('aB').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0&&v<=1000){st.adv=st.adv||base();st.adv.b=v;draw(true)}});
+$('uR').max=US.length-1;
+$('uT').innerHTML=[1,10,50,200,UMAX+1].map(n=>'<span style="left:'+US.indexOf(n)/(US.length-1)*100+'%">'+uName(n)+'</span>').join('');
+$('uR').addEventListener('input',e=>{st.users=String(US[+e.target.value]);draw()});
+$('uN').addEventListener('input',e=>{const n=uParse(e.target.value);if(n){st.users=String(n);draw()}});
+$('uN').addEventListener('change',()=>{$('uN').value=uName(+st.users)});
 $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;Object.assign(st,T[st.lang].presets[+b.dataset.p][1]);st.adv=null;draw()});
 $('cp').addEventListener('click',async()=>{const L=T[st.lang];try{await navigator.clipboard.writeText(last);$('cpMsg').textContent=L.cpOk}catch(e){const t=$('cpTxt');t.value=last;t.classList.add('on');t.focus();t.select();$('cpMsg').textContent=L.cpFail}});
 $('lang').addEventListener('click',()=>{st.lang=st.lang==='zh'?'en':'zh';draw()});
@@ -183,7 +195,7 @@ function draw(keep){
  const L=T[st.lang];document.documentElement.lang=st.lang==='zh'?'zh-Hant':'en';document.title=L.title;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);$('lang').textContent=L.lang;
  $('presets').innerHTML='<b>'+esc(L.pre)+'</b>'+L.presets.map((x,i)=>'<button type="button" data-p="'+i+'">'+esc(x[0])+'</button>').join('');
- opts('task',L.tasks,st.task,1);opts('level',L.levels,st.level,1);opts('users',[1,5,10,20,50,100].map(n=>[String(n),L.people(n)]),st.users,0);opts('prio',L.prios,st.prio,1);
+ opts('task',L.tasks,st.task,1);opts('level',L.levels,st.level,1);{const n=+st.users;$('uR').value=uPos(n);$('uR').setAttribute('aria-valuetext',uName(n));if(document.activeElement!==$('uN'))$('uN').value=uName(n)}opts('prio',L.prios,st.prio,1);
  const a=st.adv||base();
  if(!keep)$('aB').value=a.b;
  opts('aPrec',PREC,a.p,0);opts('aCtx',CTX,a.c,0);
@@ -192,16 +204,17 @@ function draw(keep){
  const W=a.b*by,K=kvMB*ctx*n/1024,O=W*.08+1,TT=W+K+O;
  const fits=HW.map(h=>({...h,ok:TT<=h.use,t:h.k==='server'?null:Math.max(1,Math.round(h.bw/W))}));
  const f=fits.filter(h=>h.ok),gpuFit=f.some(h=>h.k==='gpu');
- const best=n>=20?(f.find(h=>h.k==='server')||f[f.length-1]):st.prio==='edge'?(f.find(h=>h.k==='edge')||f.find(h=>h.k==='server')):st.prio==='cap'?(f.find(h=>h.k==='edge')||f[0]):(f.find(h=>h.k==='gpu'&&h.bw>=800)||f.find(h=>h.k==='gpu')||f[0]);
+ const gbU=x=>n>UMAX?gb(x).replace(' GB','+ GB'):gb(x);
+ const best=n>UMAX?null:n>=20?(f.find(h=>h.k==='server')||f[f.length-1]):st.prio==='edge'?(f.find(h=>h.k==='edge')||f.find(h=>h.k==='server')):st.prio==='cap'?(f.find(h=>h.k==='edge')||f[0]):(f.find(h=>h.k==='gpu'&&h.bw>=800)||f.find(h=>h.k==='gpu')||f[0]);
  const lvName=st.adv?a.b+'B':L.levels.find(x=>x[0]===st.level)[1];
- if(!best){$('vH').textContent=L.none[0];$('vP').textContent=L.none[1].replace('X',gb(TT));$('say').textContent=L.say.none()}
+ if(!best){$('vH').textContent=L.none[0];$('vP').textContent=L.none[1].replace('X',gbU(TT));$('say').textContent=L.say.none()}
  else{$('vH').textContent=best.n;$('vP').textContent=L.why[best.k](best.t,gpuFit);$('say').textContent=L.say[best.k](best.n,lvName)}
- const perU=kvMB*ctx/1024;
+ const perU=kvMB*ctx/1024,pick=(arr,id)=>arr.find(x=>x[0]===id)[1];
+ const info={task:pick(L.tasks,st.task),lv:lvName,n:uName(n),prio:pick(L.prios,st.prio),model:a.b+'B',prec:PREC.find(x=>x[0]===a.p)[1],ctx:CTX.find(x=>x[0]===a.c)[1],T:gbU(TT),W:gb(W),K:gbU(K),O:gb(O)};
  if(best){const mx=best.ask?0:Math.max(1,Math.floor((best.use-W-O)/perU));$('vT').textContent=L.tiers[best.k];$('vT').style.display='';
   $('vF').innerHTML='<span>'+esc(L.fNeed)+' <b>'+esc(gb(TT))+'</b></span><span>'+(mx?esc(L.fMax)+' <b>'+mx+'</b>'+esc(L.fMaxU):esc(L.fMaxAsk)+' <b>'+esc(L.hiS)+'</b>')+'</span><span>'+esc(L.fShare)+' <b>'+Math.round(K/TT*100)+'%</b></span>';
-  const pick=(arr,id)=>arr.find(x=>x[0]===id)[1];
-  last=L.sum({task:pick(L.tasks,st.task),lv:lvName,n,prio:pick(L.prios,st.prio),model:a.b+'B',prec:PREC.find(x=>x[0]===a.p)[1],ctx:CTX.find(x=>x[0]===a.c)[1],T:gb(TT),W:gb(W),K:gb(K),O:gb(O),best:best.n,tier:L.tiers[best.k],max:mx,tps:best.t?L.tps(best.t):L.multi});}
- else{$('vT').style.display='none';$('vF').innerHTML='';last=$('vH').textContent+'\n'+$('vP').textContent}
+  last=L.sum({...info,best:best.n,tier:L.tiers[best.k],max:mx,tps:best.t?L.tps(best.t):L.multi});}
+ else{$('vT').style.display='none';$('vF').innerHTML='';last=L.sum(info).split('\n').slice(0,4).concat($('vH').textContent,$('vP').textContent).join('\n')}
  const w=$('warn');w.classList.remove('on');w.textContent='';if(best){const u=TT/best.use;if(best.ask){w.textContent=(u>.85?L.warnNear(Math.round(u*100))+' ':'')+L.warnTop;w.classList.add('on')}else if(u>.85){w.textContent=L.warnNear(Math.round(u*100));w.classList.add('on')}else if(best.k==='edge'&&st.prio==='speed'){w.textContent=L.warnSlow;w.classList.add('on')}}
  $('cpMsg').textContent='';$('cpTxt').classList.remove('on');
  $('rows').innerHTML=fits.map(h=>{const s2=Math.max(TT,h.use)*1.06,pct=x=>Math.min(100,x/s2*100);
@@ -210,7 +223,7 @@ function draw(keep){
   '<div class="st '+(h.ok?'ok':'no')+'">'+(h.ok?L.ok:L.no)+'<small>'+(h.ok?(h.t?L.tps(h.t):L.multi):L.short(gb(TT-h.use)))+'</small></div></div>'}).join('');
  $('beyond').classList.toggle('on',!best||!!best.ask);
  $('hiRows').innerHTML=L.hi.map(h=>'<div class="hi"><div><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div><p>'+esc(h[2])+'</p><em>'+esc(L.hiS)+'</em></div>').join('');
- $('nums').textContent=L.nums(gb(TT),gb(W),gb(K))+(n>1?' '+L.many(n):'');
+ $('nums').textContent=L.nums(info.T,info.W,info.K)+(n>1?' '+L.many(n):'');
  if(st.adv)$('advBox').open=true;
  try{localStorage.setItem('aisizer',JSON.stringify(st))}catch(e){}
 }
