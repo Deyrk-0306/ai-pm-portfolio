@@ -4,64 +4,110 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Local AI 硬體選型小幫手</title>
-<meta name="claude:search" content="A plain-language helper that recommends hardware for running AI locally. Answer four questions — what the AI should do, how capable it should be, how many people use it and what matters most — and the page estimates memory needs, compares them against graphics cards and desktop AI systems with bars, and recommends one. Has an advanced mode and a Chinese/English switch. Like an LLM VRAM calculator or hardware sizing guide.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap">
+<meta name="claude:search" content="A plain-language helper that recommends hardware for running AI locally. Set how many people use it, what the AI should do, how capable it should be and what matters most; a memory-module gauge fills up to show how much of the recommended machine the AI would use, and every graphics card, desktop AI system, workstation and server is compared below. Has an advanced mode and a Chinese/English switch. Like an LLM VRAM calculator or hardware sizing guide.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f4ece8);--teal:light-dark(#0d7680,#4fb7c0);--claret:light-dark(#990f3d,#e06a92);--gold:light-dark(#b08a12,#d9b443);--card:light-dark(#fff3ef,#2a201c);--rule:light-dark(#e8c4b9,#4a3a33);--muted:light-dark(#5b4f4a,#c2b4ad)}
+:root{color-scheme:light dark;
+--paper:light-dark(#eef2ee,#0e1512);--card:light-dark(#ffffff,#16201c);--ink:light-dark(#14201b,#e6eee9);--muted:light-dark(#5a6a63,#9fb2a9);--rule:light-dark(#d5ded8,#29372f);
+--board:light-dark(#153f30,#10372a);--board2:light-dark(#1c4f3d,#174636);--silk:#e9f2ec;--silk2:#a9c4b6;--copper:light-dark(#b0661f,#d9904a);--amber:#e3b341;
+--teal:#2f8f6b;--claret:#d9904a;--gold:#c9d8cf;--r:14px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,"Microsoft JhengHei",sans-serif;overflow-x:clip}
-main{max-width:1180px;margin:0 auto;padding:20px 16px 48px}
-button,select,input{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--claret);outline-offset:2px}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Archivo","Noto Sans TC",system-ui,"Microsoft JhengHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+main{max-width:1200px;margin:0 auto;padding:22px 20px 56px}
+button,input{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--copper);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <style>
-.top{display:flex;justify-content:flex-end}.top button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:var(--card);cursor:pointer;font-weight:600}
-h1{font-weight:800;font-size:clamp(30px,4.6vw,48px);line-height:1.05;margin:4px 0 8px}
-.lede{margin:0 0 4px;max-width:66ch;color:var(--muted)}
-.tag{font-size:13px;color:var(--muted);margin:0 0 20px}
-.app{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:20px;align-items:start}
-#vH{margin-top:4px}.first .presets{margin-bottom:0}.app>.verdict{margin:0;align-self:stretch}
-.dock{display:none}
-@media(max-width:880px){.dock.on{display:block;position:fixed;inset:auto 0 0 0;z-index:5;border:0;text-align:start;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--teal);color:#fff;font-weight:700;cursor:pointer;box-shadow:0 -2px 10px #0004}.dock small{display:block;font-size:12px;font-weight:600}main{padding-bottom:96px}}
-.ladder{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}.ladder span{flex:1 1 auto;text-align:center;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid #ffffff66}.ladder span.on{background:#fff;color:#0d5d65;font-weight:800;border-color:#fff}
-@media(max-width:880px){.app{grid-template-columns:minmax(0,1fr)}}
-.panel{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:18px}
-.q{margin:0 0 18px}.q>b{display:block;font-size:15px;margin-bottom:8px}
-.opts{display:grid;gap:6px}
-.opts button{display:flex;flex-direction:column;align-items:flex-start;text-align:start;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--rule);background:transparent;cursor:pointer}
-.opts button span{font-size:13px;color:var(--muted)}
-.opts button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}.opts button[aria-pressed=true] span{color:#e6f6f7}
-.ppl{display:flex;align-items:center;gap:8px;margin-bottom:4px}.ppl input{width:104px;min-height:44px;font-size:20px;font-weight:600;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:transparent}
-#uR{display:block;width:100%;height:44px;margin:0;accent-color:var(--teal);cursor:pointer}
-.ticks{position:relative;height:18px;margin:5px 8px 0;font-size:12px;color:var(--muted)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none;margin-left:-8px}.ticks span:last-child{transform:translateX(-100%);margin-left:8px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.brand i{width:28px;height:20px;border-radius:4px;background:var(--board);box-shadow:inset 0 -5px 0 var(--copper)}
+.top button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule);background:var(--card);cursor:pointer;font-weight:700}
+h1{font-family:"Archivo","Noto Sans TC",sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(30px,4.4vw,50px);line-height:1.08;letter-spacing:-.01em;margin:0 0 10px;max-width:22ch}
+.lede{margin:0 0 6px;max-width:60ch;font-size:17px;color:var(--muted)}
+.tag{font-size:13px;color:var(--muted);margin:0 0 26px;max-width:80ch}
+.app{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-areas:"a v" "b v" "c c";gap:18px 26px;align-items:start}
+.first{grid-area:a}.second{grid-area:b}.verdict{grid-area:v}.cmpwrap{grid-area:c}
+@media(min-width:981px){.verdict{position:sticky;top:16px}}
+@media(max-width:980px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "v" "b" "c"}}
+.panel{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:20px}
+.q{margin:0 0 22px}.q:last-of-type{margin-bottom:18px}
+.q>b{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin-bottom:10px}
+.q>b::before{content:attr(data-n);display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:var(--board);color:var(--silk);font-size:13px;font-weight:800}
+.opts{display:grid;gap:8px}
+.opts button{display:flex;flex-direction:column;align-items:flex-start;text-align:start;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--rule);background:transparent;cursor:pointer;font-weight:600;line-height:1.35;transition:border-color .15s,background .15s}
+.opts button:hover{border-color:var(--copper)}
+.opts button span{font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
+.opts button[aria-pressed=true]{background:var(--board);border-color:var(--board);color:var(--silk)}.opts button[aria-pressed=true] span{color:var(--silk2)}
 #level{grid-template-columns:repeat(2,minmax(0,1fr))}
-.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.presets b{width:100%;font-size:13px;color:var(--muted)}.presets button{min-height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--claret);background:transparent;color:var(--claret);font-weight:600;cursor:pointer;font-size:14px}.presets button:hover{background:var(--claret);color:#fff}
-.warn{display:none;background:light-dark(#fff1c9,#3d3313);border-left:4px solid var(--gold);border-radius:8px;padding:10px 14px;margin:0 0 14px;font-size:15px}.warn.on{display:block}
-details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:600;min-height:32px}
+.ppl{display:flex;align-items:baseline;gap:10px;margin-bottom:2px}
+.ppl input{width:120px;min-height:52px;font-family:"Archivo",sans-serif;font-stretch:112%;font-size:30px;font-weight:800;padding:0 12px;border-radius:10px;border:1px solid var(--rule);background:transparent}
+.ppl span{font-size:14px;color:var(--muted)}
+#uR{display:block;width:100%;height:44px;margin:4px 0 0;accent-color:var(--copper);cursor:pointer}
+.ticks{position:relative;height:18px;margin:2px 8px 0;font-size:12px;color:var(--muted)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none;margin-left:-8px}.ticks span:last-child{transform:translateX(-100%);margin-left:8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}.presets b{width:100%;font-size:13px;font-weight:500;color:var(--muted)}
+.presets button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rule);background:var(--paper);font-weight:600;cursor:pointer;font-size:14px}
+.presets button:hover{border-color:var(--copper);color:var(--copper)}
+details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
 .adv{display:grid;gap:12px;margin-top:10px}.adv label{display:grid;gap:4px;font-size:14px}
 .adv input{min-height:44px;font-size:16px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:transparent}
-.adv .opts{grid-template-columns:repeat(4,minmax(0,1fr))}.adv .opts button{align-items:center;font-size:14px}
+.adv .opts{grid-template-columns:repeat(4,minmax(0,1fr))}.adv .opts button{align-items:center;font-size:14px;min-height:44px}
 </style>
-<div class="top"><button type="button" id="lang">English</button></div>
+<div class="top"><span class="brand"><i aria-hidden="true"></i><span>Local AI Sizing</span></span><button type="button" id="lang">English</button></div>
 <h1 data-i="h1"></h1>
 <p class="lede" data-i="lede"></p>
 <p class="tag" data-i="tag"></p>
 
 <div class="app">
 <section class="panel first">
-  <div class="q"><b data-i="q3" id="q3L"></b><div class="ppl"><input id="uN" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-labelledby="q3L"><span data-i="uUnit"></span></div><input id="uR" type="range" min="0" step="1" aria-labelledby="q3L"><div class="ticks" id="uT" aria-hidden="true"></div></div>
+  <div class="q"><b data-i="q3" id="q3L" data-n="1"></b><div class="ppl"><input id="uN" type="text" inputmode="numeric" maxlength="6" autocomplete="off" aria-labelledby="q3L"><span data-i="uUnit"></span></div><input id="uR" type="range" min="0" step="1" aria-labelledby="q3L"><div class="ticks" id="uT" aria-hidden="true"></div></div>
   <div class="presets" id="presets"><b data-i="pre"></b></div>
 </section>
-<div class="verdict" aria-live="polite"><small id="vR"></small><h2 id="vH"></h2><span class="tier" id="vT"></span><p id="vP"></p><div class="facts" id="vF"></div><div class="ladder" id="vL"></div></div>
-<section class="panel">
-  <div class="q"><b data-i="q1"></b><div class="opts" id="task"></div></div>
-  <div class="q"><b data-i="q2"></b><div class="opts" id="level"></div></div>
-  <div class="q"><b data-i="q4"></b><div class="opts" id="prio"></div></div>
+
+<style>
+.verdict{background:var(--board);color:var(--silk);border-radius:var(--r);padding:24px 24px 22px;box-shadow:0 18px 40px -24px #0b2a1f}
+.verdict small#vR{display:block;font-size:14px;font-weight:600;color:var(--silk2)}
+.verdict h2{margin:4px 0 8px;font-family:"Archivo","Noto Sans TC",sans-serif;font-stretch:110%;font-size:clamp(26px,3vw,38px);line-height:1.1;font-weight:800}
+.tier{display:inline-block;font-size:13px;font-weight:700;color:var(--board);background:var(--silk);border-radius:999px;padding:3px 12px;margin-bottom:10px}
+.verdict p#vP{margin:0;max-width:56ch;color:var(--silk)}
+.module{margin:20px 0 6px}
+.chips{position:relative;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:5px;padding:12px 12px 22px;border-radius:10px 10px 4px 4px;background:var(--board2);box-shadow:inset 0 0 0 1px #ffffff14}
+.chips i{aspect-ratio:1.5/1;border-radius:3px;background:#0b2a20;box-shadow:inset 0 0 0 1px #ffffff12;transition:background .25s}
+.chips i.w{background:#3fae84}.chips i.k{background:var(--claret)}.chips i.o{background:var(--gold)}.chips i.x{background:repeating-linear-gradient(135deg,#d9534f 0 4px,#7a2422 4px 8px)}
+.chips::after{content:"";position:absolute;left:10%;right:10%;bottom:6px;height:8px;background:repeating-linear-gradient(90deg,#d9a35a 0 6px,transparent 6px 10px);border-radius:1px;opacity:.9}
+.mcap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--silk2)}
+.mcap b{color:var(--silk);font-size:15px}
+.mkey{display:flex;flex-wrap:wrap;gap:12px}.mkey span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px;background:var(--c)}
+.facts{margin-top:12px;font-size:15px;color:var(--silk2)}.facts span:first-child{display:none}.facts b{font-family:"Archivo","Noto Sans TC",sans-serif;font-size:22px;color:var(--silk);font-weight:800;margin:0 2px}
+.ladder{display:flex;flex-wrap:wrap;gap:4px;margin-top:18px;padding:4px;border-radius:14px;background:#0b2a20}
+.ladder span{flex:1 1 auto;text-align:center;font-size:13px;padding:6px 10px;border-radius:10px;color:var(--silk2)}
+.ladder span.on{background:var(--silk);color:var(--board);font-weight:800}
+.warn{display:none;margin:16px 0 0;padding:12px 14px;border-radius:10px;background:#3b3112;color:#f6e2a8;font-size:14px;border:1px solid #6b5a1f}.warn.on{display:block}
+.copy{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+.copy button{min-height:46px;padding:0 20px;border-radius:999px;border:0;background:var(--copper);color:#fff;font-weight:700;cursor:pointer}
+.copy button:hover{filter:brightness(1.08)}
+.copy span{font-size:13px;color:var(--silk2)}
+.copy textarea{width:100%;min-height:150px;font:13px/1.5 ui-monospace,Consolas,monospace;padding:10px;border-radius:8px;border:0;background:var(--silk);color:#14201b;display:none}.copy textarea.on{display:block}
+</style>
+<div class="verdict" aria-live="polite">
+  <small id="vR"></small><h2 id="vH"></h2><span class="tier" id="vT"></span><p id="vP"></p>
+  <div class="module" id="vM" role="img"></div>
+  <div class="facts" id="vF"></div>
+  <div class="ladder" id="vL"></div>
+  <div class="warn" id="warn" role="status"></div>
+  <div class="copy"><button type="button" id="cp" data-i="cpBtn"></button><span id="cpMsg" role="status"></span><textarea id="cpTxt" readonly aria-label="summary"></textarea></div>
+</div>
+
+<section class="panel second">
+  <div class="q"><b data-i="q1" data-n="2"></b><div class="opts" id="task"></div></div>
+  <div class="q"><b data-i="q2" data-n="3"></b><div class="opts" id="level"></div></div>
+  <div class="q"><b data-i="q4" data-n="4"></b><div class="opts" id="prio"></div></div>
   <details id="advBox"><summary data-i="adv"></summary>
     <div class="adv">
       <label><span data-i="aB"></span><input id="aB" type="number" min="0.5" max="1000" step="0.5" inputmode="decimal"></label>
@@ -72,40 +118,34 @@ details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer
   </details>
 </section>
 
-<section>
+<section class="cmpwrap">
 <style>
-.verdict{background:var(--teal);color:#fff;border-radius:12px;padding:20px 22px;margin-bottom:14px}
-.verdict small{display:block;font-size:13px;opacity:.9;font-weight:600}
-.verdict h2{margin:2px 0 8px;font-size:clamp(24px,3.2vw,34px);line-height:1.1;font-weight:800}
-.verdict p{margin:0;max-width:62ch}
-.tier{display:inline-block;font-size:12px;font-weight:600;background:#ffffff2e;border-radius:20px;padding:2px 10px;margin-bottom:6px}
-.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px;font-size:14px}.facts b{font-size:18px}
-.copy{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-4px 0 14px}.copy button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--teal);background:var(--card);color:var(--teal);font-weight:600;cursor:pointer}.copy span{font-size:13px;color:var(--muted)}
-.copy textarea{width:100%;min-height:150px;font:13px/1.5 ui-monospace,Consolas,monospace;padding:10px;border-radius:8px;border:1px solid var(--rule);background:var(--card);display:none}.copy textarea.on{display:block}
-.rows,.legend{margin-top:10px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:0 0 10px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-inline-end:5px;vertical-align:-1px}
-.rows{display:grid;gap:10px}
-.hw{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,96px);gap:12px;align-items:center;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
-.hw.best{border:2px solid var(--teal)}
-.hw .nm b{display:block;font-size:15px}.hw .nm span{font-size:12px;color:var(--muted)}
-.track{position:relative;height:22px;border-radius:4px;background:light-dark(#f3d5cc,#3a2d28)}
-.fill{position:absolute;inset:0 auto 0 0;display:flex;border-radius:4px;overflow:hidden;transition:width .35s}.fill i{height:100%}
-.cap{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--ink)}
-.st{font-size:14px;font-weight:600;text-align:end}.st.ok{color:var(--teal)}.st.no{color:var(--claret)}
+#cmp{border:1px solid var(--rule);background:var(--card);border-radius:var(--r);padding:8px 20px 20px}
+#cmp>summary{font-size:18px;min-height:52px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--muted);margin:6px 0 12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px;vertical-align:-1px}
+.rows{display:grid;gap:8px}
+.hw{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,110px);gap:16px;align-items:center;padding:12px 14px;border-radius:10px;border:1px solid var(--rule);background:var(--paper)}
+.hw.best{border-color:var(--board);box-shadow:inset 4px 0 0 var(--board)}
+.hw .nm b{display:block;font-size:15px;line-height:1.3}.hw .nm span{font-size:12px;color:var(--muted)}
+.track{position:relative;height:14px;border-radius:999px;background:light-dark(#dfe7e2,#24312b)}
+.fill{position:absolute;inset:0 auto 0 0;display:flex;border-radius:999px;overflow:hidden;transition:width .35s}.fill i{height:100%}
+.fill i:first-child{background:#3fae84!important}
+.cap{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--ink)}
+.st{font-size:14px;font-weight:700;text-align:end}.st.ok{color:light-dark(#1f7a55,#5fd0a0)}.st.no{color:light-dark(#b23b37,#ef8a85)}
 .st small{display:block;font-weight:400;font-size:12px;color:var(--muted)}
-.nums{font-size:13px;color:var(--muted);margin:12px 0 0}
-.beyond{margin-top:22px;border-top:3px solid var(--rule);padding-top:12px}.beyond.on{border-color:var(--claret)}
-.beyond h3{margin:0 0 4px;font-size:17px}.beyond>p{margin:0 0 10px;font-size:14px;color:var(--muted)}
-.hi{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) minmax(0,96px);gap:12px;align-items:center;border:1px dashed var(--rule);border-radius:10px;padding:10px 12px}.beyond.on .hi{border-color:var(--claret)}
-.hi b{display:block;font-size:15px}.hi span{font-size:12px;color:var(--muted)}.hi p{margin:0;font-size:14px}.hi em{font-style:normal;font-size:13px;font-weight:600;text-align:end;color:var(--claret)}
-@media(max-width:620px){.hi{grid-template-columns:minmax(0,1fr) minmax(0,90px)}.hi p{grid-column:1/-1;grid-row:2}}
-@media(max-width:620px){.hw{grid-template-columns:minmax(0,1fr) minmax(0,90px)}.hw .track{grid-column:1/-1;grid-row:2}}
+.nums{font-size:13px;color:var(--muted);margin:14px 0 0}
+.beyond{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule)}
+.beyond h3{margin:0 0 4px;font-size:16px}.beyond>p{margin:0 0 10px;font-size:14px;color:var(--muted);max-width:80ch}
+.hi{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,140px);gap:16px;align-items:center;border:1px dashed var(--rule);border-radius:10px;padding:12px 14px}
+.beyond.on .hi{border-color:var(--copper)}
+.hi b{display:block;font-size:15px}.hi span{font-size:12px;color:var(--muted)}.hi p{margin:0;font-size:14px}.hi em{font-style:normal;font-size:13px;font-weight:700;text-align:end;color:var(--copper)}
+@media(max-width:700px){.hw,.hi{grid-template-columns:minmax(0,1fr) minmax(0,96px);gap:8px 12px}.hw .track,.hi p{grid-column:1/-1;grid-row:2}}
+.dock{display:none}
+@media(max-width:980px){.dock.on{display:block;position:fixed;inset:auto 10px 10px 10px;z-index:5;border:0;text-align:start;padding:12px 18px calc(12px + env(safe-area-inset-bottom));border-radius:14px;background:var(--board);color:var(--silk);font-weight:800;cursor:pointer;box-shadow:0 10px 30px #0006}.dock small{display:block;font-size:12px;font-weight:600;color:var(--silk2)}main{padding-bottom:110px}}
 </style>
-<div class="copy"><button type="button" id="cp" data-i="cpBtn"></button><span id="cpMsg" role="status"></span><textarea id="cpTxt" readonly aria-label="summary"></textarea></div>
-<div class="warn" id="warn" role="status"></div>
 <details id="cmp"><summary data-i="cmpH"></summary>
-<div class="legend"><span><i style="background:var(--teal)"></i><span data-i="lgW"></span></span><span><i style="background:var(--claret)"></i><span data-i="lgK"></span></span><span><i style="background:var(--gold)"></i><span data-i="lgO"></span></span><span><i style="background:var(--ink);width:3px"></i><span data-i="lgC"></span></span></div>
+<div class="legend"><span><i style="background:#3fae84"></i><span data-i="lgW"></span></span><span><i style="background:var(--claret)"></i><span data-i="lgK"></span></span><span><i style="background:var(--gold)"></i><span data-i="lgO"></span></span><span><i style="background:var(--ink);width:3px"></i><span data-i="lgC"></span></span></div>
 <div class="rows" id="rows"></div>
 <p class="nums" id="nums"></p>
 <div class="beyond" id="beyond"><h3 data-i="hiH"></h3><p data-i="hiP"></p><div class="rows" id="hiRows"></div></div>
@@ -114,11 +154,11 @@ details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer
 </div>
 
 <style>
-.how{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:880px){.how{grid-template-columns:minmax(0,1fr)}}
+.how{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+@media(max-width:880px){.how{grid-template-columns:minmax(0,1fr);gap:18px}}
 .how h3{margin:0 0 6px;font-size:17px}.how p{margin:0;font-size:15px;color:var(--muted)}
-.how div{border-top:3px solid var(--teal);padding-top:10px}
-.foot{margin-top:26px;font-size:13px;color:var(--muted);max-width:92ch}
+.how div{padding-top:14px;border-top:2px solid var(--ink)}
+.foot{margin-top:30px;font-size:13px;color:var(--muted);max-width:96ch}
 </style>
 <div class="how">
   <div><h3 data-i="h3a"></h3><p data-i="pa"></p></div>
@@ -138,7 +178,7 @@ const uParse=v=>{const m=/^\s*(\d+)\s*(\+?)\s*$/.exec(v);if(!m||+m[1]<1)return n
 const uPos=n=>US.reduce((b,x,i)=>Math.abs(x-n)<Math.abs(US[b]-n)?i:b,0);
 const T={
 zh:{h1:'想在自己的電腦跑 AI，要買哪種硬體？',lede:'拉一下人數，就知道該買哪一台：顯示卡、桌上型 AI 主機、桌邊工作站，還是伺服器。不用懂技術名詞。',tag:'個人示範作品，與微星科技無關，也不是任何品牌的官方工具。產品名稱屬各品牌所有；估算僅供參考，規格與相容性以官方公布為準。',
-q1:'2. 你想讓 AI 做什麼？',q2:'3. AI 要多聰明？',q3:'1. 幾個人會同時用？',q4:'4. 你最在意什麼？',adv:'進階設定（給技術人員）',aB:'模型參數量（B）',aP:'精度',aC:'每人上下文長度',aNote:'改了進階設定，就會以這裡為準；重新點選上面第 2、3 題即可還原。',
+q1:'你想讓 AI 做什麼？',q2:'AI 要多聰明？',q3:'幾個人會同時用？',q4:'你最在意什麼？',adv:'進階設定（給技術人員）',aB:'模型參數量（B）',aP:'精度',aC:'每人上下文長度',aNote:'改了進階設定，就會以這裡為準；重新點選上面第 2、3 題即可還原。',
 rec:'建議買這個',recNone:'建議下一步',cmpH:'看每一台的比較',askS:'需再確認',ladder:[['gpu','顯示卡'],['edge','EdgeXpert'],['station','WS300'],['server','GPU 伺服器'],['ask','諮詢專業團隊']],pre:'不知道怎麼選？先點一個常見情境：',presets:[['個人開發測試',{task:'chat',level:'m',users:'1',prio:'speed'}],['部門知識庫 · 10 人',{task:'docs',level:'l',users:'10',prio:'speed'}],['全公司客服 · 50 人',{task:'chat',level:'m',users:'50',prio:'speed'}],['資料不出場的現場 AI',{task:'exact',level:'l',users:'5',prio:'edge'}]],warnNear:p=>'這台會用掉約 '+p+'% 的記憶體，餘裕不多。採購前建議先用實際的對話長度和人數試跑。',warnSlow:'這台放得下，但回應會比顯卡慢很多。即時對話或展示的情境，建議先實際試用。',cpBtn:'複製這份建議',cpOk:'已複製，可以直接貼到信件或訊息。',cpFail:'無法自動複製，請選取下方文字複製。',fNeed:'需要記憶體',fMax:'依記憶體估算最多約',fMaxU:' 人同時用',tiers:{gpu:'單卡工作站級',edge:'桌上型 AI 主機級',station:'桌邊超級工作站級',server:'多卡伺服器級'},
 sum:(o)=>['【Local AI 選型摘要】','需求：'+o.task+'｜AI 等級 '+o.lv+'｜'+o.n+' 人同時使用｜最在意：'+o.prio,'估算：'+o.model+'，精度 '+o.prec+'，每人上下文 '+o.ctx,'記憶體需求：約 '+o.T+'（模型 '+o.W+'、對話記憶 '+o.K+'、系統預留 '+o.O+'）','建議：'+o.best+'（'+o.tier+'）',o.max?'依記憶體估算，此配置最多約 '+o.max+' 人同時使用（同上下文長度）':'同時使用人數：需和專業團隊確認（回應時間、電力與散熱）','單人速度上限：'+o.tps,'備註：公式估算，速度為頻寬推算的理論上限；採購前請以實際模型與使用量驗證。'].join('\n'),lgW:'AI 模型本身',lgK:'對話記憶',lgO:'系統預留',lgC:'這台能用的記憶體',
 h3a:'記憶體決定跑不跑得動',pa:'AI 越聰明，模型越大，要的記憶體越多。對話越長、同時用的人越多，也會再吃掉記憶體。',
@@ -156,7 +196,7 @@ hi:[['MSI CG481-S6053','8 卡 GPU 伺服器（4U）','最多 8 張雙寬 GPU，�
 why:{gpu:()=>'一張顯示卡就放得下，回得最快，也最省事。',edge:(t,g)=>g?'顯示卡也放得下，但這台記憶體更大、體積小，適合放在辦公室或現場。代價是回得比較慢。':'單張顯示卡放不下，這台桌上型主機記憶體夠大，還不需要買伺服器。代價是回得比較慢。',station:()=>'桌上型主機放不下，但人數還不多，先用一台放在桌邊的工作站，不必直接上機架伺服器。',server:(t,g,n)=>n>=20?n+' 人同時用，由多張 GPU 分攤比較不會塞車，建議用伺服器。':'需要的記憶體超過桌邊機種，要用多卡伺服器。'},
 nums:(a,b,c)=>'估計需要 '+a+'：AI 模型 '+b+'，對話記憶 '+c+'。',kind:{gpu:'顯示卡',edge:'桌上型 AI 主機（GB10）',station:'桌邊超級工作站（DGX Station 架構，另有 CPU 記憶體 496 GB）· GPU 記憶體',server:'GPU 伺服器（NVIDIA MGX）'},lang:'English',title:'Local AI 硬體選型小幫手'},
 en:{h1:'Want to run AI on your own machine? Which hardware fits?',lede:'Drag the number of people to see which product to buy: a graphics card, a desktop AI system, a deskside workstation or a server. No jargon required.',tag:'Personal demo project, not affiliated with MSI or any brand and not an official tool. Product names belong to their owners; estimates only, check official specs and compatibility.',
-q1:'2. What should the AI do?',q2:'3. How capable should it be?',q3:'1. How many people use it at once?',q4:'4. What matters most?',adv:'Advanced settings (for engineers)',aB:'Model parameters (B)',aP:'Precision',aC:'Context length per user',aNote:'Advanced settings override the choices above; pick question 2 or 3 again to reset.',
+q1:'What should the AI do?',q2:'How capable should it be?',q3:'How many people use it at once?',q4:'What matters most?',adv:'Advanced settings (for engineers)',aB:'Model parameters (B)',aP:'Precision',aC:'Context length per user',aNote:'Advanced settings override the choices above; pick question 2 or 3 again to reset.',
 rec:'Buy this',recNone:'Next step',cmpH:'Compare every product',askS:'To confirm',ladder:[['gpu','Graphics card'],['edge','EdgeXpert'],['station','WS300'],['server','GPU server'],['ask','Consult specialists']],pre:'Not sure? Start from a common scenario:',presets:[['Personal dev & testing',{task:'chat',level:'m',users:'1',prio:'speed'}],['Team knowledge base · 10',{task:'docs',level:'l',users:'10',prio:'speed'}],['Company helpdesk · 50',{task:'chat',level:'m',users:'50',prio:'speed'}],['On-site AI, data stays local',{task:'exact',level:'l',users:'5',prio:'edge'}]],warnNear:p=>'This uses about '+p+'% of the memory, so headroom is limited. Try it with your real conversation length and users before buying.',warnSlow:'It fits, but answers far slower than a graphics card. For live chat or demos, try it first.',cpBtn:'Copy this recommendation',cpOk:'Copied. Paste it into an email or chat.',cpFail:'Could not copy automatically; select the text below.',fNeed:'Memory needed',fMax:'By memory, up to about',fMaxU:' users at once',tiers:{gpu:'Single-card workstation',edge:'Desktop AI system',station:'Deskside AI workstation',server:'Multi-GPU server'},
 sum:(o)=>['[Local AI sizing summary]','Need: '+o.task+' | AI level '+o.lv+' | '+o.n+' concurrent users | Priority: '+o.prio,'Assumptions: '+o.model+', precision '+o.prec+', context '+o.ctx+' per user','Memory: about '+o.T+' (model '+o.W+', conversation memory '+o.K+', system reserve '+o.O+')','Recommendation: '+o.best+' ('+o.tier+')',o.max?'By memory, this configuration holds about '+o.max+' concurrent users at the same context length':'Concurrent users: confirm with the specialist team (response time, power and cooling)','Single-user speed ceiling: '+o.tps,'Note: formula-based estimate; speed is a bandwidth ceiling. validate with your actual model and load before buying.'].join('\n'),lgW:'AI model',lgK:'Conversation memory',lgO:'System reserve',lgC:'Usable memory',
 h3a:'Memory decides whether it runs',pa:'A more capable AI is a bigger model and needs more memory. Longer conversations and more users add more on top.',
@@ -201,6 +241,11 @@ new IntersectionObserver(([e])=>$('dock').classList.toggle('on',!e.isIntersectin
 $('dock').addEventListener('click',()=>$('vH').scrollIntoView({block:'center'}));
 $('cmp').open=innerWidth>880;
 $('lang').addEventListener('click',()=>{st.lang=st.lang==='zh'?'en':'zh';draw()});
+function meter(h,W,K,O,TT,L){const N=24,cap=h.use,u=x=>Math.round(x/cap*N),w=Math.min(N,u(W)),k=Math.min(N-w,u(K)),o=Math.min(N-w-k,u(O)),over=TT>cap;
+ let c='';for(let i=0;i<N;i++)c+='<i class="'+(over&&i>=N-2?'x':i<w?'w':i<w+k?'k':i<w+k+o?'o':'')+'"></i>';
+ const zh=st.lang==='zh',p=Math.round(TT/cap*100);
+ $('vM').setAttribute('aria-label',(zh?'記憶體使用 ':'Memory use ')+gb(TT)+' / '+gb(cap));
+ $('vM').innerHTML='<div class="chips">'+c+'</div><div class="mcap"><span>'+(zh?'用掉 <b>'+esc(gb(TT))+'</b>，這台可用 '+esc(gb(cap))+'（'+Math.min(p,999)+'%）':'Uses <b>'+esc(gb(TT))+'</b> of '+esc(gb(cap))+' usable ('+Math.min(p,999)+'%)')+'</span><span class="mkey"><span style="--c:#3fae84">'+esc(L.lgW)+'</span><span style="--c:var(--claret)">'+esc(L.lgK)+'</span><span style="--c:var(--gold)">'+esc(L.lgO)+'</span></span></div>'}
 function draw(keep){
  const L=T[st.lang];document.documentElement.lang=st.lang==='zh'?'zh-Hant':'en';document.title=L.title;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);$('lang').textContent=L.lang;
@@ -221,6 +266,7 @@ function draw(keep){
  const lvName=st.adv?a.b+'B':L.levels.find(x=>x[0]===st.level)[1];
  if(!best){$('vH').textContent=L.none[0];$('vP').textContent=L.none[1].replace('X',gbU(TT));}
  else{$('vH').textContent=best.n;$('vP').textContent=L.why[best.k](best.t,gpuFit,n);}
+ meter(best||fits[fits.length-1],W,K,O,TT,L);
  const perU=kvMB*ctx/1024,pick=(arr,id)=>arr.find(x=>x[0]===id)[1];
  const info={task:pick(L.tasks,st.task),lv:lvName,n:uName(n),prio:pick(L.prios,st.prio),model:a.b+'B',prec:PREC.find(x=>x[0]===a.p)[1],ctx:CTX.find(x=>x[0]===a.c)[1],T:gbU(TT),W:gb(W),K:gbU(K),O:gb(O)};
  if(best){const mx=best.ask?0:Math.max(1,Math.floor((best.use*ROOM-W-O)/perU));$('vR').textContent=L.rec;$('vT').textContent=L.tiers[best.k];$('vT').style.display='';
