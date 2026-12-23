@@ -32,17 +32,17 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 h1{font-family:"Archivo","Noto Sans TC",sans-serif;font-stretch:118%;font-weight:800;font-size:clamp(30px,4.4vw,50px);line-height:1.08;letter-spacing:-.01em;margin:0 0 10px;max-width:22ch}
 .lede{margin:0 0 6px;max-width:60ch;font-size:17px;color:var(--muted)}
 .tag{font-size:13px;color:var(--muted);margin:0 0 26px;max-width:80ch}
-.app{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-areas:"a v" "b v" "c c";gap:18px 26px;align-items:start}
-.first{grid-area:a}.second{grid-area:b}.verdict{grid-area:v}.cmpwrap{grid-area:c}
-@media(min-width:981px){.verdict{position:sticky;top:16px}}
-@media(max-width:980px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "v" "b" "c"}}
+.app{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);grid-template-areas:"a v" "b v";gap:18px 26px;align-items:start}
+.first{grid-area:a}.second{grid-area:b}.verdict{grid-area:v}.cmpwrap{margin-top:26px}
+@media(min-width:981px){.verdict{position:sticky;top:16px;z-index:2}}
+@media(max-width:980px){.app{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "v" "b"}}
 .panel{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);padding:20px}
 .q{margin:0 0 22px}.q:last-of-type{margin-bottom:18px}
 .q>b{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;margin-bottom:10px}
 .q>b::before{content:attr(data-n);display:grid;place-items:center;flex:none;width:28px;height:24px;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%);background:var(--copper);color:#fff;font-size:13px;font-weight:800}
 .opts{display:grid;gap:8px}
 .opts button{display:flex;flex-direction:column;align-items:flex-start;text-align:start;min-height:48px;padding:10px 14px;border-radius:10px;border:1px solid var(--rule);background:transparent;cursor:pointer;font-weight:600;line-height:1.35;transition:border-color .15s,background .15s}
-.opts button:hover{border-color:var(--copper)}
+@media(hover:hover){.opts button:hover{border-color:var(--copper)}}
 .opts button span{font-size:13px;font-weight:400;color:var(--muted);margin-top:2px}
 .opts button[aria-pressed=true]{background:#2a0c10;border-color:var(--copper);color:#fff;box-shadow:inset 3px 0 0 var(--copper)}.opts button[aria-pressed=true] span{color:var(--silk2)}
 #level{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -53,7 +53,7 @@ h1{font-family:"Archivo","Noto Sans TC",sans-serif;font-stretch:118%;font-weight
 .ticks{position:relative;height:18px;margin:2px 8px 0;font-size:12px;color:var(--muted)}.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}.ticks span:first-child{transform:none;margin-left:-8px}.ticks span:last-child{transform:translateX(-100%);margin-left:8px}
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 0}.presets b{width:100%;font-size:13px;font-weight:500;color:var(--muted)}
 .presets button{min-height:40px;padding:0 14px;border-radius:2px;border:1px solid var(--rule);background:var(--paper);font-weight:600;cursor:pointer;font-size:14px}
-.presets button:hover{border-color:var(--copper);color:var(--copper)}
+@media(hover:hover){.presets button:hover{border-color:var(--copper);color:#fff}}.presets button[aria-pressed=true]{background:var(--copper);border-color:var(--copper);color:#fff}
 details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
 .adv{display:grid;gap:12px;margin-top:10px}.adv label{display:grid;gap:4px;font-size:14px}
 .adv input{min-height:44px;font-size:16px;padding:0 10px;border-radius:8px;border:1px solid var(--rule);background:transparent}
@@ -118,6 +118,8 @@ details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer
   </details>
 </section>
 
+
+</div>
 <section class="cmpwrap">
 <style>
 #cmp{border:1px solid var(--rule);background:var(--card);border-radius:var(--r);padding:8px 20px 20px}
@@ -151,7 +153,6 @@ details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer
 <div class="beyond" id="beyond"><h3 data-i="hiH"></h3><p data-i="hiP"></p><div class="rows" id="hiRows"></div></div>
 </details>
 </section>
-</div>
 
 <style>
 .how{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -226,7 +227,9 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gb=x=>(x>=100?Math.round(x):x>=10?x.toFixed(0):x.toFixed(1))+' GB';
 const base=()=>({b:LV[st.level].b,p:TASK[st.task].p,c:TASK[st.task].c});
-function opts(id,list,val,sub){$(id).innerHTML=list.map(o=>'<button type="button" data-v="'+o[0]+'" aria-pressed="'+(String(val)===o[0])+'">'+esc(o[1])+(sub&&o[2]?'<span>'+esc(o[2])+'</span>':'')+'</button>').join('')}
+function opts(id,list,val,sub){const el=$(id),sig=JSON.stringify(list);
+ if(el.dataset.sig!==sig){el.dataset.sig=sig;el.innerHTML=list.map(o=>'<button type="button" data-v="'+o[0]+'">'+esc(o[1])+(sub&&o[2]?'<span>'+esc(o[2])+'</span>':'')+'</button>').join('')}
+ el.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(val)===b.dataset.v))}
 function bind(id,key,adv){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(adv){st.adv=st.adv||base();st.adv[key]=b.dataset.v}else{st[key]=b.dataset.v;if(key==='task'||key==='level')st.adv=null}draw()})}
 ['task','level','prio'].forEach(k=>bind(k,k));bind('aPrec','p',1);bind('aCtx','c',1);
 $('aB').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0&&v<=1000){st.adv=st.adv||base();st.adv.b=v;draw(true)}});
@@ -241,7 +244,7 @@ new IntersectionObserver(([e])=>$('dock').classList.toggle('on',!e.isIntersectin
 $('dock').addEventListener('click',()=>$('vH').scrollIntoView({block:'center'}));
 $('cmp').open=innerWidth>880;
 $('lang').addEventListener('click',()=>{st.lang=st.lang==='zh'?'en':'zh';draw()});
-function meter(h,W,K,O,TT,L){const N=24,cap=h.use,u=x=>Math.round(x/cap*N),w=Math.min(N,u(W)),k=Math.min(N-w,u(K)),o=Math.min(N-w-k,u(O)),over=TT>cap;
+function meter(h,W,K,O,TT,L){const N=24,cap=h.use,u=x=>x>0?Math.max(1,Math.round(x/cap*N)):0,w=Math.min(N,u(W)),k=Math.min(N-w,u(K)),o=Math.min(N-w-k,u(O)),over=TT>cap;
  let c='';for(let i=0;i<N;i++)c+='<i class="'+(over&&i>=N-2?'x':i<w?'w':i<w+k?'k':i<w+k+o?'o':'')+'"></i>';
  const zh=st.lang==='zh',p=Math.round(TT/cap*100);
  $('vM').setAttribute('aria-label',(zh?'記憶體使用 ':'Memory use ')+gb(TT)+' / '+gb(cap));
@@ -249,7 +252,8 @@ function meter(h,W,K,O,TT,L){const N=24,cap=h.use,u=x=>Math.round(x/cap*N),w=Mat
 function draw(keep){
  const L=T[st.lang];document.documentElement.lang=st.lang==='zh'?'zh-Hant':'en';document.title=L.title;
  document.querySelectorAll('[data-i]').forEach(e=>e.textContent=L[e.dataset.i]);$('lang').textContent=L.lang;
- $('presets').innerHTML='<b>'+esc(L.pre)+'</b>'+L.presets.map((x,i)=>'<button type="button" data-p="'+i+'">'+esc(x[0])+'</button>').join('');
+ {const pe=$('presets');if(pe.dataset.lang!==st.lang){pe.dataset.lang=st.lang;pe.innerHTML='<b>'+esc(L.pre)+'</b>'+L.presets.map((x,i)=>'<button type="button" data-p="'+i+'">'+esc(x[0])+'</button>').join('')}
+  pe.querySelectorAll('button').forEach(b=>{const v=L.presets[+b.dataset.p][1];b.setAttribute('aria-pressed',!st.adv&&Object.keys(v).every(k=>String(st[k])===String(v[k])))})}
  opts('task',L.tasks,st.task,1);opts('level',L.levels,st.level,1);{const n=+st.users;$('uR').value=uPos(n);$('uR').setAttribute('aria-valuetext',uName(n));if(document.activeElement!==$('uN'))$('uN').value=uName(n)}opts('prio',L.prios,st.prio,1);
  const a=st.adv||base();
  if(!keep)$('aB').value=a.b;
