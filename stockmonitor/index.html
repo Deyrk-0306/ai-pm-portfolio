@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="StockMonitor：在自己電腦上執行的台股、美股監控儀表板。余政襄提需求與驗收，程式由 AI Agent 撰寫。">
+  <meta property="og:title" content="StockMonitor｜個人股票監控儀表板">
+  <meta property="og:description" content="系統架構、功能取捨與驗收方式。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://deyrk-0306.github.io/ai-pm-portfolio/stockmonitor/">
+  <title>StockMonitor｜個人股票監控儀表板</title>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#f8faf9;--surface:#fff;--ink:#172923;--muted:#5b6b64;--line:#dce4df;--accent:#21654d;--mint:#e5f0e9}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 'DM Sans','Noto Sans TC',system-ui,sans-serif}
+    main,header,footer{width:min(1040px,calc(100% - 48px));margin-inline:auto}
+    header{padding:28px 0;border-bottom:1px solid var(--line);font-size:14px}
+    a{color:var(--accent);text-underline-offset:4px}
+    h1,h2{font-family:'Manrope','Noto Sans TC',sans-serif;line-height:1.35;letter-spacing:-.02em}
+    h1{font-size:clamp(32px,5vw,46px);margin:56px 0 16px}
+    h2{font-size:24px;margin:64px 0 12px}
+    p{margin:0 0 14px;max-width:44em}
+    .lead{font-size:18px}
+    .note{color:var(--muted);font-size:14px}
+    .diagram{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px;margin:20px 0 12px;overflow-x:auto}
+    .diagram:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .diagram svg{display:block;width:100%;min-width:820px}
+    svg text{font-family:'DM Sans','Noto Sans TC',sans-serif;fill:var(--ink);font-size:13px;text-anchor:middle}
+    svg .t{font-size:16px;font-weight:700} svg .s{fill:var(--muted)}
+    svg .box{fill:var(--surface);stroke:#9fb3a8;stroke-width:1.5} svg .own{fill:var(--mint);stroke:var(--accent)}
+    svg .ext{stroke-dasharray:6 4} svg .line{fill:none;stroke:var(--accent);stroke-width:1.6;marker-end:url(#a)}
+    .scroll{overflow-x:auto}
+    table{border-collapse:collapse;width:100%;min-width:560px;background:var(--surface);border:1px solid var(--line)}
+    th,td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--line)}
+    th{font-size:14px;background:var(--mint)} td:first-child{width:40%}
+    ul{padding-left:1.2em;max-width:44em} li{margin-bottom:8px}
+    footer{margin-top:72px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+    @media(max-width:640px){table{min-width:0}thead{display:none}tr{display:block;padding:14px 18px;border-bottom:1px solid var(--line)}td,td:first-child{display:block;width:auto;padding:0;border:0}td:first-child{font-weight:600;margin-bottom:4px}}
+  </style>
+</head>
+<body>
+<header><a href="../">余政襄 Cheng-Hsiang Yu 作品集</a></header>
+<main>
+  <h1>StockMonitor</h1>
+  <p class="lead">在自己電腦上執行的台股、美股監控儀表板，2026 年 6 月開始的個人專案。</p>
+  <p>我提需求、決定功能取捨，也負責驗收。程式和架構圖初稿由 Hermes Agent 產出，2026 年 10 月起改由 Codex 接手開發。</p>
+  <p>我想在同一個頁面看完台股、美股、除權息和技術指標，打開時就是最新的價格。</p>
+
+  <h2>系統架構</h2>
+  <div class="diagram" tabindex="0" role="region" aria-label="系統架構圖，可左右捲動">
+    <svg viewBox="0 0 960 430" role="img" aria-labelledby="dt dd">
+      <title id="dt">StockMonitor 系統架構</title>
+      <desc id="dd">啟動時，抓取程式從 Yahoo Finance 取得行情並存成本機 JSON。瀏覽器儀表板透過本機 API Server 讀取資料、查詢報價，並把問題轉給本機 Ollama 模型。</desc>
+      <defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#21654d"/></marker></defs>
+      <rect class="box own" x="20" y="50" width="230" height="110" rx="8"/>
+      <text class="t" x="135" y="82">瀏覽器儀表板</text><text class="s" x="135" y="108">持股、圖表、股利、AI 顧問</text><text class="s" x="135" y="130">技術分析、編輯、停損停利</text>
+      <rect class="box own" x="370" y="50" width="220" height="110" rx="8"/>
+      <text class="t" x="480" y="82">本機 API Server</text><text class="s" x="480" y="108">Python，只在本機執行</text><text class="s" x="480" y="130">報價、K 線、股利、AI 對話</text>
+      <rect class="box ext" x="710" y="20" width="230" height="76" rx="8"/>
+      <text class="t" x="825" y="52">Ollama</text><text class="s" x="825" y="76">本機語言模型，可切換</text>
+      <rect class="box ext" x="710" y="134" width="230" height="76" rx="8"/>
+      <text class="t" x="825" y="166">Yahoo Finance</text><text class="s" x="825" y="190">台股、美股行情</text>
+      <rect class="box" x="370" y="300" width="220" height="86" rx="8"/>
+      <text class="t" x="480" y="334">本機 JSON 檔</text><text class="s" x="480" y="360">行情快照、股利紀錄</text>
+      <rect class="box own" x="710" y="300" width="230" height="86" rx="8"/>
+      <text class="t" x="825" y="334">資料抓取程式</text><text class="s" x="825" y="360">啟動時執行，計算技術指標</text>
+      <path class="line" d="M250 105H366"/><text class="s" x="308" y="94">查詢</text>
+      <path class="line" d="M590 80H650V58H706"/><text class="s" x="650" y="48">提問</text>
+      <path class="line" d="M590 130H650V172H706"/><text class="s" x="650" y="194">即時報價</text>
+      <path class="line" d="M480 300V164"/><text class="s" x="506" y="236">讀取</text>
+      <path class="line" d="M825 210V296"/><text class="s" x="862" y="260">歷史行情</text>
+      <path class="line" d="M710 343H594"/><text class="s" x="652" y="332">寫入</text>
+    </svg>
+  </div>
+  <p class="note">依 2026 年 7 月版本重繪。實線框是專案內的程式與檔案，虛線框是外部服務或獨立執行的模型。</p>
+
+  <h2>遇到的問題和我的決定</h2>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">問題</th><th scope="col">決定</th></tr></thead>
+    <tbody>
+      <tr><td>AI 回答時用了過期的股價</td><td>要求改用固定的查價腳本，並比對多個來源，不讓模型憑記憶回答價格。</td></tr>
+      <tr><td>新版改好外觀，卻漏掉舊版功能</td><td>先把舊版功能逐項列出來，再對照新版補齊，最後用使用者的角度把每個按鈕操作一遍。</td></tr>
+      <tr><td>本機模型回應時間長，看不出是在算還是當掉</td><td>加上等待狀態。右下角的對話框用較快的模型，AI 顧問頁可以改選能力較好的模型。</td></tr>
+      <tr><td>多條均線和其他指標擠在一起，很難讀</td><td>把 5、20、60、90、200 日均線獨立成一個區塊，另外畫長期走勢。</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>AI 顧問怎麼運作</h2>
+  <p>使用者送出問題後，系統把問題和頁面整理好的資料交給本機模型，模型回覆一次。它不會自己規劃步驟、呼叫工具或下單，所以我把它定位成問答功能，不稱為 Agent。</p>
+  <p>這個專案裡的 Agent 是開發端的 Hermes：它會讀檔、改程式、執行測試，我再看結果決定要不要退回重做。</p>
+
+  <h2>範圍與限制</h2>
+  <ul>
+    <li>行情來自 Yahoo Finance，可能延遲或缺漏，不適合當作交易依據。</li>
+    <li>這裡只公開架構與設計說明，不含程式碼、持股或任何帳務資料。</li>
+    <li>個人練習用途，不提供投資建議。</li>
+  </ul>
+</main>
+<footer><a href="../#work">回到作品列表</a></footer>
+</body>
+</html>
