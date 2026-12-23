@@ -246,3 +246,8 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
 .compact .diff-window { margin-top: 0; }
 .compact .diff-code { font-size: 10px; line-height: 1.5; padding-block: 5px; }
 .compact .diff-code > span { padding-inline: 12px; }
+.stock-project .diff-window { margin-top: 0; }
+.stock-project .diff-code { font-size: 10px; line-height: 1.5; padding-block: 5px; }
+.stock-project .diff-code > span { padding-inline: 12px; }
+.stock-project .visual-disclaimer { bottom: 12px; }
+@media(max-width:760px){.stock-project .project-visual{min-height:270px}}
