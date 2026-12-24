@@ -116,6 +116,12 @@ test('follow-up question carries earlier turns', async () => {
   assert.deepEqual(calls[2].body.contents.map(item => item.role), ['user', 'model', 'user']);
 });
 
+test('asks Gemini for JSON with the enum name the API requires', async () => {
+  const { chat, calls } = setup([good, pass]);
+  await chat({ question: 'hi' });
+  assert.equal(calls[0].body.generationConfig.responseFormat.text.mimeType, 'APPLICATION_JSON');
+});
+
 test('falls back to Claude when the Gemini quota runs out', async () => {
   const { chat, calls } = setup([429, good, pass]);
   assert.equal((await chat({ question: 'hi' })).body.status, 'answered');

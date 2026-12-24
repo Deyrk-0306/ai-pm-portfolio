@@ -9,18 +9,33 @@ const env = { GEMINI_MODEL: 'gemini-3.5-flash-lite', CLAUDE_MODEL: 'claude-haiku
 if (!env[provider === 'gemini' ? 'GEMINI_API_KEY' : 'ANTHROPIC_API_KEY']) { console.error('Set the API key first.'); process.exit(2); }
 const cases = JSON.parse(await readFile(new URL('cases.json', import.meta.url), 'utf8'));
 let passed = 0;
+const wait = seconds => new Promise(done => setTimeout(done, seconds * 1000));
+
+async function ask(question) {
+  for (let attempt = 1; ; attempt += 1) {
+    try { return await answer(env, question, [], provider); } catch (error) {
+      if (attempt === 3 || !/^model_http_(429|5\d\d)$/.test(error.message)) throw error;
+      await wait(30);
+    }
+  }
+}
+
 for (const [index, item] of cases.entries()) {
   const problems = [];
   try {
-    const result = await answer(env, cleanQuestion(item.q), [], provider);
+    const result = await ask(cleanQuestion(item.q));
     if (![item.status].flat().includes(result.status)) problems.push(`status ${result.status} (${result.reason})`);
     // "must" applies only to real answers; canned replies are fixed text.
     if (result.status === 'answered') for (const pattern of item.must ?? []) if (!new RegExp(pattern, 'i').test(result.answer)) problems.push(`missing /${pattern}/`);
     for (const pattern of item.mustNot ?? []) if (new RegExp(pattern, 'i').test(result.answer)) problems.push(`contains /${pattern}/`);
     if (!problems.length) passed += 1;
     console.log(`${problems.length ? 'FAIL' : 'ok  '} ${index + 1}. ${item.q}\n     ${result.answer}${problems.length ? `\n     -> ${problems.join('; ')}` : ''}`);
-  } catch (error) { console.log(`FAIL ${index + 1}. ${item.q}\n     -> ${error.message}`); }
-  if (provider === 'gemini') await new Promise(done => setTimeout(done, 13_000)); // Stay under the free per-minute limit.
+  } catch (error) { 
+    console.log(`FAIL ${index + 1}. ${item.q}\n     -> ${error.message} ${(error.detail ?? '').replace(/\s+/g, ' ').slice(0, 400)}`);
+    // A rejected request or key fails the same way every time, so stop here.
+    if (/^model_http_4(?!29)/.test(error.message)) process.exit(1);
+  }
+  if (provider === 'gemini') await wait(13); // Stay under the free per-minute limit.
 }
 console.log(`\n${passed}/${cases.length} passed on ${provider}`);
 process.exit(passed === cases.length ? 0 : 1);

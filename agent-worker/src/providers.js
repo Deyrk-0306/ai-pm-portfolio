@@ -17,7 +17,12 @@ async function post(url, headers, body) {
     signal: AbortSignal.timeout(20_000),
     body: JSON.stringify(body),
   });
-  if (!response.ok) throw new Error(`model_http_${response.status}`);
+  if (!response.ok) {
+    const error = new Error(`model_http_${response.status}`);
+    // For the eval script. The Worker logs only the message, never this.
+    error.detail = await response.text().catch(() => '');
+    throw error;
+  }
   return response.json();
 }
 
@@ -26,7 +31,7 @@ async function gemini(env, { system, messages, schema }) {
   const data = await post(`${base}/v1beta/models/${env.GEMINI_MODEL}:generateContent`, { 'x-goog-api-key': env.GEMINI_API_KEY }, {
     systemInstruction: { parts: [{ text: system }] },
     contents: messages.map(({ role, content }) => ({ role: role === 'assistant' ? 'model' : 'user', parts: [{ text: content }] })),
-    generationConfig: { maxOutputTokens: 4000, responseFormat: { text: { mimeType: 'application/json', schema } } },
+    generationConfig: { maxOutputTokens: 4000, responseFormat: { text: { mimeType: 'APPLICATION_JSON', schema } } },
   });
   const candidate = data.candidates?.[0];
   if (!candidate || ['SAFETY', 'PROHIBITED_CONTENT', 'BLOCKLIST', 'SPII', 'RECITATION'].includes(candidate.finishReason)) return null;
