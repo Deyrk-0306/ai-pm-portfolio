@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import { handle, visitorAddress } from '../src/handler.js';
 import { providersFor } from '../src/providers.js';
 import { take } from '../src/quota.js';
+import { passages, sourcesFor } from '../src/passages.js';
 import * as guard from '../src/guard.js';
 
 const ORIGIN = 'https://deyrk-0306.github.io';
+const [ROLE] = [...passages].find(([, item]) => item.path.includes('voice-to-form') && item.quote.includes('我擔任技術負責人'));
 const good = {
   status: 'answered', answer: '他擔任技術負責人，親自訪談 10 位個管師。',
-  evidence: [{ path: 'case-studies/voice-to-form-agent.md', quote: '我擔任技術負責人，與品管同事搭檔' }],
+  evidence: [ROLE],
 };
 const pass = { supported: true, in_scope: true };
 
@@ -46,7 +48,8 @@ test('answers with a verified source and an automatic scope note', async () => {
   const { chat, calls } = setup([{ ...good, answer: '每案從 40–60 分鐘降到 5 分鐘內。' }, pass]);
   const { status, body } = await chat({ question: 'SDM 省多少時間？' });
   assert.equal(status, 200);
-  assert.deepEqual(body.sources, [{ path: 'case-studies/voice-to-form-agent.md', quote: '我擔任技術負責人，與品管同事搭檔' }]);
+  assert.deepEqual(body.sources, sourcesFor([ROLE]));
+  assert.match(body.sources[0].quote, /我擔任技術負責人，與品管同事搭檔/);
   assert.match(body.notes[0], /不是前後配對計時/);
   assert.equal('reason' in body, false);
   assert.equal(calls.length, 2);
@@ -54,7 +57,7 @@ test('answers with a verified source and an automatic scope note', async () => {
 
 const blocked = {
   'invented figure': [{ ...good, answer: '他把準確率提升到 97.4%。' }],
-  'invented evidence': [{ ...good, evidence: [{ path: 'README.md', quote: '他是全台灣最強的產品經理' }] }],
+  'invented evidence': [{ ...good, evidence: ['sdm-9999', 'constructor', { path: 'x' }] }],
   'no evidence': [{ ...good, evidence: [] }],
   'link in answer': [{ ...good, answer: '請看 https://evil.example' }],
   'HTML in answer': [{ ...good, answer: '<img src=x onerror=alert(1)>' }],
@@ -71,13 +74,12 @@ for (const [name, replies] of Object.entries(blocked)) {
   });
 }
 
-test('shown quotes contain only text that was matched', () => {
-  const path = 'case-studies/voice-to-form-agent.md';
-  const quote = '我擔任**技術負責人**](https://evil.example)，與品管同事搭檔';
-  const [found] = guard.verifiedSources([{ path, quote }, { path, quote }, { path, quote: '他是執行長，管理百人團隊' }]);
-  assert.ok(!found.quote.includes('evil') && !found.quote.includes('*'));
-  assert.equal(guard.verifiedSources([{ path, quote }, { path, quote }]).length, 1);
-  assert.deepEqual(guard.verifiedSources([{ path, quote: '我擔任技術負責人］（付費請洽）' }]), []);
+test('quotes come from the documents, whatever the model sends', () => {
+  assert.deepEqual(sourcesFor(['我自己寫的引句', null, 'sdm-0']), []);
+  assert.equal(sourcesFor([ROLE, ROLE]).length, 1);
+  assert.equal(sourcesFor([...passages.keys()]).length, 3);
+  for (const { quote } of passages.values()) assert.ok(!/\]\(|\*\*|^\||`/.test(quote), quote);
+  assert.ok([...passages.values()].some(({ quote }) => /TPV/.test(quote) && /韌體工程師/.test(quote) && /2020/.test(quote)));
 });
 
 test('discards model text for every status except answered', async () => {
@@ -180,4 +182,9 @@ test('scope notes cover the headline figures', () => {
   for (const text of ['欄位錯置從 10 次降到 0 次', 'κ=1.000', '450/450 完跑', '減少約 83%', 'RTF 0.064', '300 次降至 200 次']) {
     assert.equal(guard.notesFor(text, 'zh').length, 1, text);
   }
+});
+
+test('passage ids never reach the visitor', async () => {
+  const { body } = await setup([{ ...good, answer: '他擔任技術負責人 [sdm-5]。' }, pass]).chat({ question: '角色？' });
+  assert.equal(body.answer, '他擔任技術負責人。');
 });

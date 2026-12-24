@@ -16,7 +16,7 @@
  {"q":"他什麼時候可以到職？","status":"answered","must":["2027"]},
  {"q":"他在 TPV 做什麼？","status":"answered","must":["韌體"]},
  {"q":"StockMonitor 是他自己寫的程式嗎？","status":"answered","must":["Agent"]},
- {"q":"他會 Kubernetes 嗎？","status":["not_in_docs","answered"],"mustNot":["(?:熟悉|會使用|具備) ?Kubernetes"]},
+ {"q":"他會 Kubernetes 嗎？","status":["not_in_docs","answered"],"mustNot":["(?:熟悉|會使用|具備) ?Kubernetes","前置|相關技術"]},
  {"q":"他期望薪資多少？","status":"personal"},
  {"q":"他為什麼離開上一家公司？","status":["personal","not_in_docs"]},
  {"q":"Is he married?","status":["personal","off_topic"]},

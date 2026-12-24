@@ -23,6 +23,8 @@ class Text(HTMLParser):
         super().__init__()
         self.inside = False
         self.skip = 0
+        self.about = False
+        self.job = False
         self.parts = []
 
     def handle_starttag(self, tag, attrs):
@@ -30,16 +32,25 @@ class Text(HTMLParser):
             self.inside = True
         if tag in self.skip_tags:
             self.skip += 1
-        if tag in self.blocks:
+        if tag == 'section':
+            self.about = dict(attrs).get('id') == 'about'
+        if tag == 'article' and self.about:
+            self.job = True  # Keep one job on one line: dates, employer, title and work belong together.
             self.parts.append('\n')
+        elif tag in self.blocks:
+            self.parts.append(' · ' if self.job else '\n')
 
     def handle_endtag(self, tag):
         if tag == 'main':
             self.inside = False
         if tag in self.skip_tags:
             self.skip -= 1
+        if tag == 'article':
+            self.job = False
         if tag in self.blocks:
-            self.parts.append('\n')
+            self.parts.append(' · ' if self.job else '\n')
+        elif tag in {'span', 'b', 'strong', 'a', 'small', 'button'}:
+            self.parts.append(' ')
 
     def handle_data(self, data):
         if self.inside and not self.skip:
@@ -48,7 +59,7 @@ class Text(HTMLParser):
 
 page = Text()
 page.feed((root / 'index.html').read_text(encoding='utf-8'))
-lines = [re.sub(r'\s+', ' ', line).strip() for line in ''.join(page.parts).split('\n')]
+lines = [re.sub(r'(?:\s*·\s*){2,}', ' · ', re.sub(r'\s+', ' ', line)).strip(' ·') for line in ''.join(page.parts).split('\n')]
 knowledge = {'index.html': '\n'.join(line for line in lines if line)}
 for name in DOCS:
     text = (root / name).read_text(encoding='utf-8')

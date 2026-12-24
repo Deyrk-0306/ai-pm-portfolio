@@ -1,12 +1,12 @@
-import knowledge from './knowledge.js';
 import { ANSWER_SCHEMA, ANSWER_SYSTEM, REVIEW_SCHEMA, REVIEW_SYSTEM } from './prompt.js';
+import { sourcesFor } from './passages.js';
 import { callModel } from './providers.js';
-import { MAX_ANSWER, languageOf, notesFor, unknownNumbers, verifiedSources, wrapQuestion } from './guard.js';
+import { MAX_ANSWER, languageOf, notesFor, unknownNumbers, wrapQuestion } from './guard.js';
 
 const EMAIL = 'a510286@gmail.com';
 const LANGUAGE_RULE = {
-  zh: 'Write "answer" in Traditional Chinese. Keep evidence quotes exactly as in the documents.',
-  en: 'Write "answer" in English, translating from the documents. Keep evidence quotes exactly as in the documents, untranslated.',
+  zh: 'Write "answer" in Traditional Chinese.',
+  en: 'Write "answer" in English, translating from the documents.',
 };
 const CANNED = {
   not_in_docs: {
@@ -44,17 +44,17 @@ export async function answer(env, question, history = [], provider = 'claude') {
   // For anything but "answered", the model's own words are thrown away.
   if (draft.status !== 'answered') return canned(Object.hasOwn(CANNED, draft.status) ? draft.status : 'off_topic');
 
-  const text = String(draft.answer).trim();
+  const text = String(draft.answer).replace(/\s*[[(（]?(?:home|readme|sdm|audit|nursing|rag)-\d+[\])）]?/g, '').trim();
   if (!text || text.length > MAX_ANSWER) return canned('not_in_docs', 'blocked_length');
   if (/https?:|www\.|<\/?[a-z]|\]\(/i.test(text)) return canned('not_in_docs', 'blocked_markup');
   if (unknownNumbers(text).length) return canned('not_in_docs', 'blocked_number');
-  const sources = verifiedSources(draft.evidence);
+  const sources = sourcesFor(draft.evidence);
   if (!sources.length) return canned('not_in_docs', 'blocked_evidence');
 
   const review = await callModel(env, provider, {
-    system: `${REVIEW_SYSTEM}\n\n${Object.entries(knowledge).map(([path, body]) => `<source path="${path}">\n${body}\n</source>`).join('\n')}`,
+    system: REVIEW_SYSTEM,
     schema: REVIEW_SCHEMA,
-    messages: [{ role: 'user', content: `${wrapQuestion(question)}\n<draft>${text.replaceAll('<', '&lt;')}</draft>` }],
+    messages: [{ role: 'user', content: `${wrapQuestion(question)}\n<draft>${text.replaceAll('<', '&lt;')}</draft>\n<cited>${sources.map(item => item.quote).join('\n')}</cited>` }],
   });
   if (review?.supported !== true) return canned('not_in_docs', 'blocked_review_support');
   if (review.in_scope !== true) return canned('off_topic', 'blocked_review_scope');

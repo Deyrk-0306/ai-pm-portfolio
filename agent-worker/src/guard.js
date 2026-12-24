@@ -20,27 +20,6 @@ export const wrapQuestion = text =>
 
 export const languageOf = text => (/\p{Script=Han}/u.test(text) ? 'zh' : 'en');
 
-const MAX_QUOTE = 160;
-const MARKS = /[*_`|[\]>#]/g;
-const unmark = text => text.replace(/\]\([^)]*\)/g, '').replace(MARKS, '');
-// Link targets are removed before this step, never here, so a full-width "](...)" cannot slip through.
-const compact = text => text.normalize('NFKC').replace(MARKS, '').replace(/\s/g, '').toLowerCase();
-const plainDocs = Object.fromEntries(Object.entries(knowledge).map(([path, text]) => [path, compact(unmark(text))]));
-
-// Keeps only passages that really appear in the named document. What visitors see is the
-// stripped text that was compared, so nothing outside the comparison can ride along.
-export function verifiedSources(evidence) {
-  const found = new Map();
-  for (const item of Array.isArray(evidence) ? evidence : []) {
-    const quote = unmark(String(item?.quote ?? '')).replace(/\s+/g, ' ').trim();
-    const key = compact(quote);
-    if (key.length < 6 || !Object.hasOwn(plainDocs, item.path) || !plainDocs[item.path].includes(key)) continue;
-    const chars = [...quote];
-    found.set(`${item.path}|${key}`, { path: item.path, quote: chars.length > MAX_QUOTE ? `${chars.slice(0, MAX_QUOTE).join('')}…` : quote });
-  }
-  return [...found.values()].slice(0, 3);
-}
-
 const numbers = text => (text.normalize('NFKC').replace(/(\d),(?=\d{3})/g, '$1').match(/\d+(?:\.\d+)?\s*%?/g) ?? [])
   .map(value => value.replace(/\s/g, ''));
 const knownNumbers = new Set(Object.values(knowledge).flatMap(numbers));
