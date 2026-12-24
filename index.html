@@ -16,7 +16,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css?v=20261223">
+  <link rel="stylesheet" href="assets/agent.css?v=20261224b">
   <script src="assets/site.js?v=20261212b" defer></script>
+  <!-- Paste the Worker address into data-endpoint to switch the assistant on. Empty keeps it hidden. -->
+  <script id="agent-script" src="assets/agent.js?v=20261224b" data-endpoint="" defer></script>
 </head>
 <body>
   <a class="skip" href="#main" data-en="Skip to content">跳到主要內容</a>
@@ -35,7 +38,7 @@
         <h1><span data-en="From interviews to on-prem deployment,">從訪談到地端部署，</span><br><span class="serif" data-en="AI in clinical work.">讓 AI 走進臨床工作。</span></h1>
         <p class="hero-description" data-en="5+ years of engineering delivery, then a year at Cathay General Hospital's AI Center as technical lead on two systems, with governance of three existing ones.">5 年多顯示器韌體開發與專案管理經驗，近一年在國泰綜合醫院 AI 中心，擔任 2 套自建系統的技術負責人，並參與 3 套既有系統的治理。</p>
         <p class="hero-availability" data-en="Taipei · Available from January 2027">台北 · 預計 2027 年 1 月可到職</p>
-        <div class="hero-actions"><a class="button primary" href="#work" data-en="Explore my work">查看精選作品</a><a class="button secondary" href="assets/cheng-hsiang-yu-resume-en.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg><span data-en="English résumé (PDF)">英文履歷 (PDF)</span></a></div>
+        <div class="hero-actions"><a class="button primary" href="#work" data-en="Explore my work">查看精選作品</a><button id="agent-open" class="button secondary" type="button" aria-haspopup="dialog" hidden><span data-en="Ask about my work">問問我的經歷</span></button><a class="button secondary" href="assets/cheng-hsiang-yu-resume-en.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 16v5h14v-5"/></svg><span data-en="English résumé (PDF)">英文履歷 (PDF)</span></a></div>
         <div class="hero-footnote"><span data-en="Code, methods and tools">程式、方法與工具</span><span class="rule"></span><a href="https://github.com/Deyrk-0306">GitHub</a></div>
       </div>
       <div class="impact-stack">
@@ -186,6 +189,12 @@
     <section class="contact wrap" id="contact"><div><p class="eyebrow" data-en="LET'S BUILD SOMETHING USEFUL">聯絡</p><h2 data-en="Let's talk.">歡迎聯絡我</h2><p data-en="Let's talk about AI products, technical delivery, or your next challenging problem.">歡迎聊聊 AI 產品、技術交付，或下一個值得解決的問題。</p></div><a class="contact-email" href="mailto:a510286@gmail.com">a510286@gmail.com<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg></a></section>
   </main>
   <footer class="wrap footer"><span>© <span id="year">2026</span> Cheng-Hsiang Yu</span><p data-en="Public cases are abstracted. Illustrations use synthetic content.">公開案例經抽象化整理，介面示意採合成內容。</p><a href="https://github.com/Deyrk-0306/ai-pm-portfolio">GitHub</a></footer>
+  <dialog id="agent-dialog" aria-labelledby="agent-title">
+    <div class="agent-top"><div><strong id="agent-title" data-en="Ask about Cheng-Hsiang's work">問問余政襄的經歷</strong><p data-en="AI assistant, not him in person. Answers come from this site's public documents.">AI 助理，不是本人。只根據本站公開文件回答。</p></div><button id="agent-close" type="button" aria-label="關閉">×</button></div>
+    <div id="agent-log" role="log" aria-live="polite" tabindex="0"></div>
+    <form id="agent-form"><label for="agent-input" data-en="Your question">你的問題</label><div class="agent-row"><textarea id="agent-input" rows="2" maxlength="500" required></textarea><button id="agent-send" class="button primary" type="submit" data-en="Send">送出</button></div>
+    <p class="agent-privacy" data-en="Questions go to Google Gemini (free tier) or Anthropic Claude. Google may use and have people review them. This site does not store them. Please leave out personal or confidential details.">問題會送到 Google Gemini 免費版或 Anthropic Claude。Google 可能用於改進產品，也可能由人員審閱；本站不保存內容。請勿輸入個人或機密資料。</p></form>
+  </dialog>
   <dialog id="document-dialog"><div class="dialog-top"><span id="document-category" data-en="PROJECT NOTES">專案筆記</span><button id="close-document" type="button" aria-label="Close document">×</button></div><div id="document-content"></div><div class="dialog-bottom"><a id="document-source" class="button secondary" href="https://github.com/Deyrk-0306/ai-pm-portfolio" target="_blank" rel="noopener" data-en="Read source on GitHub">在 GitHub 閱讀原始文件</a></div></dialog>
 </body>
 </html>

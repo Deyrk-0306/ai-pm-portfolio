@@ -63,3 +63,7 @@ config.local.*
 *.local.yml
 private-lexicon*.json
 clinical-data/
+
+# Cloudflare Worker local state and secrets
+.wrangler/
+.dev.vars

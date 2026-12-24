@@ -21,8 +21,10 @@ jobs:
           python-version: '3.12'
       - run: node --check ai-governance-toolkit/app.mjs
       - run: node --test tests/governance.test.mjs
+      - run: node --test agent-worker/test/agent.test.mjs
       - run: python scripts/audit-governance.py
       - run: python scripts/build-documents.py
-      - run: git diff --exit-code -- assets/documents.json
+      - run: python scripts/build-agent-knowledge.py
+      - run: git diff --exit-code -- assets/documents.json agent-worker/src/knowledge.js
       - run: python scripts/package-pages.py
       - run: python scripts/verify-static.py
