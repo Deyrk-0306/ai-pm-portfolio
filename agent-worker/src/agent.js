@@ -4,6 +4,10 @@ import { callModel } from './providers.js';
 import { MAX_ANSWER, languageOf, notesFor, unknownNumbers, verifiedSources, wrapQuestion } from './guard.js';
 
 const EMAIL = 'a510286@gmail.com';
+const LANGUAGE_RULE = {
+  zh: 'Write "answer" in Traditional Chinese. Keep evidence quotes exactly as in the documents.',
+  en: 'Write "answer" in English, translating from the documents. Keep evidence quotes exactly as in the documents, untranslated.',
+};
 const CANNED = {
   not_in_docs: {
     zh: `公開資料裡沒有寫到這件事，我不想用猜的。可以直接寫信問他：${EMAIL}`,
@@ -32,7 +36,8 @@ export async function answer(env, question, history = [], provider = 'claude') {
         { role: 'user', content: wrapQuestion(turn.q) },
         { role: 'assistant', content: turn.a },
       ]),
-      { role: 'user', content: wrapQuestion(question) },
+      // Decided by code: the documents are mostly Chinese and pull replies that way.
+      { role: 'user', content: `${wrapQuestion(question)}\n${LANGUAGE_RULE[lang]}` },
     ],
   });
   if (!draft) return canned('off_topic', 'refusal');
