@@ -1,6 +1,6 @@
 # Voice-to-Form：地端即時語音與共享決策（SDM）
 
-> **Zero-PHI 公開文件聲明**：僅公開去識別化架構及彙總結果；不含音訊、病歷、機構名稱、內部位址、憑證或私有詞庫。互動展示使用合成情境，不執行醫療推論。
+> **Zero-PHI 公開文件聲明**：僅公開去識別化架構及彙總結果；不含病人資料、音訊、病歷、內部位址、憑證或私有詞庫。互動展示使用合成情境，不執行醫療推論。
 
 [互動路由展示](../sdm-system/) · [完整架構與需求變更](../docs/ARCHITECTURE_AND_CASE_STUDY.md) · [HITL／Eval 方法](../enterprise-ai-pm-playbook/02-hitl-and-eval-framework.md)
 
