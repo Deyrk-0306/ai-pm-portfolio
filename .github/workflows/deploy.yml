@@ -23,9 +23,11 @@ jobs:
         with:
           python-version: '3.12'
       - run: node --test tests/governance.test.mjs
+      - run: node --test agent-worker/test/agent.test.mjs
       - run: python scripts/audit-governance.py
       - run: python scripts/build-documents.py
-      - run: git diff --exit-code -- assets/documents.json
+      - run: python scripts/build-agent-knowledge.py
+      - run: git diff --exit-code -- assets/documents.json agent-worker/src/knowledge.js
       - run: python scripts/package-pages.py
       - run: python scripts/verify-static.py
       - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
