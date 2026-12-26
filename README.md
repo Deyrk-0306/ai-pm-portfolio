@@ -8,7 +8,7 @@
 
 **[作品集首頁](https://deyrk-0306.github.io/ai-pm-portfolio/)** · **[中文履歷](assets/cheng-hsiang-yu-resume-zh.pdf)** · **[英文履歷](assets/cheng-hsiang-yu-resume-en.pdf)** · **[Email](mailto:a510286@gmail.com)**
 
-> 最近更新：2026-12 ｜ 可到職：2027-01（現職約聘至 2026-12 底）
+> 最近更新：2026-12 ｜ 可到職：錄取後隨時（現職約聘至 2026-12 底）
 
 **What I do** — Turn ambiguous clinical and enterprise workflows into shipped AI products: requirements → specs → model trade-offs → on-prem deployment → governance. I can build the prototype myself; the value I add is deciding what *not* to build, and in which order.
 
