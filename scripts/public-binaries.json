@@ -4,11 +4,11 @@
     "review": "Public professional portrait (white background, same as GitHub avatar); excluded from MIT reuse"
   },
   "assets/cheng-hsiang-yu-resume-en.pdf": {
-    "sha256": "43728109b6a153487d3f0720b6fc2c76bdfc34308ab4b7dfc07e029851739ab4",
+    "sha256": "0ce3d7a1ff6616e116d8efdde0a27b782f7829624b692011e8ce5633c39f994f",
     "review": "Public professional resume; phone number included at owner request; no institution or client brand names; final rendering reviewed; excluded from MIT reuse"
   },
   "assets/cheng-hsiang-yu-resume-zh.pdf": {
-    "sha256": "f56dc431bfb7b5c90b18b808674cf9f87221673744c0ee72741c2a04ca3856fb",
+    "sha256": "37a411642b6077a7973f9dc3e7cc9559f2e9eeac9f6211668e3d1cbdbb665658",
     "review": "Public professional resume (Chinese); phone number included at owner request; no institution or client brand names; final rendering reviewed; excluded from MIT reuse"
   },
   "ai-governance-toolkit/social-card.png": {
