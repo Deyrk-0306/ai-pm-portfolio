@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="StockMonitor：在自己電腦上執行的台股、美股監控儀表板。余政襄提需求與驗收，程式由 AI Agent 撰寫。">
-  <meta property="og:title" content="StockMonitor｜個人股票監控儀表板">
-  <meta property="og:description" content="系統架構、功能取捨與驗收方式。">
+  <meta name="description" content="StockMonitor：在自己電腦上執行的持股研究 Agent：自己決定查什麼、結論必須附來源、只能提出修改草稿。">
+  <meta property="og:title" content="StockMonitor｜有來源檢查的本機研究 Agent">
+  <meta property="og:description" content="在自己電腦上執行的持股研究 Agent：自己決定查什麼、結論必須附來源、只能提出修改草稿。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://deyrk-0306.github.io/ai-pm-portfolio/stockmonitor/">
-  <title>StockMonitor｜個人股票監控儀表板</title>
+  <title>StockMonitor｜有來源檢查的本機研究 Agent</title>
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +38,9 @@
     th,td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--line)}
     th{font-size:14px;background:var(--mint)} td:first-child{width:40%}
     ul{padding-left:1.2em;max-width:44em} li{margin-bottom:8px}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 32px}.cta a{padding:10px 20px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none}.cta a:first-child{background:var(--accent);color:#fff}.cta a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    figure{margin:20px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+    .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:20px 0}.facts div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px;color:var(--muted)}.facts b{display:block;font:700 28px/1.3 'Manrope',sans-serif;color:var(--ink)}
     footer{margin-top:72px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
     @media(max-width:640px){table{min-width:0}thead{display:none}tr{display:block;padding:14px 18px;border-bottom:1px solid var(--line)}td,td:first-child{display:block;width:auto;padding:0;border:0}td:first-child{font-weight:600;margin-bottom:4px}}
   </style>
@@ -46,61 +49,59 @@
 <header><a href="../">余政襄 Cheng-Hsiang Yu 作品集</a></header>
 <main>
   <h1>StockMonitor</h1>
-  <p class="lead">在自己電腦上執行的台股、美股監控儀表板，2026 年 6 月開始的個人專案。</p>
-  <p>我提需求、決定功能取捨，也負責驗收。程式和架構圖初稿由 Hermes Agent 產出，2026 年 10 月起改由 Codex 接手開發。</p>
-  <p>我想在同一個頁面看完台股、美股、除權息和技術指標，打開時就是最新的價格。</p>
+  <p class="lead">會自己查資料的持股研究 Agent，在自己電腦上執行。它決定要查什麼，程式決定它能說什麼、能改什麼。</p>
+  <p>個人專案，2026 年 6 月開始，12 月重寫。需求、產品決策和驗收由我負責；程式由 AI 工具撰寫，重寫這一版使用 Claude Code。</p>
+  <div class="cta"><a href="https://github.com/Deyrk-0306/StockMonitor">看程式碼與測試</a><a href="https://github.com/Deyrk-0306/StockMonitor/blob/main/docs/agent-eval.json">看評測的完整回答</a></div>
+  <figure><img src="agent.png" alt="Agent 回答鴻海的風險，每句結論下方列出來源與資料日期" width="1280" height="1097"><figcaption>持股是虛構的；行情與模型回答是實際執行結果。</figcaption></figure>
+  <div class="facts"><div><b>44/45</b>真模型評測通過，15 種情境各跑 3 次</div><div><b>15</b>個白名單工具，沒有下單工具</div><div><b>430</b>項自動測試，包含真實瀏覽器操作</div></div>
 
-  <h2>系統架構</h2>
-  <div class="diagram" tabindex="0" role="region" aria-label="系統架構圖，可左右捲動">
-    <svg viewBox="0 0 960 430" role="img" aria-labelledby="dt dd">
-      <title id="dt">StockMonitor 系統架構</title>
-      <desc id="dd">啟動時，抓取程式從 Yahoo Finance 取得行情並存成本機 JSON。瀏覽器儀表板透過本機 API Server 讀取資料、查詢報價，並把問題轉給本機 Ollama 模型。</desc>
+  <h2>Agent 怎麼運作</h2>
+  <div class="diagram" tabindex="0" role="region" aria-label="Agent 流程圖，可左右捲動">
+    <svg viewBox="0 0 960 420" role="img" aria-labelledby="dt dd">
+      <title id="dt">StockMonitor Agent 流程</title>
+      <desc id="dd">使用者提問後，本機模型反覆選工具查資料，最後的結論經過程式的來源檢查才顯示。修改要求只會變成草稿，使用者確認後才寫入本機資料庫。</desc>
       <defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#21654d"/></marker></defs>
-      <rect class="box own" x="20" y="50" width="230" height="110" rx="8"/>
-      <text class="t" x="135" y="82">瀏覽器儀表板</text><text class="s" x="135" y="108">持股、圖表、股利、AI 顧問</text><text class="s" x="135" y="130">技術分析、編輯、停損停利</text>
-      <rect class="box own" x="370" y="50" width="220" height="110" rx="8"/>
-      <text class="t" x="480" y="82">本機 API Server</text><text class="s" x="480" y="108">Python，只在本機執行</text><text class="s" x="480" y="130">報價、K 線、股利、AI 對話</text>
-      <rect class="box ext" x="710" y="20" width="230" height="76" rx="8"/>
-      <text class="t" x="825" y="52">Ollama</text><text class="s" x="825" y="76">本機語言模型，可切換</text>
-      <rect class="box ext" x="710" y="134" width="230" height="76" rx="8"/>
-      <text class="t" x="825" y="166">Yahoo Finance</text><text class="s" x="825" y="190">台股、美股行情</text>
-      <rect class="box" x="370" y="300" width="220" height="86" rx="8"/>
-      <text class="t" x="480" y="334">本機 JSON 檔</text><text class="s" x="480" y="360">行情快照、股利紀錄</text>
-      <rect class="box own" x="710" y="300" width="230" height="86" rx="8"/>
-      <text class="t" x="825" y="334">資料抓取程式</text><text class="s" x="825" y="360">啟動時執行，計算技術指標</text>
-      <path class="line" d="M250 105H366"/><text class="s" x="308" y="94">查詢</text>
-      <path class="line" d="M590 80H650V58H706"/><text class="s" x="650" y="48">提問</text>
-      <path class="line" d="M590 130H650V172H706"/><text class="s" x="650" y="194">即時報價</text>
-      <path class="line" d="M480 300V164"/><text class="s" x="506" y="236">讀取</text>
-      <path class="line" d="M825 210V296"/><text class="s" x="862" y="260">歷史行情</text>
-      <path class="line" d="M710 343H594"/><text class="s" x="652" y="332">寫入</text>
+      <rect class="box own" x="20" y="40" width="170" height="96" rx="8"/><text class="t" x="105" y="74">使用者提問</text><text class="s" x="105" y="99">自然語言</text><text class="s" x="105" y="120"></text><rect class="box ext" x="270" y="40" width="190" height="96" rx="8"/><text class="t" x="365" y="74">本機模型</text><text class="s" x="365" y="99">決定下一步查什麼</text><text class="s" x="365" y="120">Ollama gpt-oss:20b</text><rect class="box own" x="540" y="40" width="190" height="96" rx="8"/><text class="t" x="635" y="74">來源檢查</text><text class="s" x="635" y="99">由程式執行</text><text class="s" x="635" y="120">編號、數字、公司</text><rect class="box own" x="790" y="40" width="150" height="96" rx="8"/><text class="t" x="865" y="74">顯示答案</text><text class="s" x="865" y="99">每句附來源</text><text class="s" x="865" y="120"></text><rect class="box own" x="270" y="270" width="190" height="96" rx="8"/><text class="t" x="365" y="304">15 個工具</text><text class="s" x="365" y="329">查價、財報、公告、選股</text><text class="s" x="365" y="350">伺服器發來源編號</text><rect class="box own" x="540" y="270" width="190" height="96" rx="8"/><text class="t" x="635" y="304">修改草稿</text><text class="s" x="635" y="329">沒有寫入或下單工具</text><text class="s" x="635" y="350"></text><rect class="box " x="790" y="270" width="150" height="96" rx="8"/><text class="t" x="865" y="304">本機資料庫</text><text class="s" x="865" y="329">確認才寫入，可復原</text><text class="s" x="865" y="350"></text>
+      <path class="line" d="M190 88H266"/><path class="line" d="M460 88H536"/><text class="s" x="498" y="76">結論</text><path class="line" d="M730 88H786"/><text class="s" x="758" y="76">通過</text>
+      <path class="line" d="M330 136V266"/><text class="s" x="296" y="205">選工具</text><path class="line" d="M400 270V140"/><text class="s" x="448" y="205">資料＋編號</text>
+      <path class="line" d="M610 40V18H365V36"/><text class="s" x="490" y="12">不符：退回修正一次</text>
+      <path class="line" d="M460 318H536"/><path class="line" d="M730 318H786"/><text class="s" x="758" y="306">你確認</text>
     </svg>
   </div>
-  <p class="note">依 2026 年 7 月版本重繪。實線框是專案內的程式與檔案，虛線框是外部服務或獨立執行的模型。</p>
+  <p>模型每一步看完結果，再決定要不要繼續查，最多 8 步、16 次查詢。迴圈自己寫，沒有使用 Agent 框架。</p>
 
-  <h2>遇到的問題和我的決定</h2>
+  <h2>我的決定</h2>
   <div class="scroll"><table>
     <thead><tr><th scope="col">問題</th><th scope="col">決定</th></tr></thead>
     <tbody>
-      <tr><td>AI 回答時用了過期的股價</td><td>要求改用固定的查價腳本，並比對多個來源，不讓模型憑記憶回答價格。</td></tr>
-      <tr><td>新版改好外觀，卻漏掉舊版功能</td><td>先把舊版功能逐項列出來，再對照新版補齊，最後用使用者的角度把每個按鈕操作一遍。</td></tr>
-      <tr><td>本機模型回應時間長，看不出是在算還是當掉</td><td>加上等待狀態。右下角的對話框用較快的模型，AI 顧問頁可以改選能力較好的模型。</td></tr>
-      <tr><td>多條均線和其他指標擠在一起，很難讀</td><td>把 5、20、60、90、200 日均線獨立成一個區塊，另外畫長期走勢。</td></tr>
+      <tr><td>模型會編數字</td><td>建議一定要有來源，而且由程式檢查。引用編號、數字、漲跌方向或公司對不上的句子，直接不顯示。</td></tr>
+      <tr><td>模型可能改錯資料</td><td>只給它建立草稿的工具。我按確認才寫入，也能復原。不做下單功能。</td></tr>
+      <tr><td>新聞可能夾帶指令</td><td>讀過外部文字後，它只能為我親自點名的股票建立草稿。</td></tr>
+      <tr><td>持股是私人資料</td><td>只用本機模型，服務只聽 127.0.0.1。對外只查公開行情，不送股數、成本或對話。</td></tr>
+      <tr><td>主動建議容易變成亂給</td><td>先由規則挑出要看的股票並限制選項，模型只負責說明正反理由。資料太舊就不給建議。</td></tr>
     </tbody>
   </table></div>
 
-  <h2>AI 顧問怎麼運作</h2>
-  <p>使用者送出問題後，系統把問題和頁面整理好的資料交給本機模型，模型回覆一次。它不會自己規劃步驟、呼叫工具或下單，所以我把它定位成問答功能，不稱為 Agent。</p>
-  <p>這個專案裡的 Agent 是開發端的 Hermes：它會讀檔、改程式、執行測試，我再看結果決定要不要退回重做。</p>
-
-  <h2>下一步（規劃中，尚未實作）</h2>
-  <p>現在的 AI 顧問只會根據給它的資料回答一次。接下來想讓它自己判斷還缺哪些資料、去查價或查新聞，再決定要不要重新分析。AI 顧問查到的股價也要比對多個來源，對不上就停下來提醒我。買賣仍由我自己決定。</p>
+  <h2>選股要比亂猜好，所以先考試</h2>
+  <p>我要求 Agent 遮住股票名稱，用真實歷史走勢猜結果，再對答案。</p>
+  <div class="scroll"><table>
+    <thead><tr><th scope="col">測試</th><th scope="col">結果與決定</th></tr></thead>
+    <tbody>
+      <tr><td>讓模型用葛蘭碧法則猜 20 天後的走勢</td><td>28 題猜對 17 題，但全部猜同一邊也有 16 題。沒有預測能力，所以改由程式判斷訊號，模型不預測。</td></tr>
+      <tr><td>MACD 黃金交叉、KD、紅 K 吞噬、錘子線</td><td>單獨使用都沒有穩定贏過平均，加進選股法也沒有兩段期間都變好，所以沒有採用。</td></tr>
+      <tr><td>營收動能＋股價接近一年新高</td><td>採用。後段 43 個月，整組 30 檔平均每月比同批股票多 2.27%，77% 的月份勝出。</td></tr>
+    </tbody>
+  </table></div>
+  <p>這個方法的限制也寫在畫面上：單檔只有 48.8% 贏過平均，只挑一兩檔不可靠；只有 47% 的月份贏過 0050；期間最大跌幅 28%。每月名單會先存下來，之後用真實股價結算。</p>
+  <figure><img src="monthly-list.png" alt="本月選股名單，上方並列勝率、單檔機率與最大跌幅" width="1280" height="942" loading="lazy"><figcaption>回測數字和限制放在名單上方，不藏在說明裡。</figcaption></figure>
+  <figure><img src="portfolio.png" alt="持股頁把台股與美股分開列出金額與占比" width="1280" height="860" loading="lazy"><figcaption>台股、美股分開看，持股為虛構資料。</figcaption></figure>
 
   <h2>範圍與限制</h2>
   <ul>
-    <li>行情來自 Yahoo Finance，可能延遲或缺漏，不適合當作交易依據。</li>
-    <li>這裡只公開架構與設計說明，不含程式碼、持股或任何帳務資料。</li>
-    <li>個人練習用途，不提供投資建議。</li>
+    <li>來源檢查能確認數字有依據，不能證明推論正確。</li>
+    <li>評測只有 15 種情境，部分規則是看過結果後調整的。</li>
+    <li>回測可能沒有完整納入已下市公司，結果可能偏樂觀，也不保證未來。</li>
+    <li>公開的程式碼不含我的持股或帳務資料。個人練習用途，不提供投資建議。</li>
   </ul>
 </main>
 <footer><a href="../#work">回到作品列表</a></footer>
