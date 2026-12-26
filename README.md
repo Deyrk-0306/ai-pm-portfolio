@@ -2,11 +2,11 @@
 
 # 余政襄 Cheng-Hsiang Yu
 
-**Technical PM · AI Solution Architect · 韌體與專案管理 5 年 8 個月＋醫療 AI 1 年**
+**應徵 AI 產品經理、AI 專案經理 · 韌體與專案管理 5 年 8 個月＋醫療 AI 1 年**
 
 從韌體交付到醫療 AI，把模糊需求轉成規格、模型決策與可用產品。主導開發與驗證，也把使用者回饋帶回每一次改版。
 
-**[作品集首頁](https://deyrk-0306.github.io/ai-pm-portfolio/)** · **[英文履歷](assets/cheng-hsiang-yu-resume-en.pdf)** · **[Email](mailto:a510286@gmail.com)**
+**[作品集首頁](https://deyrk-0306.github.io/ai-pm-portfolio/)** · **[中文履歷](assets/cheng-hsiang-yu-resume-zh.pdf)** · **[英文履歷](assets/cheng-hsiang-yu-resume-en.pdf)** · **[Email](mailto:a510286@gmail.com)**
 
 > 最近更新：2026-12 ｜ 可到職：2027-01（現職約聘至 2026-12 底）
 
@@ -14,7 +14,7 @@
 
 **Proof** — 1-month on-prem SDM voice workstation (RTF 0.064, 19 structured fields, field-placement errors 10 → 0 on the same tuning set); a SHA-256 frozen 450-record blind run with triage queues instead of full automation; contributed to the AI Center's SOP and spec-review process. Figures are owner-reported, with per-case limits listed below.
 
-**Looking for** — Technical PM / AI Solution Architect / AI Product Manager roles. Chinese detail below; [English résumé](assets/cheng-hsiang-yu-resume-en.pdf).
+**Looking for** — AI Product Manager and AI Project Manager roles. Chinese detail below; [English résumé](assets/cheng-hsiang-yu-resume-en.pdf).
 
 ## 精選交付：結果、決策與驗證
 

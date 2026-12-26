@@ -4,11 +4,14 @@
   const language = document.querySelector('#language');
   const theme = document.querySelector('#theme');
   const nodes = [...document.querySelectorAll('[data-en]')];
+  const links = [...document.querySelectorAll('[data-href-en]')];
+  const chineseLinks = new Map(links.map(link => [link, link.getAttribute('href')]));
   const chinese = new Map(nodes.map(node => [node, node.innerHTML]));
   const storage = { get(key) { try { return localStorage.getItem(key); } catch { return null; } }, set(key, value) { try { localStorage.setItem(key, value); } catch {} } };
   function setLanguage(value) {
     root.lang = value === 'en' ? 'en' : 'zh-Hant';
     nodes.forEach(node => { if (root.lang === 'en') node.textContent = node.dataset.en; else node.innerHTML = chinese.get(node); });
+    links.forEach(link => link.setAttribute('href', root.lang === 'en' ? link.dataset.hrefEn : chineseLinks.get(link)));
     language.textContent = root.lang === 'en' ? '中文' : 'EN';
     language.setAttribute('aria-label', root.lang === 'en' ? '切換繁體中文' : 'Switch to English');
     updateThemeLabel();
