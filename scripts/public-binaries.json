@@ -4,11 +4,27 @@
     "review": "Public professional portrait (white background, same as GitHub avatar); excluded from MIT reuse"
   },
   "assets/cheng-hsiang-yu-resume-en.pdf": {
-    "sha256": "c31c46667bc021af482a98c42028ca6b96c9cff16c30a3ac28378ba66613f518",
-    "review": "Public professional resume; institution name redacted and final rendering reviewed; excluded from MIT reuse"
+    "sha256": "8b766cc60fefb31671551268944e238391e0c1730d71108f90311b2a950d47cc",
+    "review": "Public professional resume; phone number included at owner request; no institution or client brand names; final rendering reviewed; excluded from MIT reuse"
+  },
+  "assets/cheng-hsiang-yu-resume-zh.pdf": {
+    "sha256": "320cdecd825d933a3f446c3d02055608fefd0857598483096bd648ae5269e78c",
+    "review": "Public professional resume (Chinese); phone number included at owner request; no institution or client brand names; final rendering reviewed; excluded from MIT reuse"
   },
   "ai-governance-toolkit/social-card.png": {
     "sha256": "18f91e54fc8a54a66437c0d5afad0f148aa7620efc367031061da0024d548e74",
     "review": "Original code-drawn anonymous social card"
+  },
+  "stockmonitor/agent.png": {
+    "sha256": "a2239c2a63b34d47f6171fe1b13957cea813b908dea1ae26c6fce50e3c60ccb0",
+    "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
+  },
+  "stockmonitor/monthly-list.png": {
+    "sha256": "420dd6cce187398dedda2aabffb33d84b1f82076a1d56a89ce32bb8668165f1b",
+    "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
+  },
+  "stockmonitor/portfolio.png": {
+    "sha256": "ff1c1c204a2cf48ab593d295376319c65da2ae7b759ddc940f47913a8e18e089",
+    "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
   }
 }

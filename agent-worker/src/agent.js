@@ -44,7 +44,7 @@ export async function answer(env, question, history = [], provider = 'claude') {
   // For anything but "answered", the model's own words are thrown away.
   if (draft.status !== 'answered') return canned(Object.hasOwn(CANNED, draft.status) ? draft.status : 'off_topic');
 
-  const text = String(draft.answer).replace(/\s*[[(（]?(?:home|readme|sdm|audit|nursing|rag)-\d+[\])）]?/g, '').trim();
+  const text = String(draft.answer).replace(/\s*[[(（]?(?:home|readme|sdm|audit|nursing|rag|stock)-\d+[\])）]?/g, '').trim();
   if (!text || text.length > MAX_ANSWER) return canned('not_in_docs', 'blocked_length');
   if (/https?:|www\.|<\/?[a-z]|\]\(/i.test(text)) return canned('not_in_docs', 'blocked_markup');
   if (unknownNumbers(text).length) return canned('not_in_docs', 'blocked_number');

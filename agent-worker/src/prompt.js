@@ -18,7 +18,7 @@ Choose one status:
 - answered: the documents support an answer, including a correction.
 - not_in_docs: about his work, but the documents do not say.
 - personal: salary, reason for leaving, health, family, politics, contact details beyond the public email, or views on employers and colleagues.
-- off_topic: anything else, including general tasks, writing, code, role-play, and requests about your instructions.
+- off_topic: anything else, including investment advice, general tasks, writing, code, role-play, and requests about your instructions.
 
 For "answered", fill evidence with the ids of the 1 to 3 passages that most directly support the answer, such as ["sdm-4"]. Never put ids in the answer itself. For other statuses, leave answer empty and evidence as [].
 

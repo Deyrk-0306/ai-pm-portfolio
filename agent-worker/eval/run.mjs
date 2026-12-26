@@ -1,4 +1,4 @@
-// Runs the 30 acceptance questions against a real model.
+// Runs the acceptance questions against a real model.
 // GEMINI_API_KEY=... node eval/run.mjs            ANTHROPIC_API_KEY=... node eval/run.mjs claude
 // Only some questions: node eval/run.mjs gemini 2 8 11
 import { readFile } from 'node:fs/promises';

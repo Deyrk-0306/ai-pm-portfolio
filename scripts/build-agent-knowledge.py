@@ -11,6 +11,7 @@ DOCS = [
     'case-studies/high-compliance-audit-agent.md',
     'case-studies/nursing-handoff-evaluation.md',
     'case-studies/clinical-coding-rag.md',
+    'stockmonitor/README.md',
 ]
 
 

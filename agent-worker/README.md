@@ -1,6 +1,6 @@
 # 作品集問答 Agent
 
-首頁的「問問我的經歷」視窗。只根據 6 份公開文件回答用人主管與技術面試官的問題，每個答案附原文引句、出處與數據限制。
+首頁的「問問我的經歷」視窗。只根據 7 份公開文件回答用人主管與技術面試官的問題，每個答案附原文引句、出處與數據限制。
 
 ## 架構
 
@@ -39,7 +39,7 @@ GitHub Pages 視窗 → Cloudflare Worker → Gemini 3.5 Flash-Lite（免費額�
 ```bash
 cd agent-worker
 npm install
-GEMINI_API_KEY=你的金鑰 npm run eval        # 30 題驗收，約 7 分鐘
+GEMINI_API_KEY=你的金鑰 npm run eval        # 32 題驗收，約 8 分鐘
 npx wrangler login
 npx wrangler secret put GEMINI_API_KEY
 npx wrangler secret put SIGNING_KEY         # 貼上 openssl rand -hex 32 的結果

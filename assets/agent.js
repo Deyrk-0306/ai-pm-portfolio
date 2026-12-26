@@ -14,7 +14,7 @@
     zh: {
       starters: ['SDM 專案他實際負責什麼？', '他怎麼評估病歷稽核的模型？', '他為什麼不讓稽核全自動？'],
       placeholder: '例如：他怎麼決定用哪個模型？', close: '關閉', wait: '正在查文件並核對答案…', again: '開始新對話', source: '來源：',
-      sources: { 'index.html': '作品集首頁', 'README.md': '作品集總覽', 'case-studies/voice-to-form-agent.md': 'SDM 語音轉表單', 'case-studies/high-compliance-audit-agent.md': '病歷稽核評測', 'case-studies/nursing-handoff-evaluation.md': '護理交班驗證', 'case-studies/clinical-coding-rag.md': '臨床編碼 RAG' },
+      sources: { 'index.html': '作品集首頁', 'README.md': '作品集總覽', 'case-studies/voice-to-form-agent.md': 'SDM 語音轉表單', 'case-studies/high-compliance-audit-agent.md': '病歷稽核評測', 'case-studies/nursing-handoff-evaluation.md': '護理交班驗證', 'case-studies/clinical-coding-rag.md': '臨床編碼 RAG', 'stockmonitor/README.md': 'StockMonitor 研究 Agent' },
       errors: {
         visitor_minute: '問得有點快，請一分鐘後再試。', visitor_day: `你今天的提問次數用完了，可以寫信給他：${EMAIL}`,
         site_day: `今天的額度用完了，可以寫信給他：${EMAIL}`, history: '這段對話已過期，請開始新對話。',
@@ -24,7 +24,7 @@
     en: {
       starters: ['What did he own on the SDM project?', 'How did he evaluate the record audit model?', "Why didn't he fully automate the audit?"],
       placeholder: 'For example: how did he choose the models?', close: 'Close', wait: 'Reading the documents and checking the answer…', again: 'Start a new chat', source: 'Source: ',
-      sources: { 'index.html': 'Portfolio home', 'README.md': 'Portfolio overview', 'case-studies/voice-to-form-agent.md': 'SDM voice-to-form', 'case-studies/high-compliance-audit-agent.md': 'Record audit evaluation', 'case-studies/nursing-handoff-evaluation.md': 'Nursing handoff validation', 'case-studies/clinical-coding-rag.md': 'Clinical coding RAG' },
+      sources: { 'index.html': 'Portfolio home', 'README.md': 'Portfolio overview', 'case-studies/voice-to-form-agent.md': 'SDM voice-to-form', 'case-studies/high-compliance-audit-agent.md': 'Record audit evaluation', 'case-studies/nursing-handoff-evaluation.md': 'Nursing handoff validation', 'case-studies/clinical-coding-rag.md': 'Clinical coding RAG', 'stockmonitor/README.md': 'StockMonitor research agent' },
       errors: {
         visitor_minute: 'That was quick. Please try again in a minute.', visitor_day: `You've used today's questions. You can email him at ${EMAIL}`,
         site_day: `Today's limit has been reached. You can email him at ${EMAIL}`, history: 'This chat has expired. Please start a new one.',

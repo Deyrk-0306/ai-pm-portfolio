@@ -56,6 +56,7 @@ service-account*.json
 *.webm
 *.pdf
 !assets/cheng-hsiang-yu-resume-en.pdf
+!assets/cheng-hsiang-yu-resume-zh.pdf
 private-settings*.json
 *.private.json
 config.local.*

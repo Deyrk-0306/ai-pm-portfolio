@@ -2,19 +2,19 @@
 
 # 余政襄 Cheng-Hsiang Yu
 
-**Technical PM · AI Solution Architect · 韌體與專案管理 5 年 8 個月＋醫療 AI 1 年**
+**應徵 AI 產品經理、AI 專案經理 · 韌體與專案管理 5 年 8 個月＋醫療 AI 1 年**
 
 從韌體交付到醫療 AI，把模糊需求轉成規格、模型決策與可用產品。主導開發與驗證，也把使用者回饋帶回每一次改版。
 
-**[作品集首頁](https://deyrk-0306.github.io/ai-pm-portfolio/)** · **[英文履歷](assets/cheng-hsiang-yu-resume-en.pdf)** · **[Email](mailto:a510286@gmail.com)**
+**[作品集首頁](https://deyrk-0306.github.io/ai-pm-portfolio/)** · **[中文履歷](assets/cheng-hsiang-yu-resume-zh.pdf)** · **[英文履歷](assets/cheng-hsiang-yu-resume-en.pdf)** · **[Email](mailto:a510286@gmail.com)**
 
-> 最近更新：2026-12 ｜ 可到職：2027-01（現職約聘至 2026-12 底）
+> 最近更新：2026-12 ｜ 可到職：錄取後隨時（現職約聘至 2026-12 底）
 
 **What I do** — Turn ambiguous clinical and enterprise workflows into shipped AI products: requirements → specs → model trade-offs → on-prem deployment → governance. I can build the prototype myself; the value I add is deciding what *not* to build, and in which order.
 
 **Proof** — 1-month on-prem SDM voice workstation (RTF 0.064, 19 structured fields, field-placement errors 10 → 0 on the same tuning set); a SHA-256 frozen 450-record blind run with triage queues instead of full automation; contributed to the AI Center's SOP and spec-review process. Figures are owner-reported, with per-case limits listed below.
 
-**Looking for** — Technical PM / AI Solution Architect / AI Product Manager roles. Chinese detail below; [English résumé](assets/cheng-hsiang-yu-resume-en.pdf).
+**Looking for** — AI Product Manager and AI Project Manager roles. Chinese detail below; [English résumé](assets/cheng-hsiang-yu-resume-en.pdf).
 
 ## 精選交付：結果、決策與驗證
 
@@ -77,7 +77,7 @@
 | --- | --- |
 | [Algorithm Decision Canvas](tools/algorithm-decision-canvas/index.html) | 把「先質疑、再刪除、簡化、加速、最後自動化」做成順序鎖定的互動畫布：前四步沒完成，第 5 步不會解鎖，可匯出 Markdown 決策報告；[Live Demo](https://deyrk-0306.github.io/ai-pm-portfolio/tools/algorithm-decision-canvas/)，內建範例為通用化改寫 |
 | [Prompt Diff Tracker](prompt-version-diff-tracker/) | 雙欄 Prompt 比對、指標紀錄與 JSON 匯入匯出；[互動工具](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)不執行模型評測 |
-| [StockMonitor](stockmonitor/README.md) | 個人股票監控儀表板的架構與設計說明；我提需求與驗收，程式由 AI Agent 撰寫；[架構圖](https://deyrk-0306.github.io/ai-pm-portfolio/stockmonitor/) |
+| [StockMonitor](stockmonitor/README.md) | 本機持股研究 Agent：自己選工具查資料、結論必附來源、修改只能是草稿；50/51 真模型評測通過；[設計與驗收](https://deyrk-0306.github.io/ai-pm-portfolio/stockmonitor/)、[程式碼](https://github.com/Deyrk-0306/StockMonitor) |
 | [Healthcare AI Governance Hub](ai-governance-toolkit/README.md) | 以公開資料獨立設計的治理準備工具；[Live Demo](https://deyrk-0306.github.io/ai-pm-portfolio/ai-governance-toolkit/)，非機構政策或合規認證 |
 | [Clinical Coding RAG](case-studies/clinical-coding-rag.md) | 專業知識檢索、提示詞迭代與人工確認流程 |
 | [Enterprise AI PM Playbook](enterprise-ai-pm-playbook/README.md) | 需求篩選、HITL、品質評估與上線治理框架 |

@@ -6,6 +6,7 @@ const PREFIX = {
   'index.html': 'home', 'README.md': 'readme',
   'case-studies/voice-to-form-agent.md': 'sdm', 'case-studies/high-compliance-audit-agent.md': 'audit',
   'case-studies/nursing-handoff-evaluation.md': 'nursing', 'case-studies/clinical-coding-rag.md': 'rag',
+  'stockmonitor/README.md': 'stock',
 };
 const unmark = text => text.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/<br\s*\/?>/gi, ' ').replace(/\*\*|`|~~/g, '')
   .replace(/^\s*(?:>\s*)*(?:[-*]\s+|\d+\.\s+)?/, '').replace(/\s+/g, ' ').trim();
