@@ -14,5 +14,17 @@
   "ai-governance-toolkit/social-card.png": {
     "sha256": "18f91e54fc8a54a66437c0d5afad0f148aa7620efc367031061da0024d548e74",
     "review": "Original code-drawn anonymous social card"
+  },
+  "stockmonitor/agent.png": {
+    "sha256": "3367532a67ca936dc214b05ce85275583a3182186ac2226f4df4c1b6ec055ecd",
+    "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
+  },
+  "stockmonitor/monthly-list.png": {
+    "sha256": "420dd6cce187398dedda2aabffb33d84b1f82076a1d56a89ce32bb8668165f1b",
+    "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
+  },
+  "stockmonitor/portfolio.png": {
+    "sha256": "6fdf7efc0b570495eb4ecdd152650e625c19ca8c9b3c9d6277de253537a30d4e",
+    "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
   }
 }
