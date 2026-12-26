@@ -16,7 +16,7 @@
     "review": "Original code-drawn anonymous social card"
   },
   "stockmonitor/agent.png": {
-    "sha256": "3367532a67ca936dc214b05ce85275583a3182186ac2226f4df4c1b6ec055ecd",
+    "sha256": "a2239c2a63b34d47f6171fe1b13957cea813b908dea1ae26c6fce50e3c60ccb0",
     "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
   },
   "stockmonitor/monthly-list.png": {
@@ -24,7 +24,7 @@
     "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
   },
   "stockmonitor/portfolio.png": {
-    "sha256": "6fdf7efc0b570495eb4ecdd152650e625c19ca8c9b3c9d6277de253537a30d4e",
+    "sha256": "ff1c1c204a2cf48ab593d295376319c65da2ae7b759ddc940f47913a8e18e089",
     "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
   }
 }
