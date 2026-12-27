@@ -251,3 +251,23 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
 .stock-project .diff-code > span { padding-inline: 12px; }
 .stock-project .visual-disclaimer { bottom: 12px; }
 @media(max-width:760px){.stock-project .project-visual{min-height:270px}}
+
+/* Sound wave drawn with CSS: block characters vary in width between phones and wrapped onto several lines. */
+.audio-bars { display: flex; align-items: center; justify-content: center; gap: 5px; height: 28px; margin: 20px 0 0; }
+.audio-bars i { flex: none; width: 4px; height: 10px; border-radius: 2px; background: currentColor; }
+.audio-bars i:nth-child(2n) { height: 20px; }
+.audio-bars i:nth-child(4n) { height: 28px; }
+.audio-bars i:nth-child(5n) { height: 15px; }
+@media(max-width:760px){
+  .voice-visual { min-height: 350px; }
+  .voice-composition { height: 250px; padding: 0 16px 0 25px; justify-content: space-between; }
+  .conversation { left: 0; width: 45%; transform: rotate(-3deg); }
+  .bubble { padding: 12px 10px; }
+  .bubble.reply { margin-left: 10px; }
+  .abstract-form { width: 44%; transform: rotate(3deg); }
+  .rag-map { width: calc(100% - 40px); margin-top: 8px; }
+  .rag-query { width: 44%; padding-inline: 12px; }
+  .rag-path { width: 16px; }
+  .rag-sources > div { gap: 7px; padding-inline: 8px; white-space: nowrap; }
+}
+@media(max-width:380px){.voice-composition{padding:0 12px 0 24px}.bubble{padding-inline:8px}.bubble.reply{margin-left:4px}.audio-bars{gap:4px}.audio-bars i{width:3px}}
