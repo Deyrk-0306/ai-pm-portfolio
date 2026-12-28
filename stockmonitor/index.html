@@ -39,7 +39,7 @@
     th{font-size:14px;background:var(--mint)} td:first-child{width:40%}
     ul{padding-left:1.2em;max-width:44em} li{margin-bottom:8px}
     .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 32px}.cta a{padding:10px 20px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none}.cta a:first-child{background:var(--accent);color:#fff}.cta a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-    figure{margin:20px 0}figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--muted);font-size:14px;margin-top:8px}
+    figure{margin:20px 0}figure img,figure video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--muted);font-size:14px;margin-top:8px}
     .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:20px 0}.facts div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px;color:var(--muted)}.facts b{display:block;font:700 28px/1.3 'Manrope',sans-serif;color:var(--ink)}
     footer{margin-top:72px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
     @media(max-width:640px){table{min-width:0}thead{display:none}tr{display:block;padding:14px 18px;border-bottom:1px solid var(--line)}td,td:first-child{display:block;width:auto;padding:0;border:0}td:first-child{font-weight:600;margin-bottom:4px}}
@@ -51,9 +51,14 @@
   <h1>StockMonitor</h1>
   <p class="lead">會自己查資料的持股研究 Agent，在自己電腦上執行。它決定要查什麼，程式決定它能說什麼、能改什麼。</p>
   <p>個人專案，2026 年 6 月開始，12 月重寫。需求、產品決策和驗收由我負責；程式由 AI 工具撰寫，重寫這一版使用 Claude Code。</p>
-  <div class="cta"><a href="https://github.com/Deyrk-0306/StockMonitor">看程式碼與測試</a><a href="https://github.com/Deyrk-0306/StockMonitor/blob/main/docs/agent-eval.json">看評測的完整回答</a></div>
+  <div class="cta"><a href="#demo">看操作影片</a><a href="https://github.com/Deyrk-0306/StockMonitor">看程式碼與測試</a><a href="https://github.com/Deyrk-0306/StockMonitor/blob/main/docs/agent-eval.json">看評測的完整回答</a></div>
   <figure><img src="agent.png" alt="Agent 回答台積電的趨勢與風險，每句結論下方列出來源與資料日期" width="1280" height="1412"><figcaption>持股是虛構的；行情與模型回答是實際執行結果。</figcaption></figure>
   <div class="facts"><div><b>50/51</b>真模型評測通過，17 種情境各跑 3 次</div><div><b>15</b>個白名單工具，沒有下單工具</div><div><b>445</b>項自動測試，包含真實瀏覽器操作</div></div>
+
+  <h2 id="demo">操作影片</h2>
+  <p>兩段都是本機模型的實際執行結果，由程式代替滑鼠操作，沒有改過回答。持股是虛構的。等待模型的時間以 4 倍速播放，畫面上標有實際秒數。影片沒有聲音，有字幕。</p>
+  <figure><video controls muted playsinline preload="none" width="1920" height="1200" poster="demo-answer.jpg" aria-label="影片一：正常問答、核對來源、確認修改"><source src="demo-answer.mp4" type="video/mp4"><a href="demo-answer.mp4">下載影片一</a></video><figcaption>正常問答，1 分 10 秒：查資料、附來源、提出修改草稿，按確認才寫入。這次也看得到限制：股價已經低於 20 日均線，它卻建議「跌破時」再設停損。數字有來源，推論仍要人判斷。改停損錄了兩次，第一次沒有產生草稿，這是第二次。</figcaption></figure>
+  <figure><video controls muted playsinline preload="none" width="1920" height="1200" poster="demo-offline.jpg" aria-label="影片二：資料來源斷線時的回答"><source src="demo-offline.mp4" type="video/mp4"><a href="demo-offline.mp4">下載影片二</a></video><figcaption>來源斷線，30 秒：對外連線全部切斷後，每項查詢都失敗，它就不給建議，並列出沒查到的資料。</figcaption></figure>
 
   <h2>Agent 怎麼運作</h2>
   <div class="diagram" tabindex="0" role="region" aria-label="Agent 流程圖，可左右捲動">

@@ -15,7 +15,7 @@ files = [root / name for name in ['index.html', 'README.md', 'LICENSE']]
 public_dirs = ['assets', 'ai-governance-toolkit', 'case-studies', 'enablement',
                'enterprise-ai-pm-playbook', 'prompt-version-diff-tracker', 'sdm-system', 'tools',
                'ai-hardware-sizer', 'stockmonitor']
-extensions = {'.html', '.css', '.js', '.mjs', '.json', '.svg', '.png', '.jpg', '.pdf', '.md'}
+extensions = {'.html', '.css', '.js', '.mjs', '.json', '.svg', '.png', '.jpg', '.pdf', '.md', '.mp4'}
 for directory in public_dirs:
     files.extend(path for path in (root / directory).rglob('*')
                  if path.is_file() and path.suffix in extensions and not path.is_symlink())

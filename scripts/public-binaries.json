@@ -26,5 +26,21 @@
   "stockmonitor/portfolio.png": {
     "sha256": "ff1c1c204a2cf48ab593d295376319c65da2ae7b759ddc940f47913a8e18e089",
     "review": "Screenshot of the author's own app with fictional holdings and public market data; visually reviewed"
+  },
+  "stockmonitor/demo-answer.mp4": {
+    "sha256": "cebb2732c0eda5c4e6a6f2539e0d99ca1ffd85f9802f051867346466474bc103",
+    "review": "Recording of the author's own app in demo mode with fictional holdings and public market data; no audio; frames visually reviewed"
+  },
+  "stockmonitor/demo-answer.jpg": {
+    "sha256": "177683abef9e27af4d3c180064eae0a7f485cecce9f86d8e69213ce304eb17df",
+    "review": "Recording of the author's own app in demo mode with fictional holdings and public market data; no audio; frames visually reviewed"
+  },
+  "stockmonitor/demo-offline.mp4": {
+    "sha256": "c6f6fe921d08bff0f95f6b43e24a52162d9088bfed70167ffd10d38c0bbd1835",
+    "review": "Recording of the author's own app in demo mode with fictional holdings and public market data; no audio; frames visually reviewed"
+  },
+  "stockmonitor/demo-offline.jpg": {
+    "sha256": "34b6cfb8e8ea0de6aa6564d0fe373d6596e6e39587915175eb79aedbc1e2dc0c",
+    "review": "Recording of the author's own app in demo mode with fictional holdings and public market data; no audio; frames visually reviewed"
   }
 }
