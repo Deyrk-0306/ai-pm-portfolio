@@ -24,7 +24,7 @@ for relative in sorted(set(filter(None, tracked))):
     anonymous = path.is_relative_to(scope)
     if anonymous:
         counts['anonymous_files'] += 1
-    if path.suffix.lower() in {'.pdf', '.jpg', '.png'}:
+    if path.suffix.lower() in {'.pdf', '.jpg', '.png', '.mp4'}:
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         if policy.get(relative, {}).get('sha256') != digest:
             findings.append([relative, 'unreviewed_binary'])
