@@ -324,3 +324,25 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
   .work-row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
   .trio .project-visual { height: 270px; }
 }
+
+/* Experience strip: employer, role and dates within the first screen. */
+.career { display: grid; grid-template-columns: 1fr 1.35fr .8fr; border-block: 1px solid var(--line); padding: 26px 0; }
+.career > div { padding: 0 28px; border-left: 1px solid var(--line); }
+.career > div:first-child { padding-left: 0; border-left: 0; }
+.career-date { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.career h2 { margin: 4px 0 2px; font: 600 17px/1.5 var(--display); letter-spacing: -.02em; }
+.career p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--muted); }
+.featured .project-visual { min-height: 330px; }
+.featured .case-decisions { margin-top: 14px; }
+.contact-files { display: flex; gap: 20px; flex-wrap: wrap; }
+@media(min-width:761px){
+  .slim .work-row { padding: 18px 0; }
+  .slim .work-row-body { display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+  .slim .project-link { flex: none; margin-top: 0; }
+}
+@media(max-width:760px){
+  .career { grid-template-columns: 1fr; padding: 6px 0; }
+  .career > div, .career > div:first-child { padding: 16px 0; border-left: 0; border-top: 1px solid var(--line); }
+  .career > div:first-child { border-top: 0; }
+  .featured .project-visual { min-height: 280px; }
+}
