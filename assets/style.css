@@ -293,3 +293,7 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
 .case-results strong { word-break: keep-all; text-wrap: balance; }
 .case-more .case-method { padding-top: 14px; }
 @media(max-width:380px){.metrics strong{font-size:28px;white-space:nowrap}}
+
+/* Card covers that are real screenshots, not drawings. */
+.shot-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.shot-credit { position: absolute; right: 0; bottom: 0; padding: 3px 8px; background: #161812e0; color: #f4f1df; font-size: 10px; line-height: 1.5; }
