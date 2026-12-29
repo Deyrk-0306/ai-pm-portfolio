@@ -46,5 +46,9 @@
   "stockmonitor/demo-offline.jpg": {
     "sha256": "34b6cfb8e8ea0de6aa6564d0fe373d6596e6e39587915175eb79aedbc1e2dc0c",
     "review": "Recording of the author's own app in demo mode with fictional holdings and public market data; no audio; frames visually reviewed"
+  },
+  "assets/archery-form.jpg": {
+    "sha256": "dfe61f269011c7adeead053e9c6b5593a22b6db62fb2c645b2b919e8d6788c83",
+    "review": "Screenshot of the author's own archery prototype before recording starts; illustration only, no person, no data"
   }
 }

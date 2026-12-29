@@ -296,16 +296,16 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
 /* Three levels: large hospital cases, a row of personal projects, then plain lists. */
 .group-title { margin: 72px 0 22px; font: 600 22px/1.4 var(--display); letter-spacing: -.02em; }
 .group-title.first { margin-top: 0; }
-.trio { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
-.trio .project-visual { height: 272px; }
-.trio .sizer-visual { padding: 16px; }
-.trio .sizer-preview { padding: 14px 16px; }
-.trio .sizer-summary strong { font-size: 34px; }
-.trio .compact { display: flex; flex-direction: column; }
-.trio .project-content { flex: 1; display: flex; flex-direction: column; align-items: start; padding: 24px; }
-.trio h3 { font-size: 21px; }
-.trio .project-link { margin-top: auto; padding-top: 20px; }
-.trio .shot-credit { font-size: 9px; }
+.quad { margin-top: 0; }
+.quad .project-visual { height: 272px; }
+.quad .sizer-visual { padding: 16px; }
+.quad .sizer-preview { padding: 14px 16px; }
+.quad .sizer-summary strong { font-size: 34px; }
+.quad .compact { display: flex; flex-direction: column; }
+.quad .project-content { flex: 1; display: flex; flex-direction: column; align-items: start; padding: 24px; }
+.quad h3 { font-size: 21px; }
+.quad .project-link { margin-top: auto; padding-top: 20px; }
+.quad .shot-credit { font-size: 9px; }
 .work-list { border-top: 1px solid var(--line); }
 .featured + .work-list { margin-top: 32px; }
 .work-row { display: grid; grid-template-columns: 330px 1fr; gap: 40px; padding: 26px 0; border-bottom: 1px solid var(--line); }
@@ -318,11 +318,11 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
 .work-row .case-more { margin-top: 12px; border-top: 0; }
 .work-row .case-method { font-size: 13px; line-height: 1.75; color: var(--muted); }
 .ainative-note { margin: 0; color: var(--muted); font-size: 14px; }
-@media(max-width:1000px){ .trio { grid-template-columns: 1fr; } }
+@media(max-width:1000px){ .quad { grid-template-columns: 1fr; } }
 @media(max-width:760px){
   .group-title { margin: 52px 0 18px; font-size: 20px; }
   .work-row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
-  .trio .project-visual { height: 270px; }
+  .quad .project-visual { height: 270px; }
 }
 
 /* Experience strip: employer, role and dates within the first screen. */
