@@ -293,9 +293,34 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
 .shot-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 .shot-credit { position: absolute; right: 0; bottom: 0; padding: 3px 8px; background: #161812e0; color: #f4f1df; font-size: 10px; line-height: 1.5; }
 
-/* Solid-colour covers share the height of the drawn ones inside the two-column grid. */
-.compact .governance-cover, .compact .book-visual, .compact .algorithm-cover { height: 290px; min-height: 0; }
-.compact .algorithm-cover { padding-block: 16px; }
-.compact .algorithm-cover ol { gap: 4px; margin: 12px 0 10px; }
-.compact .algorithm-cover li { padding-block: 3px; }
-.more-work .project-grid { margin-top: 0; }
+/* Three levels: large hospital cases, a row of personal projects, then plain lists. */
+.group-title { margin: 72px 0 22px; font: 600 22px/1.4 var(--display); letter-spacing: -.02em; }
+.group-title.first { margin-top: 0; }
+.trio { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
+.trio .project-visual { height: 272px; }
+.trio .sizer-visual { padding: 16px; }
+.trio .sizer-preview { padding: 14px 16px; }
+.trio .sizer-summary strong { font-size: 34px; }
+.trio .compact { display: flex; flex-direction: column; }
+.trio .project-content { flex: 1; display: flex; flex-direction: column; align-items: start; padding: 24px; }
+.trio h3 { font-size: 21px; }
+.trio .project-link { margin-top: auto; padding-top: 20px; }
+.trio .shot-credit { font-size: 9px; }
+.work-list { border-top: 1px solid var(--line); }
+.featured + .work-list { margin-top: 32px; }
+.work-row { display: grid; grid-template-columns: 330px 1fr; gap: 40px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+.work-row .project-meta { justify-content: start; align-items: center; }
+.work-row h4 { margin: 8px 0 0; font: 600 19px/1.45 var(--display); letter-spacing: -.02em; }
+.work-row .tags { margin-top: 12px; }
+.work-row-body > p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+.work-row-body > p.project-subtitle { margin-top: 0; color: var(--ink); font-weight: 600; margin-bottom: 4px; }
+.work-row .project-link { margin-top: 10px; }
+.work-row .case-more { margin-top: 12px; border-top: 0; }
+.work-row .case-method { font-size: 13px; line-height: 1.75; color: var(--muted); }
+.ainative-note { margin: 0; color: var(--muted); font-size: 14px; }
+@media(max-width:1000px){ .trio { grid-template-columns: 1fr; } }
+@media(max-width:760px){
+  .group-title { margin: 52px 0 18px; font-size: 20px; }
+  .work-row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
+  .trio .project-visual { height: 270px; }
+}
