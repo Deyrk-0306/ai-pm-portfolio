@@ -79,7 +79,7 @@
 | [Prompt Diff Tracker](prompt-version-diff-tracker/) | 雙欄 Prompt 比對、指標紀錄與 JSON 匯入匯出；[互動工具](https://deyrk-0306.github.io/ai-pm-portfolio/prompt-version-diff-tracker/)不執行模型評測 |
 | [StockMonitor](stockmonitor/README.md) | 本機持股研究 Agent：自己選工具查資料、結論必附來源、修改只能是草稿；50/51 真模型評測通過；[設計與驗收](https://deyrk-0306.github.io/ai-pm-portfolio/stockmonitor/)、[程式碼](https://github.com/Deyrk-0306/StockMonitor) |
 | [大屯火山撤離查詢](https://deyrk-0306.github.io/archery-pose/volcano/) | 選臺北市的里和燈號，看要撤離還是留在家；答案只照市府公開名單，火山灰是簡化模擬，公開版沒有 AI 助手；民間試用版，不是市府網站 |
-| [射箭姿勢教練（原型）](https://deyrk-0306.github.io/archery-pose/) | 用手機鏡頭把每一箭跟自己的基準箭比對，姿勢跑掉就語音提醒；單支手機的 2D 估算，只跟自己比，不能取代教練 |
+| [射箭姿勢教練（原型）](https://deyrk-0306.github.io/archery-pose/) | 用手機錄下整個射箭動作，射完切出每一箭，跟自己的基準箭比對，也能即時語音提醒；單支手機的 2D 估算，只跟自己比，不能取代教練 |
 | [Healthcare AI Governance Hub](ai-governance-toolkit/README.md) | 以公開資料獨立設計的治理準備工具；[Live Demo](https://deyrk-0306.github.io/ai-pm-portfolio/ai-governance-toolkit/)，非機構政策或合規認證 |
 | [Clinical Coding RAG](case-studies/clinical-coding-rag.md) | 專業知識檢索、提示詞迭代與人工確認流程 |
 | [Enterprise AI PM Playbook](enterprise-ai-pm-playbook/README.md) | 需求篩選、HITL、品質評估與上線治理框架 |
