@@ -246,11 +246,6 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
 .compact .diff-window { margin-top: 0; }
 .compact .diff-code { font-size: 10px; line-height: 1.5; padding-block: 5px; }
 .compact .diff-code > span { padding-inline: 12px; }
-.stock-project .diff-window { margin-top: 0; }
-.stock-project .diff-code { font-size: 10px; line-height: 1.5; padding-block: 5px; }
-.stock-project .diff-code > span { padding-inline: 12px; }
-.stock-project .visual-disclaimer { bottom: 12px; }
-@media(max-width:760px){.stock-project .project-visual{min-height:270px}}
 
 /* Sound wave drawn with CSS: block characters vary in width between phones and wrapped onto several lines. */
 .audio-bars { display: flex; align-items: center; justify-content: center; gap: 5px; height: 28px; margin: 20px 0 0; }
@@ -298,11 +293,9 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
 .shot-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
 .shot-credit { position: absolute; right: 0; bottom: 0; padding: 3px 8px; background: #161812e0; color: #f4f1df; font-size: 10px; line-height: 1.5; }
 
-/* RAG diagram in the narrow cover of a full-width card. */
-.rag-project .rag-map { width: calc(100% - 40px); margin-top: 24px; }
-.rag-project .rag-query { width: 42%; padding-inline: 12px; }
-.rag-project .rag-path { width: 14px; }
-.rag-project .rag-sources > div { gap: 6px; padding-inline: 8px; white-space: nowrap; }
-.rag-project .rag-sources b { display: none; }
-@media(max-width:760px){.rag-project .project-visual{min-height:270px}}
-@media(min-width:761px){.stock-project .project-visual{min-height:290px}}
+/* Solid-colour covers share the height of the drawn ones inside the two-column grid. */
+.compact .governance-cover, .compact .book-visual, .compact .algorithm-cover { height: 290px; min-height: 0; }
+.compact .algorithm-cover { padding-block: 16px; }
+.compact .algorithm-cover ol { gap: 4px; margin: 12px 0 10px; }
+.compact .algorithm-cover li { padding-block: 3px; }
+.more-work .project-grid { margin-top: 0; }
