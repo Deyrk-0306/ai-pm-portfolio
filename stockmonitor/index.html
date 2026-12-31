@@ -13,8 +13,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="../assets/theme.js"></script>
   <style>
-    :root{--bg:#f8faf9;--surface:#fff;--ink:#172923;--muted:#5b6b64;--line:#dce4df;--accent:#21654d;--mint:#e5f0e9}
+    :root{--bg:#f8faf9;--surface:#fff;--ink:#172923;--muted:#5b6b64;--line:#dce4df;--accent:#21654d;--mint:#e5f0e9;color-scheme:light}
+    [data-theme=dark]{--bg:#111a17;--surface:#18241f;--ink:#e8efeb;--muted:#a5b6ab;--line:#314139;--accent:#a3d8b6;--mint:#253c30;color-scheme:dark}
     *{box-sizing:border-box}
     body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 'DM Sans','Noto Sans TC',system-ui,sans-serif}
     main,header,footer{width:min(1040px,calc(100% - 48px));margin-inline:auto}
@@ -38,7 +40,7 @@
     th,td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--line)}
     th{font-size:14px;background:var(--mint)} td:first-child{width:40%}
     ul{padding-left:1.2em;max-width:44em} li{margin-bottom:8px}
-    .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 32px}.cta a{padding:10px 20px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none}.cta a:first-child{background:var(--accent);color:#fff}.cta a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+    .cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 32px}.cta a{padding:10px 20px;border:1px solid var(--accent);border-radius:8px;font-weight:600;text-decoration:none}.cta a:first-child{background:var(--accent);color:var(--bg)}.cta a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
     figure{margin:20px 0}figure img,figure video{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px}figcaption{color:var(--muted);font-size:14px;margin-top:8px}
     .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin:20px 0}.facts div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;font-size:14px;color:var(--muted)}.facts b{display:block;font:700 28px/1.3 'Manrope',sans-serif;color:var(--ink)}
     footer{margin-top:72px;padding:24px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -65,7 +67,7 @@
     <svg viewBox="0 0 960 420" role="img" aria-labelledby="dt dd">
       <title id="dt">StockMonitor Agent 流程</title>
       <desc id="dd">使用者提問後，本機模型反覆選工具查資料，最後的結論經過程式的來源檢查才顯示。修改要求只會變成草稿，使用者確認後才寫入本機資料庫。</desc>
-      <defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8Z" fill="#21654d"/></marker></defs>
+      <defs><marker id="a" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto"><path d="M0 0L9 4L0 8Z" style="fill:var(--accent)"/></marker></defs>
       <rect class="box own" x="20" y="40" width="170" height="96" rx="8"/><text class="t" x="105" y="74">使用者提問</text><text class="s" x="105" y="99">自然語言</text><text class="s" x="105" y="120"></text><rect class="box ext" x="270" y="40" width="190" height="96" rx="8"/><text class="t" x="365" y="74">本機模型</text><text class="s" x="365" y="99">決定下一步查什麼</text><text class="s" x="365" y="120">Ollama gpt-oss:20b</text><rect class="box own" x="540" y="40" width="190" height="96" rx="8"/><text class="t" x="635" y="74">來源檢查</text><text class="s" x="635" y="99">由程式執行</text><text class="s" x="635" y="120">編號、數字、公司</text><rect class="box own" x="790" y="40" width="150" height="96" rx="8"/><text class="t" x="865" y="74">顯示答案</text><text class="s" x="865" y="99">每句附來源</text><text class="s" x="865" y="120"></text><rect class="box own" x="270" y="270" width="190" height="96" rx="8"/><text class="t" x="365" y="304">15 個工具</text><text class="s" x="365" y="329">查價、財報、公告、選股</text><text class="s" x="365" y="350">伺服器發來源編號</text><rect class="box own" x="540" y="270" width="190" height="96" rx="8"/><text class="t" x="635" y="304">修改草稿</text><text class="s" x="635" y="329">沒有寫入或下單工具</text><text class="s" x="635" y="350"></text><rect class="box " x="790" y="270" width="150" height="96" rx="8"/><text class="t" x="865" y="304">本機資料庫</text><text class="s" x="865" y="329">確認才寫入，可復原</text><text class="s" x="865" y="350"></text>
       <path class="line" d="M190 88H266"/><path class="line" d="M460 88H536"/><text class="s" x="498" y="76">結論</text><path class="line" d="M730 88H786"/><text class="s" x="758" y="76">通過</text>
       <path class="line" d="M330 136V266"/><text class="s" x="296" y="205">選工具</text><path class="line" d="M400 270V140"/><text class="s" x="448" y="205">資料＋編號</text>

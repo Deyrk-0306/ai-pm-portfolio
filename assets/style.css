@@ -346,3 +346,17 @@ html[lang=en] .hero-copy h1>span{white-space:normal}
   .career > div:first-child { border-top: 0; }
   .featured .project-visual { min-height: 280px; }
 }
+
+/* Tap areas: text links keep their look, the touch target grows to at least 44px. */
+.impact-link, .quiet-link { position: relative; }
+.impact-link::after, .quiet-link::after { content: ''; position: absolute; inset: -9px 0; }
+@media(max-width:760px){
+  .text-control, .icon-control { min-width: 44px; }
+  .work-row .project-link, .work-row .case-more > summary { min-height: 44px; }
+}
+@media(max-width:380px){ .header { gap: 4px; } }
+
+/* Dark covers for the two illustrations that stayed light. */
+html[data-theme=dark] .voice-visual { background: #1f3128; color: #d6e5da; }
+html[data-theme=dark] .diff-visual { background: #24343f; color: #c9d6df; }
+html[data-theme=dark] .voice-visual :is(.bubble:not(.reply), .abstract-form) { color: #234736; }

@@ -23,10 +23,16 @@
     document.querySelector('#route-detail').textContent = scenarios[tier][1];
   });
   const theme = document.querySelector('#lab-theme');
-  theme.addEventListener('click', () => {
-    const dark = document.documentElement.dataset.theme !== 'dark';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  function updateThemeButton() {
+    const dark = document.documentElement.dataset.theme === 'dark';
     theme.setAttribute('aria-pressed', String(dark));
     theme.textContent = dark ? '淺色模式' : '深色模式';
+  }
+  updateThemeButton();
+  theme.addEventListener('click', () => {
+    const value = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = value;
+    try { localStorage.setItem('cy-theme', value); } catch {}
+    updateThemeButton();
   });
 })();
