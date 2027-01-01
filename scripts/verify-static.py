@@ -2,6 +2,8 @@
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
+import base64
+import hashlib
 import re
 
 root = Path(__file__).resolve().parents[1]
@@ -39,6 +41,9 @@ for key in ['description','og:title','og:description','og:image']:
 if "connect-src 'none'" not in meta.get(None,''):
     csp=[a.get('content','') for tag,a in tool.attributes if tag=='meta' and a.get('http-equiv')=='Content-Security-Policy']
     if not csp or "connect-src 'none'" not in csp[0]: errors.append('Missing network connection restriction')
+sizer=(stage/'ai-hardware-sizer/index.html').read_text(encoding='utf-8')
+digest=base64.b64encode(hashlib.sha256(re.search(r'<script>(.*?)</script>',sizer,re.S).group(1).encode()).digest()).decode()
+if f"'sha256-{digest}'" not in sizer: errors.append(f'Sizer CSP hash is stale, expected sha256-{digest}')
 print(f'Checked {len(list(stage.rglob("*.html")))} staged HTML pages and subpath resources')
 for error in errors: print(error)
 raise SystemExit(bool(errors))
