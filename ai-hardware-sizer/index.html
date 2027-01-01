@@ -120,6 +120,23 @@ details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer
 
 
 </div>
+<section class="tiers" id="tiers" hidden>
+<style>
+.tiers{margin-top:26px;border:1px solid var(--rule);background:var(--card);border-radius:var(--r);padding:20px}.tiers[hidden]{display:none}
+.tiers h3{margin:0 0 4px;font-size:18px}.tiers h4{margin:18px 0 8px;font-size:15px}.tiers p{margin:0;font-size:14px;color:var(--muted);max-width:80ch}
+.tg{display:grid;gap:8px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.tc{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:12px 14px;font-size:14px;line-height:1.5}
+.tc em{font-style:normal;font-size:12px;font-weight:700;color:var(--silk2)}.tc b{display:block;font-size:16px;line-height:1.3;margin:2px 0 6px}.tc span{display:block;color:var(--muted)}
+.tc.on{border-color:var(--copper);box-shadow:inset 0 3px 0 var(--copper)}.tc strong.ok{color:#4ade80}.tc strong.no{color:#f87171}
+.tiers .src{margin-top:12px;font-size:12px}
+@media(max-width:980px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.tg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<h3 id="tH"></h3><p id="tP"></p>
+<h4 id="tA"></h4><div class="tg" id="tChips" style="--n:4"></div>
+<h4 id="tB"></h4><div class="tg" id="tSeries" style="--n:5"></div>
+<p class="src" id="tS"></p>
+</section>
 <section class="cmpwrap">
 <style>
 #cmp{border:1px solid var(--rule);background:var(--card);border-radius:var(--r);padding:8px 20px 20px}
@@ -222,12 +239,23 @@ const ROOM=.95;
 // Last field: identical cards in one PC. Memory adds up; bandwidth stays per card, since layers are split between them.
 const HW=[[['RTX 5060 Ti 16GB 顯示卡','RTX 5060 Ti 16GB graphics card'],16,448,'gpu'],[['RTX 5070 Ti 16GB 顯示卡','RTX 5070 Ti 16GB graphics card'],16,896,'gpu'],[['RTX 5080 16GB 顯示卡','RTX 5080 16GB graphics card'],16,960,'gpu'],[['RTX 5090 32GB 顯示卡','RTX 5090 32GB graphics card'],32,1792,'gpu'],[['2 張 RTX 5090 32GB 顯示卡','2× RTX 5090 32GB graphics cards'],64,1792,'gpu',0,2],[['桌上型 AI 主機 64GB','Desktop AI system 64GB'],64,273,'edge'],[['桌上型 AI 主機 128GB','Desktop AI system 128GB'],128,273,'edge'],[['GPU 伺服器 · 2× RTX PRO 6000','GPU server · 2× RTX PRO 6000'],192,null,'server'],[['桌邊 AI 工作站 252GB','Deskside AI workstation 252GB'],252,7100,'station',1],[['GPU 伺服器 · 4× RTX PRO 6000','GPU server · 4× RTX PRO 6000'],384,null,'server'],[['GPU 伺服器 · 8× RTX PRO 6000','GPU server · 8× RTX PRO 6000'],768,14336,'server',1]].map(([n,m,bw,k,ask,cards=1])=>({n,mem:m,bw,k,ask,cards,use:k==='gpu'?m-.5*cards:k==='edge'?Math.round(m*.85):m-8}));
 // ?brand=msi shows MSI product names. Sizing is identical; the default page stays brand-neutral.
-if(new URLSearchParams(location.search).get('brand')==='msi'){
+const MSI=new URLSearchParams(location.search).get('brand')==='msi';
+if(MSI){
  ['RTX 5060 Ti 16G VENTUS','RTX 5070 Ti 16G GAMING TRIO','RTX 5080 16G VANGUARD','RTX 5090 32G SUPRIM','2× MSI RTX 5090 32G SUPRIM','EdgeXpert 64GB','EdgeXpert MS-C931 128GB','CG290-S3063 · 2× RTX PRO 6000','XpertStation WS300','CG290-S3063 · 4× RTX PRO 6000','CG480-S5063 · 8× RTX PRO 6000'].forEach((n,i)=>{n=n.startsWith('2×')?n:'MSI '+n;HW[i].n=[n,n]});
  const hi=['MSI CG481-S6053','MSI CG681-S6093','NVIDIA MGX'];
  for(const l of ['zh','en']){const L=T[l],zh=l==='zh';
   L.ladder=L.ladder.map(([k,x])=>[k,{edge:'EdgeXpert',station:'WS300'}[k]||x]);
   L.hi=L.hi.map(([a,b,c],i)=>[i<2?hi[i]:hi[i]+(zh?' 機櫃（48RU）':' rack (48RU)'),i<2?a+(zh?'，':', ')+b:b,i<2?c:zh?'一櫃 4 台 CG681-S6093，含資料與管理交換器。':'Four CG681-S6093 systems per rack, with data and management switches.']);
+  L.warnDual+=zh?' 以 RTX 5090 SUPRIM 官網規格計算，兩張卡厚度合計約 15 公分，功耗合計最高約 1200W。':' By the official RTX 5090 SUPRIM specs, two cards are about 15 cm thick together and draw up to about 1200 W.';
+  // Chip tiers and the high/mid/entry labels are this demo's own grouping; series wording follows MSI's announcement.
+  L.tier=zh?{h:'顯示卡怎麼分等級',p:'名稱分兩段看：RTX 5070 Ti 是晶片，決定跑得動多大的 AI；GAMING TRIO 是微星的系列，決定散熱、尺寸和外觀。',a:'先選晶片：照你上面的需求',b:'再選系列：照你的使用環境',
+   chips:['入門','中高階','高階','旗艦'],fit:(m,t)=>['最多約 '+m+' 人','一個人用約 '+t+' 字/秒'],no:['放不下','一個人用也超過記憶體'],
+   series:[['高端','SUPRIM','旗艦款，散熱和用料最好','預算充足、要安靜、機殼空間夠'],['高端','VANGUARD','高階系列，外觀和燈效較多','要高階散熱，也在意外觀'],['中端','GAMING TRIO','主力遊戲系列，重視安靜','辦公桌旁長時間使用'],['入門','VENTUS','性能和價格取平衡，外觀簡單','預算優先，先求跑得動'],['小機殼','INSPIRE','小尺寸，官方定位是入門 AI','桌面小主機、空間有限']],
+   s:'同一顆晶片換系列，記憶體不變，能跑的 AI 也一樣。RTX 5070 Ti 和 5080 都是 16 GB，頻寬差約 7%，所以能撐的人數相同。人數和速度是估算；高端、中端、入門是這個示範的分法，系列特色整理自微星官網（2027 年 1 月查閱），只列主要系列。'}
+  :{h:'How the graphics cards are tiered',p:'Read the name in two parts: RTX 5070 Ti is the chip, which decides how large an AI it can run; GAMING TRIO is the MSI series, which decides cooling, size and looks.',a:'Pick the chip first: based on your needs above',b:'Then the series: based on where it will be used',
+   chips:['Entry','Upper mid-range','High-end','Flagship'],fit:(m,t)=>['Up to about '+m+(m>1?' people':' person'),'~'+t+' tokens/s for one user'],no:['Does not fit','Over the memory limit even for one user'],
+   series:[['High-end','SUPRIM','Flagship, with the best cooling and materials','Ample budget, quiet, roomy case'],['High-end','VANGUARD','High-end series with more styling and lighting','High-end cooling where looks matter'],['Mid-range','GAMING TRIO','Core gaming series, built to run quietly','Long hours next to a desk'],['Entry','VENTUS','Balances performance and price, plain design','Budget first, just needs to run'],['Small case','INSPIRE','Compact; MSI positions it for entry-level AI','Small desktop builds, limited space']],
+   s:'Changing the series on the same chip does not change its memory, so it runs the same AI. RTX 5070 Ti and 5080 both have 16 GB and differ by about 7% in bandwidth, so they hold the same number of people. People and speed are estimates; the high-end, mid-range and entry labels are this demo\'s own grouping. Series traits are summarised from MSI\'s website (checked January 2027), main series only.'};
   L.tag=zh?'個人作品，與微星科技無關，也不是官方工具。產品名稱屬各品牌所有；估算僅供參考，規格與相容性以官方公布為準。':'Personal project, not affiliated with MSI and not an official tool. Product names belong to their owners; estimates only, check official specs and compatibility.';
   L.foot=zh?L.foot.replace('桌邊工作站只算','WS300 只算').replace('廠商公開資料','微星官網公開資料'):L.foot.replace('the deskside workstation counts','WS300 counts').replace('public vendor information','MSI\'s public website');
  }
@@ -301,6 +329,10 @@ function draw(keep){
  $('beyond').classList.toggle('on',!best||!!best.ask);
  $('hiRows').innerHTML=L.hi.map(h=>'<div class="hi"><div><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div><p>'+esc(h[2])+'</p><em>'+esc(L.hiS)+'</em></div>').join('');
  $('nums').textContent=L.nums(info.T,info.W,info.K)+(n>1?' '+L.many(n):'');
+ if(MSI){const t=L.tier,card=(on,a,b,c)=>'<div class="tc'+(on?' on':'')+'"><em>'+esc(a)+'</em><b>'+esc(b)+'</b>'+c+'</div>';$('tiers').hidden=false;
+  for(const [id,k] of [['tH','h'],['tP','p'],['tA','a'],['tB','b'],['tS','s']])$(id).textContent=t[k];
+  $('tChips').innerHTML=fits.slice(0,4).map((h,i)=>{const m=Math.floor((h.use*ROOM-W-O)/perU),x=m>0?t.fit(m,h.t):t.no;return card(best&&best.k==='gpu'&&best.n.includes(h.n),t.chips[i],['RTX 5060 Ti 16GB','RTX 5070 Ti 16GB','RTX 5080 16GB','RTX 5090 32GB'][i],'<strong class="'+(m>0?'ok':'no')+'">'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span>')}).join('');
+  $('tSeries').innerHTML=t.series.map(x=>card(0,x[0],x[1],esc(x[2])+'<span>'+esc((st.lang==='zh'?'適合：':'For: ')+x[3])+'</span>')).join('');}
  if(st.adv)$('advBox').open=true;
  try{localStorage.setItem('aisizer',JSON.stringify(st))}catch(e){}
 }
