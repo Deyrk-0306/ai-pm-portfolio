@@ -125,17 +125,23 @@ details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer
 .tiers{margin-top:26px;border:1px solid var(--rule);background:var(--card);border-radius:var(--r);padding:20px}.tiers[hidden]{display:none}
 .tiers h3{margin:0 0 4px;font-size:18px}.tiers h4{margin:18px 0 8px;font-size:15px}.tiers p{margin:0;font-size:14px;color:var(--muted);max-width:80ch}
 .tg{display:grid;gap:8px;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
-.tc{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:12px 14px;font-size:14px;line-height:1.5}
-.tc em{font-style:normal;font-size:12px;font-weight:700;color:var(--silk2)}.tc b{display:block;font-size:16px;line-height:1.3;margin:2px 0 6px}.tc span{display:block;color:var(--muted)}
-.tc.on{border-color:var(--copper);box-shadow:inset 0 3px 0 var(--copper)}.tc strong.ok{color:#4ade80}.tc strong.no{color:#f87171}
-.tiers .src{margin-top:12px;font-size:12px}
+.tc{border:1px solid var(--rule);border-radius:10px;background:var(--paper);padding:14px;line-height:1.35}
+.tc em{font-style:normal;font-size:13px;font-weight:700;color:var(--silk2)}.tc b{display:block;font-size:17px;margin:2px 0 0}
+.tc.on{border-color:var(--copper);box-shadow:inset 0 3px 0 var(--copper)}
+.tc .mem{display:block;height:14px;margin:12px 0 10px;border-radius:2px;background:#26262b}.tc .mem i{display:block;height:100%;border-radius:2px;background:#6b6b76}.tc.on .mem i{background:var(--copper)}
+.tc strong{font-size:22px;white-space:nowrap;margin-inline-end:8px}.tc strong.no{font-size:16px;color:#f87171}.tc u{display:inline-block;text-decoration:none;font-size:13px;color:var(--muted);white-space:nowrap}
+.tc span{display:block;margin-top:4px;font-size:14px;color:var(--muted)}
+.msi .lede,.msi .how,.msi .opts button span{display:none}
+.msi .tag{margin-bottom:20px}.msi .q{margin-bottom:18px}
+.msi #task,.msi #prio{grid-template-columns:repeat(3,minmax(0,1fr))}.msi #level{grid-template-columns:repeat(4,minmax(0,1fr))}
+.msi .opts button{align-items:center;justify-content:center;text-align:center;padding:8px 6px;font-size:14px;white-space:pre-line}
+.note{margin-top:20px}.note summary{font-size:14px;color:var(--muted)}.note .foot{margin-top:4px}
+@media(max-width:480px){.msi #level{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:980px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.tg{grid-template-columns:minmax(0,1fr)}}
 </style>
-<h3 id="tH"></h3><p id="tP"></p>
+<h3 id="tH"></h3>
 <h4 id="tA"></h4><div class="tg" id="tChips" style="--n:4"></div>
 <h4 id="tB"></h4><div class="tg" id="tSeries" style="--n:5"></div>
-<p class="src" id="tS"></p>
 </section>
 <section class="cmpwrap">
 <style>
@@ -183,7 +189,7 @@ details{border-top:1px solid var(--rule);padding-top:12px}summary{cursor:pointer
   <div><h3 data-i="h3b"></h3><p data-i="pb"></p></div>
   <div><h3 data-i="h3c"></h3><p data-i="pc"></p></div>
 </div>
-<p class="foot" data-i="foot"></p>
+<div id="footBox"><p class="foot" data-i="foot"></p></div>
 <button type="button" class="dock" id="dock"><small id="dR"></small><span id="dH"></span></button>
 </main>
 
@@ -241,6 +247,7 @@ const HW=[[['RTX 5060 Ti 16GB 顯示卡','RTX 5060 Ti 16GB graphics card'],16,44
 // ?brand=msi shows MSI product names. Sizing is identical; the default page stays brand-neutral.
 const MSI=new URLSearchParams(location.search).get('brand')==='msi';
 if(MSI){
+ document.documentElement.classList.add('msi');{const d=document.createElement('details');d.className='note';d.innerHTML='<summary data-i="noteH"></summary>';const f=document.getElementById('footBox');f.before(d);d.append(f)}
  ['RTX 5060 Ti 16G VENTUS','RTX 5070 Ti 16G GAMING TRIO','RTX 5080 16G VANGUARD','RTX 5090 32G SUPRIM','2× MSI RTX 5090 32G SUPRIM','EdgeXpert 64GB','EdgeXpert MS-C931 128GB','CG290-S3063 · 2× RTX PRO 6000','XpertStation WS300','CG290-S3063 · 4× RTX PRO 6000','CG480-S5063 · 8× RTX PRO 6000'].forEach((n,i)=>{n=n.startsWith('2×')?n:'MSI '+n;HW[i].n=[n,n]});
  const hi=['MSI CG481-S6053','MSI CG681-S6093','NVIDIA MGX'];
  for(const l of ['zh','en']){const L=T[l],zh=l==='zh';
@@ -248,15 +255,17 @@ if(MSI){
   L.hi=L.hi.map(([a,b,c],i)=>[i<2?hi[i]:hi[i]+(zh?' 機櫃（48RU）':' rack (48RU)'),i<2?a+(zh?'，':', ')+b:b,i<2?c:zh?'一櫃 4 台 CG681-S6093，含資料與管理交換器。':'Four CG681-S6093 systems per rack, with data and management switches.']);
   L.warnDual+=zh?' 以 RTX 5090 SUPRIM 官網規格計算，兩張卡厚度合計約 15 公分，功耗合計最高約 1200W。':' By the official RTX 5090 SUPRIM specs, two cards are about 15 cm thick together and draw up to about 1200 W.';
   // Chip tiers and the high/mid/entry labels are this demo's own grouping; series wording follows MSI's announcement.
-  L.tier=zh?{h:'顯示卡怎麼分等級',p:'名稱分兩段看：RTX 5070 Ti 是晶片，決定跑得動多大的 AI；GAMING TRIO 是微星的系列，決定散熱、尺寸和外觀。',a:'先選晶片：照你上面的需求',b:'再選系列：照你的使用環境',
-   chips:['入門','中高階','高階','旗艦'],fit:(m,t)=>['最多約 '+m+' 人','一個人用約 '+t+' 字/秒'],no:['放不下','一個人用也超過記憶體'],
-   series:[['高端','SUPRIM','旗艦款，散熱和用料最好','預算充足、要安靜、機殼空間夠'],['高端','VANGUARD','高階系列，外觀和燈效較多','要高階散熱，也在意外觀'],['中端','GAMING TRIO','主力遊戲系列，重視安靜','辦公桌旁長時間使用'],['入門','VENTUS','性能和價格取平衡，外觀簡單','預算優先，先求跑得動'],['小機殼','INSPIRE','小尺寸，官方定位是入門 AI','桌面小主機、空間有限']],
-   s:'同一顆晶片換系列，記憶體不變，能跑的 AI 也一樣。RTX 5070 Ti 和 5080 都是 16 GB，頻寬差約 7%，所以能撐的人數相同。人數和速度是估算；高端、中端、入門是這個示範的分法，系列特色整理自微星官網（2027 年 1 月查閱），只列主要系列。'}
-  :{h:'How the graphics cards are tiered',p:'Read the name in two parts: RTX 5070 Ti is the chip, which decides how large an AI it can run; GAMING TRIO is the MSI series, which decides cooling, size and looks.',a:'Pick the chip first: based on your needs above',b:'Then the series: based on where it will be used',
-   chips:['Entry','Upper mid-range','High-end','Flagship'],fit:(m,t)=>['Up to about '+m+(m>1?' people':' person'),'~'+t+' tokens/s for one user'],no:['Does not fit','Over the memory limit even for one user'],
-   series:[['High-end','SUPRIM','Flagship, with the best cooling and materials','Ample budget, quiet, roomy case'],['High-end','VANGUARD','High-end series with more styling and lighting','High-end cooling where looks matter'],['Mid-range','GAMING TRIO','Core gaming series, built to run quietly','Long hours next to a desk'],['Entry','VENTUS','Balances performance and price, plain design','Budget first, just needs to run'],['Small case','INSPIRE','Compact; MSI positions it for entry-level AI','Small desktop builds, limited space']],
-   s:'Changing the series on the same chip does not change its memory, so it runs the same AI. RTX 5070 Ti and 5080 both have 16 GB and differ by about 7% in bandwidth, so they hold the same number of people. People and speed are estimates; the high-end, mid-range and entry labels are this demo\'s own grouping. Series traits are summarised from MSI\'s website (checked January 2027), main series only.'};
-  L.tag=zh?'個人作品，與微星科技無關，也不是官方工具。產品名稱屬各品牌所有；估算僅供參考，規格與相容性以官方公布為準。':'Personal project, not affiliated with MSI and not an official tool. Product names belong to their owners; estimates only, check official specs and compatibility.';
+  L.tier=zh?{h:'顯示卡怎麼分等級',a:'晶片：決定 AI 能多大、最多幾人用',b:'系列：決定散熱、尺寸和外觀',chips:['入門','中高階','高階','旗艦'],fit:(m,t)=>[m+' 人',t+' 字/秒'],no:['放不下',''],
+   series:[['高端','SUPRIM','散熱最好'],['高端','VANGUARD','外觀、燈效'],['中端','GAMING TRIO','安靜'],['入門','VENTUS','價格實惠'],['入門','INSPIRE','小機殼']]}
+  :{h:'How the graphics cards are tiered',a:'Chip: how large an AI, and how many people',b:'Series: cooling, size and looks',chips:['Entry','Upper mid-range','High-end','Flagship'],fit:(m,t)=>[m+(m>1?' people':' person'),t+' tokens/s'],no:['Does not fit',''],
+   series:[['High-end','SUPRIM','Best cooling'],['High-end','VANGUARD','Styling, lighting'],['Mid-range','GAMING TRIO','Quiet'],['Entry','VENTUS','Good value'],['Entry','INSPIRE','Small cases']]};
+  // Fewer words on screen: option notes are hidden by CSS, so model size moves into the label.
+  L.tasks=L.tasks.map(([k],i)=>[k,(zh?['聊天問答','讀長文件','填表寫程式']:['Chat','Long docs','Forms, code'])[i]]);
+  L.levels=L.levels.map(([k,x],i)=>[k,x+'\n'+['8B','14B','32B','70B'][i]]);
+  L.prios=L.prios.map(([k],i)=>[k,(zh?['回得快','跑大模型','放在現場']:['Fast','Big models','On site'])[i]]);
+  L.uUnit=zh?'人':'people';L.noteH=zh?'估算方式與資料來源':'How this is estimated';
+  L.foot+=zh?' 顯示卡的人數和速度也是估算，速度是一個人用的上限。同一顆晶片換系列，記憶體不變。高端、中端、入門是這個示範的分法；系列特色整理自微星官網（2027 年 1 月查閱），只列主要系列。':' People and speed on the card tiers are estimates; speed is the single-user ceiling. Changing the series does not change the memory. The tier labels are this demo\'s own grouping; series traits are summarised from MSI\'s website (checked January 2027), main series only.';
+  L.tag=zh?'個人作品，與微星科技無關。數字是估算，規格以官方公布為準。':'Personal project, not affiliated with MSI. Figures are estimates; check official specs.';
   L.foot=zh?L.foot.replace('桌邊工作站只算','WS300 只算').replace('廠商公開資料','微星官網公開資料'):L.foot.replace('the deskside workstation counts','WS300 counts').replace('public vendor information','MSI\'s public website');
  }
 }
@@ -282,7 +291,7 @@ $('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(
 $('cp').addEventListener('click',async()=>{const L=T[st.lang];try{await navigator.clipboard.writeText(last);$('cpMsg').textContent=L.cpOk}catch(e){const t=$('cpTxt');t.value=last;t.classList.add('on');t.focus();t.select();$('cpMsg').textContent=L.cpFail}});
 new IntersectionObserver(([e])=>$('dock').classList.toggle('on',!e.isIntersecting)).observe($('vH'));
 $('dock').addEventListener('click',()=>$('vH').scrollIntoView({block:'center'}));
-$('cmp').open=innerWidth>880;
+$('cmp').open=!MSI&&innerWidth>880;
 $('lang').addEventListener('click',()=>{st.lang=st.lang==='zh'?'en':'zh';draw()});
 function meter(h,W,K,O,TT,L){const N=24,cap=h.use,u=x=>x>0?Math.max(1,Math.round(x/cap*N)):0,w=Math.min(N,u(W)),k=Math.min(N-w,u(K)),o=Math.min(N-w-k,u(O)),over=TT>cap;
  let c='';for(let i=0;i<N;i++)c+='<i class="'+(over&&i>=N-2?'x':i<w?'w':i<w+k?'k':i<w+k+o?'o':'')+'"></i>';
@@ -307,7 +316,7 @@ function draw(keep){
  // Under 20 users, stay deskside before moving to a rack server.
  const desk=f.find(h=>h.k==='station');
  const best=n>UMAX?null:n>=20?(f.find(h=>h.k==='server')||f[f.length-1]):st.prio==='edge'?(f.find(h=>h.k==='edge')||desk||f[0]):st.prio==='cap'?(f.find(h=>h.k==='edge')||desk||f[0]):(f.find(h=>h.k==='gpu'&&h.bw>=800)||f.find(h=>h.k==='gpu')||f.find(h=>h.k==='edge')||desk||f[0]);
- const lvName=st.adv?a.b+'B':L.levels.find(x=>x[0]===st.level)[1];
+ const lvName=st.adv?a.b+'B':L.levels.find(x=>x[0]===st.level)[1].replace('\n',' ');
  if(!best){$('vH').textContent=L.none[0];$('vP').textContent=L.none[1].replace('X',gbU(TT));}
  else{$('vH').textContent=best.n;$('vP').textContent=best.cards>1?L.whyDual:L.why[best.k](best.t,gpuFit,n);}
  meter(best||fits[fits.length-1],W,K,O,TT,L);
@@ -330,9 +339,9 @@ function draw(keep){
  $('hiRows').innerHTML=L.hi.map(h=>'<div class="hi"><div><b>'+esc(h[0])+'</b><span>'+esc(h[1])+'</span></div><p>'+esc(h[2])+'</p><em>'+esc(L.hiS)+'</em></div>').join('');
  $('nums').textContent=L.nums(info.T,info.W,info.K)+(n>1?' '+L.many(n):'');
  if(MSI){const t=L.tier,card=(on,a,b,c)=>'<div class="tc'+(on?' on':'')+'"><em>'+esc(a)+'</em><b>'+esc(b)+'</b>'+c+'</div>';$('tiers').hidden=false;
-  for(const [id,k] of [['tH','h'],['tP','p'],['tA','a'],['tB','b'],['tS','s']])$(id).textContent=t[k];
-  $('tChips').innerHTML=fits.slice(0,4).map((h,i)=>{const m=Math.floor((h.use*ROOM-W-O)/perU),x=m>0?t.fit(m,h.t):t.no;return card(best&&best.k==='gpu'&&best.n.includes(h.n),t.chips[i],['RTX 5060 Ti 16GB','RTX 5070 Ti 16GB','RTX 5080 16GB','RTX 5090 32GB'][i],'<strong class="'+(m>0?'ok':'no')+'">'+esc(x[0])+'</strong><span>'+esc(x[1])+'</span>')}).join('');
-  $('tSeries').innerHTML=t.series.map(x=>card(0,x[0],x[1],esc(x[2])+'<span>'+esc((st.lang==='zh'?'適合：':'For: ')+x[3])+'</span>')).join('');}
+  for(const [id,k] of [['tH','h'],['tA','a'],['tB','b']])$(id).textContent=t[k];
+  $('tChips').innerHTML=fits.slice(0,4).map((h,i)=>{const m=Math.floor((h.use*ROOM-W-O)/perU),x=m>0?t.fit(m,h.t):t.no;return card(best&&best.k==='gpu'&&best.n.includes(h.n),t.chips[i]+' · '+h.mem+' GB',['RTX 5060 Ti','RTX 5070 Ti','RTX 5080','RTX 5090'][i],'<div class="mem" aria-hidden="true"><i style="width:'+h.mem/32*100+'%"></i></div><strong class="'+(m>0?'':'no')+'">'+esc(x[0])+'</strong><u>'+esc(x[1])+'</u>')}).join('');
+  $('tSeries').innerHTML=t.series.map(x=>card(0,x[0],x[1],'<span>'+esc(x[2])+'</span>')).join('');}
  if(st.adv)$('advBox').open=true;
  try{localStorage.setItem('aisizer',JSON.stringify(st))}catch(e){}
 }
